@@ -158,10 +158,28 @@
    "status": "Selling",
    "image": "assets/img/golf/golf-estate-2s",
    "gallery": [
-    "assets/img/golf/golf-fairscape",
-    "assets/img/golf/golf-teeview",
-    "assets/img/golf/golf-twinvilla",
-    "assets/img/golf/golf-clubhouse"
+    {
+     "src": "assets/img/golf/golf-fairscape",
+     "caption": "Fairscape golf estate"
+    },
+    {
+     "src": "assets/img/golf/golf-teeview",
+     "caption": "Tee View villa",
+     "for": [
+      "villas"
+     ]
+    },
+    {
+     "src": "assets/img/golf/golf-twinvilla",
+     "caption": "Twin villa",
+     "for": [
+      "townhouses"
+     ]
+    },
+    {
+     "src": "assets/img/golf/golf-clubhouse",
+     "caption": "The golf clubhouse"
+    }
    ],
    "intro": "Villas facing the 18-hole championship course, from twin villas on the third row to Fairscapes and one-storey golf estates on the fairway.",
    "facts": [
@@ -240,10 +258,25 @@
    "status": "Selling",
    "image": "assets/img/neon/neon-standalone",
    "gallery": [
-    "assets/img/neon/neon-lake",
-    "assets/img/neon/neon-semi",
-    "assets/img/neon/neon-townhouse",
-    "assets/img/neon/neon-standalone-interior"
+    {
+     "src": "assets/img/neon/neon-lake",
+     "caption": "Neon Views lakes"
+    },
+    {
+     "src": "assets/img/neon/neon-semi",
+     "caption": "Semi-attached villa",
+     "for": [
+      "townhouses"
+     ]
+    },
+    {
+     "src": "assets/img/neon/neon-townhouse",
+     "caption": "Townhouses"
+    },
+    {
+     "src": "assets/img/neon/neon-standalone-interior",
+     "caption": "Standalone villa, inside"
+    }
    ],
    "intro": "Fully finished townhouses, semi-attached and standalone villas, many with a rooftop penthouse, arranged around garden ribbons and meditation lakes.",
    "facts": [
@@ -314,7 +347,8 @@
      "golf",
      "Golf a short walk away"
     ]
-   ]
+   ],
+   "homesFallback": "assets/img/neon/neon-standalone"
   },
   {
    "id": "urban-living",
@@ -464,7 +498,7 @@
    },
    "heroImage": "assets/img/newgiza/ng-hero",
    "video": {
-    "loop": "assets/video/newgiza-loop.mp4",
+    "loop": "assets/video/newgiza-loop-18.mp4",
     "film": "assets/video/newgiza-film.mp4",
     "poster": "assets/video/newgiza-poster.jpg"
    },
@@ -694,14 +728,54 @@
    "place": "New Zayed, Cairo–Alexandria Desert Road",
    "status": "Selling",
    "illustrative": false,
-   "image": "assets/img/ivy/ivy-hero",
+   "image": "assets/img/ivy/ivy-lake-onsite",
    "gallery": [
-    "assets/img/ivy/ivy-pool-villa",
-    "assets/img/ivy/ivy-onestorey",
-    "assets/img/ivy/ivy-apartments",
-    "assets/img/ivy/ivy-park",
-    "assets/img/ivy/ivy-walkway",
-    "assets/img/ivy/ivy-masterplan"
+    {
+     "src": "assets/img/ivy/ivy-onestorey-pool",
+     "caption": "One-storey villa with a private pool",
+     "for": [
+      "villas"
+     ]
+    },
+    {
+     "src": "assets/img/ivy/ivy-apartments",
+     "caption": "IVY garden apartments",
+     "for": [
+      "apartment"
+     ]
+    },
+    {
+     "src": "assets/img/ivy/ivy-onestorey-dusk",
+     "caption": "One-storey villa at dusk"
+    },
+    {
+     "src": "assets/img/ivy/ivy-hero",
+     "caption": "IVYPARK sports club"
+    },
+    {
+     "src": "assets/img/ivy/ivy-clubhouse-lake",
+     "caption": "The lake and clubhouse"
+    },
+    {
+     "src": "assets/img/ivy/ivy-gate-onsite",
+     "caption": "The IVY gate, photographed on site"
+    },
+    {
+     "src": "assets/img/ivy/ivy-villas-onsite",
+     "caption": "Delivered villas, photographed on site"
+    },
+    {
+     "src": "assets/img/ivy/ivy-walkway",
+     "caption": "A garden walk, photographed on site"
+    },
+    {
+     "src": "assets/img/ivy/ivy-park",
+     "caption": "A children's park, photographed on site"
+    },
+    {
+     "src": "assets/img/ivy/ivy-masterplan",
+     "caption": "Masterplan"
+    }
    ],
    "intro": "A low-rise town by Alchemy Architecture around a 17-acre lake, with the IVYPARK sports club and The King's School Canterbury Cairo inside the gates.",
    "facts": [
@@ -752,7 +826,7 @@
     "dark3": "#15261b",
     "accent": "#a3c26a"
    },
-   "heroImage": "assets/img/ivy/ivy-hero",
+   "heroImage": "assets/img/ivy/ivy-lake-onsite",
    "video": null,
    "amenities": [
     [
@@ -771,7 +845,8 @@
      "security",
      "Six gated entries"
     ]
-   ]
+   ],
+   "homesFallback": "assets/img/ivy/ivy-lake-onsite"
   },
   {
    "id": "seashell-rah",
@@ -782,12 +857,56 @@
    "illustrative": false,
    "image": "assets/img/seashell-rah/sr-hero",
    "gallery": [
-    "assets/img/seashell-rah/sr-lagoon",
-    "assets/img/seashell-rah/sr-chalets",
-    "assets/img/seashell-rah/sr-beachfront",
-    "assets/img/seashell-rah/sr-grand-villa",
-    "assets/img/seashell-rah/sr-pool-villa",
-    "assets/img/seashell-rah/sr-beach-villa"
+    {
+     "src": "assets/img/seashell-rah/sr-beach-villa",
+     "caption": "Beach houses on the lagoon",
+     "for": [
+      "beach house"
+     ]
+    },
+    {
+     "src": "assets/img/seashell-rah/sr-pool-villa",
+     "caption": "Waterfront villa with a private pool",
+     "for": [
+      "villas"
+     ]
+    },
+    {
+     "src": "assets/img/seashell-rah/sr-beachfront",
+     "caption": "Twin villas on the lagoon beach",
+     "for": [
+      "townhouses"
+     ]
+    },
+    {
+     "src": "assets/img/seashell-rah/sr-twin-chalets",
+     "caption": "Twin chalets on the lagoon",
+     "for": [
+      "chalets"
+     ]
+    },
+    {
+     "src": "assets/img/seashell-rah/sr-chalets",
+     "caption": "Quay Houses on the lagoon",
+     "for": [
+      "quay"
+     ]
+    },
+    {
+     "src": "assets/img/seashell-rah/sr-creek-condos",
+     "caption": "Creek Condos on the lagoon",
+     "for": [
+      "apartment"
+     ]
+    },
+    {
+     "src": "assets/img/seashell-rah/sr-grand-villa",
+     "caption": "Grand Villa"
+    },
+    {
+     "src": "assets/img/seashell-rah/sr-lagoon",
+     "caption": "The lagoon beach"
+    }
    ],
    "intro": "1.6 km of private beach with swimmable lagoons: lagoon chalets, floating chalets, Grand Beach Houses, G Residence lofts and duplexes, and beach villas.",
    "facts": [
@@ -853,7 +972,8 @@
      "lagoon",
      "Swimmable lagoons"
     ]
-   ]
+   ],
+   "homesFallback": "assets/img/seashell-rah/sr-hero"
   },
   {
    "id": "playa-rah",
@@ -862,13 +982,43 @@
    "place": "KM 204, Ras El Hekma",
    "status": "Selling",
    "illustrative": false,
-   "image": "assets/img/playa-rah/pr-hero",
+   "image": "assets/img/playa-rah/pr-horizon-beach-house",
    "gallery": [
-    "assets/img/playa-rah/pr-onestorey",
-    "assets/img/playa-rah/pr-villa",
-    "assets/img/playa-rah/pr-twinhouse",
-    "assets/img/playa-rah/pr-courtyard",
-    "assets/img/playa-rah/pr-entrance"
+    {
+     "src": "assets/img/playa-rah/pr-grand-beach-house",
+     "caption": "Grand Beach House",
+     "for": [
+      "beach house"
+     ]
+    },
+    {
+     "src": "assets/img/playa-rah/pr-deluxe-twin-house",
+     "caption": "Deluxe Twin House",
+     "for": [
+      "townhouses",
+      "twin"
+     ]
+    },
+    {
+     "src": "assets/img/playa-rah/pr-horizon-beach-house",
+     "caption": "Horizon Beach House"
+    },
+    {
+     "src": "assets/img/playa-rah/pr-beachfront-mansion",
+     "caption": "Beachfront Mansion"
+    },
+    {
+     "src": "assets/img/playa-rah/pr-mansion-entrance",
+     "caption": "Beachfront Mansion entrance"
+    },
+    {
+     "src": "assets/img/playa-rah/pr-sea-view-villa",
+     "caption": "Sea View One-Storey Villa"
+    },
+    {
+     "src": "assets/img/playa-rah/pr-beach-house-villa",
+     "caption": "Beach House Villa"
+    }
    ],
    "intro": "240 acres around more than 25 swimmable lagoons. Phase 3 brings the G Serviced Chalets, managed by G Hotel.",
    "facts": [
@@ -936,7 +1086,7 @@
     "dark3": "#082a33",
     "accent": "#f08a5d"
    },
-   "heroImage": "assets/img/playa-rah/pr-hero",
+   "heroImage": "assets/img/playa-rah/pr-horizon-beach-house",
    "video": null,
    "amenities": [
     [
@@ -950,7 +1100,8 @@
    ],
    "inventory": {
     "project": "playa-rah"
-   }
+   },
+   "homesFallback": null
   },
   {
    "id": "playa",
@@ -961,12 +1112,37 @@
    "illustrative": false,
    "image": "assets/img/playa/pl-hero",
    "gallery": [
-    "assets/img/playa/pl-lagoons",
-    "assets/img/playa/pl-gvillas-lagoon",
-    "assets/img/playa/pl-promenade",
-    "assets/img/playa/pl-gvillage",
-    "assets/img/playa/pl-club",
-    "assets/img/playa/pl-cabins"
+    {
+     "src": "assets/img/playa/pl-gvillage",
+     "caption": "G Village chalets",
+     "for": [
+      "chalets",
+      "lofts"
+     ]
+    },
+    {
+     "src": "assets/img/playa/pl-cabins",
+     "caption": "Playa Cabins",
+     "for": [
+      "cabanas"
+     ]
+    },
+    {
+     "src": "assets/img/playa/pl-gvillas-lagoon",
+     "caption": "G Villas on the lagoon"
+    },
+    {
+     "src": "assets/img/playa/pl-lagoons",
+     "caption": "Lagoons behind the beach"
+    },
+    {
+     "src": "assets/img/playa/pl-club",
+     "caption": "Playa Sporting Club"
+    },
+    {
+     "src": "assets/img/playa/pl-promenade",
+     "caption": "The promenade"
+    }
    ],
    "intro": "An operating resort on 1.5 km of Ghazala Bay. G Village adds chalets, duplexes and twin villas; Phase 1 and 2 offer standalone villas and townhomes.",
    "facts": [
@@ -1011,6 +1187,7 @@
    "brochures": [
     "playa-presentation",
     "playa-gvillage",
+    "playa-gvillas",
     "playa-cabins"
    ],
    "slug": "playa-ghazala",
@@ -1024,9 +1201,9 @@
    },
    "heroImage": "assets/img/playa/pl-hero",
    "video": {
-    "loop": "assets/video/playa-loop.mp4",
-    "film": "assets/video/playa-film.mp4",
-    "poster": "assets/video/playa-poster.jpg"
+    "loop": "assets/video/playa-loop-beach.mp4",
+    "film": "assets/video/playa-film-full.mp4",
+    "poster": "assets/video/playa-poster-beach.jpg"
    },
    "amenities": [
     [
@@ -1042,7 +1219,8 @@
      "Cable park"
     ],
     "promenade"
-   ]
+   ],
+   "homesFallback": "assets/img/playa/pl-hero"
   },
   {
    "id": "seashell",
@@ -1051,12 +1229,8 @@
    "place": "KM 135, Sidi Abdelrahman",
    "status": "Delivered",
    "illustrative": false,
-   "image": "assets/img/seashell/ss-hero",
-   "gallery": [
-    "assets/img/seashell/ss-coast",
-    "assets/img/seashell/ss-terrace",
-    "assets/img/seashell/ss-beach"
-   ],
+   "image": null,
+   "gallery": [],
    "intro": "The original Seashell on Sidi Abdelrahman bay. Remaining developer units sell for cash with handover in three months, alongside a resale desk.",
    "facts": [
     [
@@ -1088,9 +1262,7 @@
      "ss-cash"
     ]
    },
-   "brochures": [
-    "seashell-gvillas"
-   ],
+   "brochures": [],
    "slug": "seashell",
    "wordmark": "seashell",
    "heroTitle": "The original Seashell, delivered and lived in.",
@@ -1100,7 +1272,7 @@
     "dark3": "#0b1e2f",
     "accent": "#e7c9a6"
    },
-   "heroImage": "assets/img/seashell/ss-hero",
+   "heroImage": null,
    "video": null,
    "amenities": [
     [
@@ -1115,7 +1287,8 @@
      "beach",
      "Sidi Abdelrahman bay"
     ]
-   ]
+   ],
+   "homesFallback": null
   },
   {
    "id": "ein-bay",

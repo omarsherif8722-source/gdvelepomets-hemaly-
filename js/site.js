@@ -1115,7 +1115,13 @@
     const homesEl = $("[data-p-homes]");
     const rows = [...(p.homes || []).map((x) => ({ name: x.name, from: x.from })), ...homeGroups(unitsFor(ctx, p))];
     const full = p.parent ? `${p.parent} ${p.name}` : p.name;
-    const pics = [p.heroImage, ...(p.gallery || [])].filter(Boolean);
+    // Gallery pictures, each with its caption and the homes it shows ("for": words from the home's name)
+    const gal = (p.gallery || []).map((g) => (typeof g === "string" ? { src: g } : g));
+    const fallback = p.homesFallback === undefined ? p.heroImage : p.homesFallback;
+    const picFor = (name) => {
+      const n = name.toLowerCase();
+      return gal.find((g) => (g.for || []).some((k) => n.includes(k))) || (fallback ? { src: fallback, caption: `${full}, ${p.place}` } : null);
+    };
     // The project's official terms: its plan and cash facts, or the down payment from its first payment plan
     const planFacts = p.facts.filter(([k, v]) => /^(plan|cash)$/i.test(k) || /^\d+(?:\.\d+)?%(?: \+ \d+(?:\.\d+)?%)?, \d+ years$/.test(v)).flatMap(([k, v]) => factItems(k, v));
     if (!planFacts.some((x) => /Down payment$/.test(x.label))) {
@@ -1142,7 +1148,7 @@
           Exact unit numbers, positions and today's released holds are shared directly by phone or WhatsApp.</li>
         <li class="homes__info homes__info--accent"><strong>Compare before you choose</strong>
           Ask us to compare ${esc(r.name)} with the other homes at ${esc(full)} before you decide.</li>`;
-      const pic = pics.length ? pics[i % pics.length] : null;
+      const pic = picFor(r.name);
       const offer = r.from
         ? `From ${egp(r.from)} EGP${down ? `, with ${down} down` : ""}${years ? ` and up to ${years} years to pay` : ""}. Call us for the exact amount to reserve.`
         : `Call us for the available units, prices and payment plan.`;
@@ -1153,7 +1159,7 @@
             <p class="plan-card__meta">${esc(p.place)}</p>
           </div>
           <div class="plan-card__body">
-            ${pic ? `<button class="plan-card__img plan-card__img--photo" type="button" data-zoom="${esc(u(pic))}.jpg" aria-label="View a larger picture of ${esc(p.name)}">${picture(pic, `${p.name}, ${p.place}`, "(min-width: 960px) 30vw, 100vw")}${p.illustrative ? "<span>Illustrative image</span>" : ""}</button>` : ""}
+            ${pic ? `<button class="plan-card__img plan-card__img--photo" type="button" data-zoom="${esc(u(pic.src))}.jpg" data-caption="${esc(pic.caption || full)}" aria-label="View a larger picture: ${esc(pic.caption || full)}">${picture(pic.src, pic.caption || `${p.name}, ${p.place}`, "(min-width: 960px) 30vw, 100vw")}${p.illustrative ? "<span>Illustrative image</span>" : pic.caption ? `<span>${esc(pic.caption)}</span>` : ""}</button>` : ""}
             <div>
               <p class="plan-card__offer">${offer}</p>
               <p class="plan-card__variants">We hold the full availability sheet for ${esc(full)}: exact units, positions and released holds.</p>
@@ -1180,7 +1186,7 @@
     if (phSwitch) initSeg(phSwitch, (b) => showHome(Number(b.dataset.home)));
     $("[data-ph-plan]", homesEl).addEventListener("click", (e) => {
       const z = e.target.closest("[data-zoom]");
-      if (z) openLightbox([{ src: z.dataset.zoom, caption: `${full}${p.illustrative ? " (illustrative image)" : ""}` }]);
+      if (z) openLightbox([{ src: z.dataset.zoom, caption: `${z.dataset.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
     });
     showHome(0);
 
@@ -1190,7 +1196,11 @@
 
     // Gallery
     const galEl = $("[data-p-gallery]");
-    if (galEl) mountGallery(galEl, [p.heroImage, ...(p.gallery || [])].filter(Boolean).map((b, i) => ({ base: b, caption: `${p.name}${i ? "" : `, ${p.place}`}` })));
+    if (galEl) {
+      const items = gal.map((g) => ({ base: g.src, caption: g.caption ? `${g.caption}, ${p.name}` : p.name }));
+      if (p.heroImage && !gal.some((g) => g.src === p.heroImage)) items.unshift({ base: p.heroImage, caption: `${p.name}, ${p.place}` });
+      mountGallery(galEl, items);
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -1254,7 +1264,7 @@
   // A home's own name, without the price-list codes (Lagoon Chalet 01A, Grand Beach House 03 - G)
   const tidyName = (t) => t
     .replace(/^Fully Finished\s+/i, "").replace(/^Dwellings\s+\d+\s+/i, "")
-    .replace(/\s+\d+[A-Z]?(?:\s*-\s*[A-Z])?$/i, "").replace(/-[a-z]$/i, "")
+    .replace(/\s+\d+[A-Z]?(?:\s*-\s*[A-Z])?$/i, "").replace(/\s+-\s+[A-Z]$/, "").replace(/-[a-z]$/i, "")
     .replace(/\bWith\b/g, "with").replace(/\s+/g, " ").trim();
 
   // Every home on file for a project: its inventory units, then its published "from" prices
@@ -1517,12 +1527,12 @@
     { id: "seashell-rah-launch", region: "coast", title: "Seashell Ras El Hekma — New Launch", meta: "August 2025 e-brochure · KM 194. Lagoon View chalets, G Residence lofts & duplexes and masterplan.", cover: "assets/img/seashell-rah/sr-chalets" },
     { id: "seashell-rah-waterfront", region: "coast", title: "Seashell Ras El Hekma — Waterfront Villas", meta: "Phase 2 Villas e-brochure · KM 194. Grand Villas, beachfront standalone homes and private pools.", cover: "assets/img/seashell-rah/sr-grand-villa" },
     { id: "seashell-rah-beach", region: "coast", title: "Seashell Ras El Hekma — Beach Living", meta: "Beach Living presentation · KM 194. Swimmable Crystal Lagoons, sandy islands and G Cabanas.", cover: "assets/img/seashell-rah/sr-hero" },
-    { id: "playa-rah-brochure", region: "coast", title: "Playa Ras El Hekma — Updated Brochure", meta: "129 pages · KM 204. 25+ swimmable lagoons, Horizon & Grand Beach Houses and G Hotel serviced chalets.", cover: "assets/img/playa-rah/pr-onestorey" },
-    { id: "playa-rah-twinhouse", region: "coast", title: "Playa Ras El Hekma — Deluxe Twinhouses", meta: "Twinhouse release · KM 204. Private pool twin villas, plot orientations and floor layouts.", cover: "assets/img/playa-rah/pr-twinhouse" },
+    { id: "playa-rah-brochure", region: "coast", title: "Playa Ras El Hekma — Updated Brochure", meta: "129 pages · KM 204. 25+ swimmable lagoons, Horizon & Grand Beach Houses and G Hotel serviced chalets.", cover: "assets/img/playa-rah/pr-horizon-beach-house" },
+    { id: "playa-rah-twinhouse", region: "coast", title: "Playa Ras El Hekma — Deluxe Twin Houses", meta: "Available twin houses · KM 204. Deluxe Twin Houses with private pools in Phase 3.", cover: "assets/img/playa-rah/pr-deluxe-twin-house" },
     { id: "playa-presentation", region: "coast", title: "Playa Ghazala — Client Presentation", meta: "Ghazala Bay · KM 141. 1.5 km Mediterranean beachfront, Crystal Lagoons, Sports Club and masterplan.", cover: "assets/img/playa/pl-hero" },
     { id: "playa-gvillage", region: "coast", title: "G Village, Playa Ghazala", meta: "E-brochure · Ghazala Bay. Terracotta chalets, garden duplexes and twin villas with 10% down.", cover: "assets/img/playa/pl-gvillage" },
     { id: "playa-cabins", region: "coast", title: "Playa Cabins, Ghazala Bay", meta: "Cabins e-brochure · Ghazala Bay. Beachside archway cabins delivering in 6 months.", cover: "assets/img/playa/pl-cabins" },
-    { id: "seashell-gvillas", region: "coast", title: "Seashell & G Villas, Ghazala Bay", meta: "Flagship e-brochure · Sidi Abdelrahman. Delivered beachfront villas, lagoon residences and Seashell Walk.", cover: "assets/img/seashell/ss-hero" },
+    { id: "playa-gvillas", region: "coast", title: "G Villas, Playa Ghazala", meta: "E-brochure, July 2021 · Ghazala Bay. Lagoon-front villas with gardens, beside Playa's beach.", cover: "assets/img/playa/pl-gvillas-lagoon" },
   ];
 
   function renderBooks() {

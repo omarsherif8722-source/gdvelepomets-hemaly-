@@ -301,8 +301,11 @@ def hero(word, brand, title, lede, wa_text, video=None, image=None, illustrative
         </video>'''
         film_btn = f'''<button class="btn btn--light" type="button" data-film-open>{PLAY_SVG} Play the film</button>
             '''
-    else:
+    elif image:
         media = f'<div class="hero__video hero__img" aria-hidden="true">{img(image, "", "100vw", eager=True)}</div>'
+        film_btn = ""
+    else:  # no official pictures yet: the wordmark on the project's colour
+        media = '<div class="hero__video hero__plain" aria-hidden="true"></div>'
         film_btn = ""
     explore_btn = (f'\n          <a class="btn btn--light hero__explore" href="{explore[1]}">Explore {h(explore[0])} {DOWN_SVG}</a>'
                    if explore else "")
@@ -400,7 +403,7 @@ def tail(film=None):
     <div class="wrap footer__grid">
       <p class="footer__mark">Mahmoud Elhemaly <span>Private real estate advisory</span></p>
       <p class="footer__legal" data-disclaimer>Independent advisory for G Developments projects in Egypt. This is not the official G Developments website. Prices, payment plans and availability come from developer releases and are confirmed at reservation.</p>
-      <p class="footer__legal">Images, masterplans and films across NEWKAIRO, NEWGIZA, Artlife, Meditown, IVY, Seashell and Playa are from official G Developments releases. Ein Bay imagery is illustrative. © 2026 · <button type="button" class="footer__link" data-privacy-open>Privacy and ad measurement</button></p>
+      <p class="footer__legal">Images, masterplans and films across NEWKAIRO, NEWGIZA, Artlife, Meditown, IVY, Seashell Ras El Hekma and Playa are from official G Developments releases. Ein Bay imagery is illustrative. © 2026 · <button type="button" class="footer__link" data-privacy-open>Privacy and ad measurement</button></p>
     </div>
   </footer>
 
