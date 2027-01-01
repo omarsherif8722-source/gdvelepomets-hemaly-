@@ -1325,7 +1325,7 @@
     ],
     [
      "Golf",
-     "Einbay Golf Resort"
+     "27 holes"
     ],
     [
      "Units",
@@ -1333,6 +1333,7 @@
     ]
    ],
    "highlights": [
+    "Part of the 27-hole Sokhna Golf Club",
     "U-shaped plan stepped down the hillside",
     "Warm winters on the Red Sea",
     "Chalets, townhouses, twin houses and villas",
@@ -1353,7 +1354,7 @@
    "amenities": [
     [
      "golf",
-     "Einbay Golf Resort"
+     "27-hole golf club"
     ],
     [
      "sea",
@@ -1367,7 +1368,11 @@
      "pool",
      "Swimming pools"
     ],
-    "gardens"
+    "gardens",
+    [
+     "security",
+     "24/7 security"
+    ]
    ]
   }
  ],
