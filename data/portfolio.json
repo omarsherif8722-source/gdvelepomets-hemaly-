@@ -1299,7 +1299,21 @@
    "illustrative": true,
    "image": "assets/images/ein-bay-sokhna",
    "gallery": [],
-   "intro": "A year-round Red Sea address stepped into the hillside around The G Einbay Golf Resort, ninety minutes from New Cairo.",
+   "homes": [
+    {
+     "name": "Chalets"
+    },
+    {
+     "name": "Townhouses"
+    },
+    {
+     "name": "Twin houses"
+    },
+    {
+     "name": "Villas"
+    }
+   ],
+   "intro": "A year-round Red Sea address stepped into the hillside around The G Einbay Golf Resort, ninety minutes from New Cairo. The U-shaped plan turns chalets, townhouses, twin houses and villas towards the sea, pools and gardens.",
    "facts": [
     [
      "Drive",
@@ -1319,9 +1333,9 @@
     ]
    ],
    "highlights": [
-    "Golf and sea views",
+    "U-shaped plan stepped down the hillside",
     "Warm winters on the Red Sea",
-    "Chalets, townhouses and villas",
+    "Chalets, townhouses, twin houses and villas",
     "Releases and resale on request"
    ],
    "brochures": [],
@@ -1344,7 +1358,16 @@
     [
      "sea",
      "Red Sea, warm all winter"
-    ]
+    ],
+    [
+     "beach",
+     "Sandy beach"
+    ],
+    [
+     "pool",
+     "Swimming pools"
+    ],
+    "gardens"
    ]
   }
  ],

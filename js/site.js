@@ -1138,7 +1138,7 @@
       const r = rows[i] || { name: full, from: null };
       $("[data-ph-band]", homesEl).innerHTML = r.from
         ? `<strong>${esc(r.name)}</strong> · From <strong>${egp(r.from)} EGP</strong>`
-        : `<strong>${esc(full)}</strong> · Units and prices on request`;
+        : `<strong>${esc(r.name)}</strong> · Units and prices on request`;
       $("[data-ph-list]", homesEl).innerHTML = `
         <li class="homes__figures"><dl class="facts facts--dark facts--key">${[
           r.from ? { label: "Starting price", num: short(r.from), unit: "EGP", note: r.name } : { label: "Starting price", text: "On request", note: "ask a salesperson" },
