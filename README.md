@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript, so any static host serves it as-is (Render, GitH
 
 - `/` NEWKAIRO home: the NEWKAIRO film through the wordmark, the four NEWKAIRO parcels, the portfolio, payment plans, brochures and contact.
 - `/krypton/` Krypton, a NEWKAIRO parcel: floor plans, floor by floor, payments, gallery and brochures.
-- One themed page per project: `/golf-views/`, `/neon-views/`, `/urban-living/`, `/newgiza/`, `/artlife/`, `/meditown/`, `/ivy/`, `/seashell-ras-el-hekma/`, `/playa-ras-el-hekma/`, `/playa-ghazala/`, `/seashell/`, `/ein-bay/`, `/ein-resort/`.
+- One themed page per project: `/golf-views/`, `/neon-views/`, `/urban-living/`, `/newgiza/`, `/artlife/`, `/meditown/`, `/ivy/`, `/seashell-ras-el-hekma/`, `/playa-ras-el-hekma/`, `/playa-ghazala/`, `/seashell/`, `/hacienda-red/`, `/ein-bay/`, `/ein-resort/`.
 
 All pages are generated from shared parts by `python3 scripts/build_pages.py`. Each project's text, colours (`theme`), wordmark, images and video live in `data/portfolio.json`.
 
@@ -27,7 +27,7 @@ then run `python3 scripts/build_pages.py` and push. The page switches from the s
 | --- | --- | --- |
 | Hero | The Krypton film plays through the "krypton" wordmark, then opens full screen on scroll | `assets/video/` |
 | Krypton | Tabs for the place, 25 floor plans with room sizes, floor-by-floor released units (Blocks 1–2), payment steps and a gallery | `data/krypton.json`, `assets/img/plans/` |
-| Portfolio | Destination tabs (East Cairo, West Cairo, North Coast, Ain Sokhna), 14 projects, a details panel with homes, payment terms and brochures | `data/portfolio.json` |
+| Portfolio | Destination tabs (East Cairo, West Cairo, North Coast, Ain Sokhna), 15 projects, a details panel with homes, payment terms and brochures | `data/portfolio.json` |
 | Payment plans | Every destination and phase from the Standard Payment Plans of October 18, 2026, with a price input, schedule, maintenance and cash price | `data/payment_terms.json` |
 | Brochures | Krypton Blocks 1 and 2, Golf Views and Neon Views PDFs, compressed for the web | `assets/brochures/` |
 | Contact | WhatsApp and "Call a salesperson" on +20 122 727 5122, and a brief form that opens WhatsApp pre-filled | `data/site_config.json` |

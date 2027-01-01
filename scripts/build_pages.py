@@ -333,10 +333,10 @@ def hero(word, brand, title, lede, wa_text, video=None, image=None, illustrative
 
 INTERESTS = ["Krypton, NEWKAIRO", "Golf Views, NEWKAIRO", "Neon Views, NEWKAIRO", "Urban Living, NEWKAIRO", "NEWGIZA or Artlife",
              "Meditown, NEWGIZA", "IVY New Zayed", "Seashell Ras El Hekma", "Playa Ras El Hekma", "Playa Ghazala", "Seashell", "Ein Bay, Ain Sokhna",
-             "Ein Resort, Ain Sokhna",
+             "Ein Resort, Ain Sokhna", "Hacienda Red",
              "Not sure yet, advise me"]
 INTEREST_FOR = {"krypton": 0, "golf-views": 1, "neon-views": 2, "urban-living": 3, "newgiza": 4, "artlife": 4, "meditown": 5, "ivy": 6,
-                "seashell-rah": 7, "playa-rah": 8, "playa": 9, "seashell": 10, "ein-bay": 11, "ein-resort": 12}
+                "seashell-rah": 7, "playa-rah": 8, "playa": 9, "seashell": 10, "ein-bay": 11, "ein-resort": 12, "hacienda-red": 13}
 
 
 def contact(selected=None):
@@ -591,7 +591,7 @@ def home_page():
     nk_video = {"loop": "assets/video/newkairo-loop-hd.mp4", "film": "assets/video/newkairo-film-hd.mp4", "poster": "assets/video/newkairo-poster-hd.jpg"}
     nk_cards = "\n".join(parcel_card(x) for x in PROJECTS if x.get("parent") == "NEWKAIRO")
     src = src.replace("{{PARCELS}}", nk_cards)
-    return f'''{head("NEWKAIRO, Krypton and the full portfolio | G Developments", "Private advisory for G Developments in Egypt: NEWKAIRO with Krypton, Golf Views, Neon Views and Urban Living, plus NEWGIZA, IVY, Seashell, Playa, Ein Bay and Ein Resort. Official payment plans and brochures.", "assets/video/newkairo-poster-hd.jpg", NEWKAIRO_THEME, nk_video["poster"])}
+    return f'''{head("NEWKAIRO, Krypton and the full portfolio | G Developments", "Private advisory for G Developments in Egypt: NEWKAIRO with Krypton, Golf Views, Neon Views and Urban Living, plus NEWGIZA, IVY, Seashell, Playa, Hacienda Red, Ein Bay and Ein Resort. Official payment plans and brochures.", "assets/video/newkairo-poster-hd.jpg", NEWKAIRO_THEME, nk_video["poster"])}
 <body data-page="home">
 {masthead()}
 

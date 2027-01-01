@@ -13,7 +13,7 @@
   {
    "id": "coast",
    "name": "North Coast",
-   "line": "Ras El Hekma and Ghazala Bay, on the Mediterranean."
+   "line": "Ras El Hekma, Ghazala Bay and Sidi Abdelrahman, on the Mediterranean."
   },
   {
    "id": "sokhna",
@@ -1289,6 +1289,85 @@
     ]
    ],
    "homesFallback": null
+  },
+  {
+   "id": "hacienda-red",
+   "region": "coast",
+   "name": "Hacienda Red",
+   "place": "KM 139, Sidi Abdelrahman",
+   "status": "Delivered, resale",
+   "illustrative": false,
+   "image": null,
+   "gallery": [],
+   "intro": "A delivered 141-acre resort with 600 metres of beachfront and signature terracotta architecture. Buildings cover only 9% of the land, leaving the rest open around chalets, villas, twin houses and cabanas.",
+   "facts": [
+    [
+     "Beach",
+     "600 m"
+    ],
+    [
+     "Land",
+     "141 acres"
+    ],
+    [
+     "Built",
+     "9% of the land"
+    ],
+    [
+     "Status",
+     "Delivered"
+    ]
+   ],
+   "highlights": [
+    "600 metres of beachfront",
+    "Signature terracotta architecture",
+    "Beachfront restaurants and a commercial strip",
+    "Fully finished homes, resale on request"
+   ],
+   "homes": [
+    {
+     "name": "Chalets"
+    },
+    {
+     "name": "Standalone villas"
+    },
+    {
+     "name": "Twin houses"
+    },
+    {
+     "name": "Cabanas"
+    }
+   ],
+   "brochures": [],
+   "slug": "hacienda-red",
+   "wordmark": "hacienda red",
+   "heroTitle": "600 metres of beach, built in terracotta.",
+   "theme": {
+    "dark": "#4a2118",
+    "dark2": "#6d3324",
+    "dark3": "#2c120c",
+    "accent": "#e9a27c"
+   },
+   "heroImage": null,
+   "video": null,
+   "amenities": [
+    [
+     "beach",
+     "600 m beachfront"
+    ],
+    [
+     "dining",
+     "Beachfront restaurants"
+    ],
+    [
+     "retail",
+     "Commercial strip"
+    ],
+    [
+     "pool",
+     "Swimming pools"
+    ]
+   ]
   },
   {
    "id": "ein-bay",
