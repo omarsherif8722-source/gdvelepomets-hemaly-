@@ -18,7 +18,7 @@
   {
    "id": "sokhna",
    "name": "Ain Sokhna",
-   "line": "Ein Bay, ninety minutes from New Cairo on the Red Sea."
+   "line": "Ein Bay and Ein Resort, ninety minutes from New Cairo on the Red Sea."
   }
  ],
  "projects": [
@@ -1372,6 +1372,63 @@
     [
      "security",
      "24/7 security"
+    ]
+   ]
+  },
+  {
+   "id": "ein-resort",
+   "region": "sokhna",
+   "name": "Ein Resort",
+   "place": "KM 34, Suez–Sokhna Road",
+   "status": "Details on request",
+   "illustrative": false,
+   "image": null,
+   "gallery": [],
+   "intro": "A year-round Red Sea resort at KM 34 with Ein Bay, ninety minutes from New Cairo. The stepped, U-shaped masterplan is anchored by The G Einbay Golf Resort.",
+   "facts": [
+    [
+     "Drive",
+     "90 min from New Cairo"
+    ],
+    [
+     "Season",
+     "Year-round"
+    ],
+    [
+     "Nearby",
+     "Ein Bay"
+    ],
+    [
+     "Units",
+     "On request"
+    ]
+   ],
+   "highlights": [
+    "On the Red Sea at KM 34",
+    "Stepped, U-shaped masterplan",
+    "Anchored by The G Einbay Golf Resort",
+    "Homes and prices on request"
+   ],
+   "brochures": [],
+   "slug": "ein-resort",
+   "wordmark": "ein resort",
+   "heroTitle": "A Red Sea resort for every season.",
+   "theme": {
+    "dark": "#26303f",
+    "dark2": "#38465a",
+    "dark3": "#171e29",
+    "accent": "#e39b6b"
+   },
+   "heroImage": null,
+   "video": null,
+   "amenities": [
+    [
+     "golf",
+     "Einbay Golf Resort"
+    ],
+    [
+     "sea",
+     "Red Sea, warm all winter"
     ]
    ]
   }

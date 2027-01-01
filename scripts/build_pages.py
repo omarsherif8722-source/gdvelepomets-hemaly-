@@ -333,9 +333,10 @@ def hero(word, brand, title, lede, wa_text, video=None, image=None, illustrative
 
 INTERESTS = ["Krypton, NEWKAIRO", "Golf Views, NEWKAIRO", "Neon Views, NEWKAIRO", "Urban Living, NEWKAIRO", "NEWGIZA or Artlife",
              "Meditown, NEWGIZA", "IVY New Zayed", "Seashell Ras El Hekma", "Playa Ras El Hekma", "Playa Ghazala", "Seashell", "Ein Bay, Ain Sokhna",
+             "Ein Resort, Ain Sokhna",
              "Not sure yet, advise me"]
 INTEREST_FOR = {"krypton": 0, "golf-views": 1, "neon-views": 2, "urban-living": 3, "newgiza": 4, "artlife": 4, "meditown": 5, "ivy": 6,
-                "seashell-rah": 7, "playa-rah": 8, "playa": 9, "seashell": 10, "ein-bay": 11}
+                "seashell-rah": 7, "playa-rah": 8, "playa": 9, "seashell": 10, "ein-bay": 11, "ein-resort": 12}
 
 
 def contact(selected=None):
@@ -452,7 +453,7 @@ def siblings(p):
 
 def parcel_card(x):
     t = x["theme"]
-    pic = img(x["heroImage"], f'{x["name"]}, {x["place"]}', "(min-width: 900px) 45vw, 100vw") if x.get("heroImage") else ""
+    pic = img(x["heroImage"], f'{x["name"]}, {x["place"]}', "(min-width: 900px) 45vw, 100vw") if x.get("heroImage") else f'<span class="parcel__word" aria-hidden="true">{h(x["wordmark"])}</span>'
     return f'''          <a class="parcel" href="/{x["slug"]}/" style="--c:{t["dark"]};--a:{t["accent"]}" data-parcel="{x["id"]}">
             <span class="parcel__img">{pic}</span>
             <span class="parcel__body">
@@ -516,7 +517,7 @@ def project_page(p):
           <div class="panel" role="tabpanel" id="pp-books" aria-labelledby="pt-books" hidden>
             <div class="library__grid" data-p-books="{",".join(books)}"></div>
           </div>''' if books else ""
-    body = f'''{head(f'{full_name(p)} | G Developments', f'{full_name(p)}: {p["heroTitle"]} {p["intro"]}', (p.get("heroImage") or "assets/img/krypton/kr-dusk") + ".jpg", t, (p.get("video") or {}).get("poster"))}
+    body = f'''{head(f'{full_name(p)} | G Developments', f'{full_name(p)}: {p["heroTitle"]} {p["intro"]}', p["heroImage"] + ".jpg" if p.get("heroImage") else "apple-touch-icon.png", t, (p.get("video") or {}).get("poster"))}
 <body data-page="project" data-project="{p["id"]}">
 {masthead(p["slug"])}
 
@@ -590,7 +591,7 @@ def home_page():
     nk_video = {"loop": "assets/video/newkairo-loop-hd.mp4", "film": "assets/video/newkairo-film-hd.mp4", "poster": "assets/video/newkairo-poster-hd.jpg"}
     nk_cards = "\n".join(parcel_card(x) for x in PROJECTS if x.get("parent") == "NEWKAIRO")
     src = src.replace("{{PARCELS}}", nk_cards)
-    return f'''{head("NEWKAIRO, Krypton and the full portfolio | G Developments", "Private advisory for G Developments in Egypt: NEWKAIRO with Krypton, Golf Views, Neon Views and Urban Living, plus NEWGIZA, IVY, Seashell, Playa and Ein Bay. Official payment plans and brochures.", "assets/video/newkairo-poster-hd.jpg", NEWKAIRO_THEME, nk_video["poster"])}
+    return f'''{head("NEWKAIRO, Krypton and the full portfolio | G Developments", "Private advisory for G Developments in Egypt: NEWKAIRO with Krypton, Golf Views, Neon Views and Urban Living, plus NEWGIZA, IVY, Seashell, Playa, Ein Bay and Ein Resort. Official payment plans and brochures.", "assets/video/newkairo-poster-hd.jpg", NEWKAIRO_THEME, nk_video["poster"])}
 <body data-page="home">
 {masthead()}
 

@@ -1016,7 +1016,7 @@
       const pay = p.payment ? ctx.planById[p.payment.phases[0]] : null;
       view.innerHTML = `
         <figure class="atlas__figure">
-          ${p.image ? picture(p.image, `${p.name}, ${p.place}`, "(min-width: 960px) 55vw, 100vw") : `<div class="typo-panel"><span>${esc(p.name)}</span></div>`}
+          ${p.image ? picture(p.image, `${p.name}, ${p.place}`, "(min-width: 960px) 55vw, 100vw") : `<div class="typo-panel" style="--c:${p.theme.dark2};--d:${p.theme.dark3};--a:${p.theme.accent}"><span>${esc(p.name)}</span></div>`}
           ${p.illustrative && p.image ? "<figcaption>Illustrative image</figcaption>" : ""}
         </figure>
         <p class="atlas__place">${esc(p.place)}</p>
@@ -1147,7 +1147,7 @@
         <li class="homes__info"><strong>Released units &amp; holds</strong>
           Exact unit numbers, positions and today's released holds are shared directly by phone or WhatsApp.</li>
         <li class="homes__info homes__info--accent"><strong>Compare before you choose</strong>
-          Ask us to compare ${esc(r.name)} with the other homes at ${esc(full)} before you decide.</li>`;
+          ${rows.length ? `Ask us to compare ${esc(r.name)} with the other homes at ${esc(full)} before you decide.` : `Ask us to compare ${esc(full)} with the other G Developments projects before you decide.`}</li>`;
       const pic = picFor(r.name);
       const offer = r.from
         ? `From ${egp(r.from)} EGP${down ? `, with ${down} down` : ""}${years ? ` and up to ${years} years to pay` : ""}. Call us for the exact amount to reserve.`
@@ -1155,20 +1155,20 @@
       $("[data-ph-plan]", homesEl).innerHTML = `
         <article class="plan-card">
           <div class="plan-card__head">
-            <h3 class="plan-card__title">${esc(r.name)} <span>/</span> ${esc(p.name)}</h3>
+            <h3 class="plan-card__title">${rows.length ? `${esc(r.name)} <span>/</span> ` : ""}${esc(p.name)}</h3>
             <p class="plan-card__meta">${esc(p.place)}</p>
           </div>
           <div class="plan-card__body">
             ${pic ? `<button class="plan-card__img plan-card__img--photo" type="button" data-zoom="${esc(u(pic.src))}.jpg" data-caption="${esc(pic.caption || full)}" aria-label="View a larger picture: ${esc(pic.caption || full)}">${picture(pic.src, pic.caption || `${p.name}, ${p.place}`, "(min-width: 960px) 30vw, 100vw")}${p.illustrative ? "<span>Illustrative image</span>" : pic.caption ? `<span>${esc(pic.caption)}</span>` : ""}</button>` : ""}
             <div>
               <p class="plan-card__offer">${offer}</p>
-              <p class="plan-card__variants">We hold the full availability sheet for ${esc(full)}: exact units, positions and released holds.</p>
+              <p class="plan-card__variants">${rows.some((x) => x.from) ? `We hold the full availability sheet for ${esc(full)}: exact units, positions and released holds.` : `Homes at ${esc(full)} are offered on request. We will confirm what is available now.`}</p>
               <p class="plan-card__variants"><strong>Call or message now</strong> to receive the exact available unit numbers, the net cash price and the payment schedule.</p>
             </div>
           </div>
           <div class="plan-card__actions">
             <a class="btn btn--red btn--small" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-            <a class="btn btn--dark btn--small" href="${wa(`Hello Mahmoud, I'm looking at ${r.name} at ${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
+            <a class="btn btn--dark btn--small" href="${wa(`Hello Mahmoud, I'm looking at ${rows.length ? `${r.name} at ` : ""}${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
           </div>
         </article>`;
     }

@@ -423,7 +423,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .atlas__figure img { width: 100%; height: 100%; object-fit: cover; animation: img-in 0.9s var(--ease); }
 @keyframes img-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
 .atlas__figure figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 12.5px; color: #fff; background: rgba(34, 31, 32, 0.55); padding: 4px 10px; border-radius: 999px; }
-.typo-panel { display: grid; place-items: end start; height: 100%; padding: clamp(24px, 4vw, 48px); background: var(--oxblood); color: #fff; }
+.typo-panel { display: grid; place-items: end start; height: 100%; padding: clamp(24px, 4vw, 48px); background: radial-gradient(95% 75% at 80% 12%, color-mix(in srgb, var(--a, var(--vermilion)) 70%, transparent) 0%, transparent 68%), linear-gradient(165deg, var(--c, var(--oxblood-2)), var(--d, var(--oxblood-3))); color: #fff; }
 .typo-panel span { font-family: var(--display); font-size: clamp(40px, 5vw, 80px); line-height: 0.9; letter-spacing: -0.03em; }
 .atlas__place { margin: 18px 0 4px; font-size: 14.5px; color: var(--stone); }
 .atlas__title { font-family: var(--display); font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; margin-bottom: 10px; }
@@ -938,7 +938,8 @@ dialog::backdrop { background: rgba(34, 11, 14, 0.72); backdrop-filter: blur(3px
 
 /* ---------- Multi-page: hero image, parcels, project pages ---------- */
 .hero__img img { width: 100%; height: 100%; object-fit: cover; }
-.hero__plain { background: radial-gradient(110% 80% at 78% 18%, color-mix(in srgb, var(--vermilion) 38%, transparent) 0%, transparent 60%), linear-gradient(160deg, var(--oxblood-2), var(--oxblood-3)); }
+.hero__plain { background: radial-gradient(75% 90% at 76% 22%, color-mix(in srgb, var(--vermilion) 80%, transparent) 0%, transparent 70%), linear-gradient(160deg, var(--oxblood-2), var(--oxblood-3)); }
+.hero__plain + .hero__shade { opacity: 0.35; }
 .hero__tag { position: absolute; top: calc(var(--mast) + 14px); right: var(--gutter); z-index: 2; margin: 0; font-size: 12.5px; color: #fff; background: rgba(0,0,0,0.35); padding: 4px 10px; border-radius: 999px; }
 
 .parcels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -946,6 +947,7 @@ dialog::backdrop { background: rgba(34, 11, 14, 0.72); backdrop-filter: blur(3px
 .parcel:hover { transform: translateY(-3px); }
 .parcel__img { display: block; aspect-ratio: 16 / 8.5; overflow: hidden; background: rgba(0,0,0,0.25); }
 .parcel__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.parcel__word { display: grid; place-items: center; height: 100%; font-family: var(--display); font-size: clamp(48px, 7vw, 104px); line-height: 1; letter-spacing: -0.03em; color: var(--a, #fff); }
 .parcel:hover .parcel__img img { transform: scale(1.04); }
 .parcel__body { display: grid; gap: 4px; padding: 18px 22px 22px; align-content: start; }
 .parcel__parent { font-size: 13px; letter-spacing: 0.04em; color: var(--a, var(--vermilion)); }
