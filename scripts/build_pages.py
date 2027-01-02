@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.dont_write_bytecode = True
 import arabic  # noqa: E402
 from guides import GUIDES  # noqa: E402
-AR_ON = bool(arabic.TEXT)
+AR_ON = bool(arabic.AR.get("live"))  # "live" in data/ar.json: true publishes the Arabic pages
 SITE = "https://mahmoud-elhemaly.onrender.com"  # the live address: search engines are always pointed here
 P = json.loads((ROOT / "data/portfolio.json").read_text())
 PROJECTS = P["projects"]
@@ -798,13 +798,14 @@ def main():
             out = ROOT / ("ar" if lang == "ar" else ".") / path.strip("/") / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(finish(page, path, lang))
-    urls = "\n".join(f'''  <url><loc>{SITE}{pre}{path}</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}/ar{path}"/></url>''' for path, *_ in pages for pre in (("", "/ar") if AR_ON else ("",)))
+    alternates = lambda path: f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}/ar{path}"/>' if AR_ON else ""
+    urls = "\n".join(f'''  <url><loc>{SITE}{pre}{path}</loc>{alternates(path)}</url>''' for path, *_ in pages for pre in (("", "/ar") if AR_ON else ("",)))
     (ROOT / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {urls}
 </urlset>
 ''')
-    print("Wrote", len(pages), "pages in English and Arabic, and sitemap.xml")
+    print("Wrote", len(pages), "pages in English and Arabic, and sitemap.xml" if AR_ON else "pages in English (Arabic is off in data/ar.json), and sitemap.xml")
     if arabic.missing:
         print(len(arabic.missing), "strings have no Arabic yet (add them to data/ar.json):")
         for s, where in arabic.missing.items():

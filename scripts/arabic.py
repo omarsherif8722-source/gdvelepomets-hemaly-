@@ -1,7 +1,7 @@
 """Turns a finished English page into its Arabic page, using data/ar.json.
 
 data/ar.json: "text" maps an English string to Arabic; "patterns" are [regex, replacement] pairs for strings with
-numbers or names in them ($1, $2... are translated too). js/ar.js uses the same file for what the script draws,
+numbers or names in them ($1, $2... are translated too, and the rule is skipped if one of them cannot be). js/ar.js uses the same file for what the script draws,
 so a string has to be added only once. Brand names and anything in "keep" stay as they are.
 """
 import html
@@ -26,8 +26,19 @@ def tr(s):
     for rx, to in PATTERNS:
         m = rx.match(s)
         if m:
-            return re.sub(r"\$(\d)", lambda g: (tr(m[int(g[1])]) or m[int(g[1])]) if m[int(g[1])] else "", to)
+            parts = [_part(x) for x in m.groups()]
+            if None not in parts:
+                return re.sub(r"\$(\d)", lambda g: parts[int(g[1]) - 1], to)
     return None
+
+
+def _part(x):
+    """A piece of a longer string: as it is when it needs no Arabic, None when it does and has none."""
+    if not x:
+        return ""
+    if not re.search(r"[A-Za-z]", x) or KEEP.fullmatch(x):
+        return x
+    return tr(x)
 
 
 def _swap(raw, where):

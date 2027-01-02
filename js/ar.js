@@ -9,12 +9,16 @@
   const missing = new Set(); // for checking: window.AR_MISSING lists what has no Arabic yet
   window.AR_MISSING = missing;
 
+  // A piece of a longer string: as it is when it needs no Arabic, null when it does and has none
+  const part = (x) => (!x ? "" : !latin.test(x) || keepRx.test(x) ? x : tr(x));
   function tr(s) {
     s = s.replace(/\s+/g, " ").trim();
     if (Object.hasOwn(text, s)) return text[s];
     for (const [rx, to] of rules) {
       const m = rx.exec(s);
-      if (m) return to.replace(/\$(\d)/g, (_, i) => (m[i] ? tr(m[i]) ?? m[i] : ""));
+      if (!m) continue;
+      const parts = m.slice(1).map(part);
+      if (!parts.includes(null)) return to.replace(/\$(\d)/g, (_, i) => parts[i - 1]);
     }
     return null;
   }
