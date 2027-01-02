@@ -1180,6 +1180,15 @@ dialog::backdrop { background: rgba(34, 11, 14, 0.72); backdrop-filter: blur(3px
 .guide-hero__lede { margin: 14px 0 0; max-width: 52ch; font-size: 19px; line-height: 1.5; }
 .guide { padding-block: var(--section) 0; }
 .guide__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 40px clamp(32px, 6vw, 88px); align-items: start; }
+.guide__grid--wide { grid-template-columns: minmax(0, 1fr); }
+.guide__grid--wide .guide__text { max-width: 860px; }
+.guide__table { margin: 0 0 2.2em; overflow-x: auto; }
+.guide__table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.guide__table th, .guide__table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--mist); text-align: start; vertical-align: top; }
+[dir="rtl"] .guide__table th, [dir="rtl"] .guide__table td { padding: 14px 0 14px 16px; }
+.guide__table--narrow table { min-width: 0; }
+.guide__table thead th { font-weight: 600; font-size: 14px; }
+.guide__table tbody th { font-weight: 600; }
 .guide__facts { order: 2; position: sticky; top: calc(var(--mast) + 24px); padding: 10px 22px; background: var(--sand); }
 .guide__facts .home-facts { margin: 0; }
 .guide__text { max-width: 66ch; font-size: 18px; line-height: 1.7; }

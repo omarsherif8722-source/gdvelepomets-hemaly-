@@ -905,6 +905,7 @@
   "ground floor, first floor and penthouse": "الأرضي والأول والبنتهاوس",
   "ground floor, two homes side by side": "الدور الأرضي، وحدتان متجاورتان",
   "second and third floor": "الثاني والثالث",
+  "Al Borsa": "جريدة البورصة",
   "option a": "نموذج A",
   "option b": "نموذج B",
   "Buildings B-03, B-10, B-11 and B-12, NEWKAIRO": "مباني B-03 وB-10 وB-11 وB-12، نيو كايرو",
@@ -927,7 +928,13 @@
   "IVY and IVY Lakes": "آيفي وآيفي ليكس",
   "A low-rise town around a lake in New Zayed, with a new phase on the way.": "مدينة منخفضة الارتفاع حول بحيرة في نيو زايد، ومرحلة جديدة في الطريق.",
   "From one city beside the Pyramids to twelve addresses across Egypt.": "من مدينة واحدة بجوار الأهرامات إلى اثني عشر عنواناً في مصر.",
-  "The developer who set out to build a city instead of a compound.": "المطور الذي أراد بناء مدينة لا مجرد كومباوند."
+  "The developer who set out to build a city instead of a compound.": "المطور الذي أراد بناء مدينة لا مجرد كومباوند.",
+  "Two resorts share the name: one you can use this summer, and one still being built.": "قريتان بالاسم نفسه: واحدة جاهزة لهذا الصيف، والثانية ما زالت تحت الإنشاء.",
+  "A beach resort that is already open, and a newer one built around its lagoons.": "قرية شاطئية تعمل بالفعل، وأخرى أحدث حول اللاجونات.",
+  "Seashell or Playa?": "سي شيل أم بلايا؟",
+  "Four resorts, one developer. Here is how they differ.": "أربع قرى ومطور واحد. هذا هو الفرق بينها.",
+  "NEWGIZA or NEWKAIRO?": "نيو جيزة أم نيو كايرو؟",
+  "The same idea on two sides of Cairo, at two very different ages.": "الفكرة نفسها على جانبي القاهرة، مع فرق كبير في العمر."
  },
  "patterns": [
   [
@@ -935,7 +942,11 @@
    "$1 – $2 جنيه للقسط"
   ],
   [
-   "(\\d bed) · ([\\d.,]+(?: – [\\d.,]+)? m²)(.*)",
+   "(\\d)–(\\d) bed",
+   "من $1 إلى $2 غرف"
+  ],
+  [
+   "(\\d(?:–\\d)? bed) · ([\\d.,]+(?: – [\\d.,]+)? m²)(.*)",
    "$1 · $2$3"
   ],
   [

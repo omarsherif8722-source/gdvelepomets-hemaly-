@@ -59,6 +59,14 @@ The newest "As of" date wins when two files cover the same report. Unknown phase
 
 **New payment sheet.** Edit `data/payment_terms.json`. Each phase has `down` (payments at contracting, e.g. `[5, 5]`), `installments`, `delivery` months and `cash` discount.
 
+**Guides (articles).** `scripts/guides.py` holds every page under `/guides/`, each text as an (English, Arabic) pair: facts, sections, an optional comparison table, questions and sources. `{playa}`, `{seashell-rah}` and the like become that project's lowest price from the site's own data. Use only facts you can source, and list the source.
+
+**Arabic.** The `/ar/` pages are made from the English ones with `data/ar.json`. After any change, run the build below; it lists every text that has no Arabic yet.
+
+**Launches.** `data/launches.json` lists coming releases and their dates.
+
+**Build.** After editing data, scripts, CSS or guides, run `python3 scripts/build_pages.py`. It rewrites every page in both languages and `sitemap.xml`.
+
 **Contact details.** `data/site_config.json`. Paste a Formspree or Google Apps Script URL into `leadCapture.webhookUrl` to receive a copy of every form brief by email or in a sheet.
 
 ## Run locally

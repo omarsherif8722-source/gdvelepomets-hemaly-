@@ -692,9 +692,17 @@ def guides_index(n):
 def guide_page(g, n):
     facts = "".join(f"<div><dt>{h(k[n])}</dt><dd>{h(v[n])}</dd></div>" for k, v in g["facts"])
     body = "\n".join(f"<h2>{h(t[n])}</h2>\n" + "\n".join(f"<p>{h(x[n])}</p>" for x in ps) for t, ps in g["sections"])
+    if g.get("table"):
+        top, *rows = g["table"]
+        body = f'''<div class="guide__table{" guide__table--narrow" if g.get("narrow") else ""}" role="region" aria-label="{h(g["name"][n])}" tabindex="0"><table><thead><tr>{"".join(f'<th scope="col">{h(c[n])}</th>' for c in top)}</tr></thead>
+<tbody>{"".join(f'<tr><th scope="row">{h(r[0][n])}</th>' + "".join(f"<td>{h(c[n])}</td>" for c in r[1:]) + "</tr>" for r in rows)}</tbody></table></div>\n''' + body
     faq = "\n".join(f"<div><h3>{h(q[n])}</h3><p>{h(a[n])}</p></div>" for q, a in g["faq"])
     src = ", ".join(f'<a href="{link}" target="_blank" rel="noopener">{h(name)}</a>' for name, link in g["sources"])
     src = f'<p class="guide__sources"><span>Sources:</span> {src}</p>' if src else ""
+    side = f'''        <aside class="guide__facts">
+          <dl class="home-facts">{facts}</dl>
+        </aside>
+''' if facts else ""
     first = g["projects"][0]
     return f'''{head(f'{g["title"][n]} | G Developments', g["desc"][n], g["image"] + ".jpg", BY_ID[g["theme"]]["theme"])}
 <body data-page="guide" data-guide="{g["slug"]}">
@@ -703,11 +711,8 @@ def guide_page(g, n):
   <main id="main">
 {guide_hero(f'<a href="/guides/">Guides</a><span>/</span>{h(g["name"][n])}', g["name"][n], g["lede"][n], g["image"])}
     <article class="guide">
-      <div class="wrap guide__grid">
-        <aside class="guide__facts">
-          <dl class="home-facts">{facts}</dl>
-        </aside>
-        <div class="guide__text">
+      <div class="wrap guide__grid{"" if facts else " guide__grid--wide"}">
+{side}        <div class="guide__text">
 {body}
           <div class="guide__faq">
             <h2>Common questions</h2>
