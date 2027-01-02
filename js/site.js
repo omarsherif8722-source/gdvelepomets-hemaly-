@@ -1105,8 +1105,8 @@
       const options = [...t.options.values()].map((us) => {
         const prices = us.filter((x) => x.price).flatMap((x) => [x.price, x.priceMax || x.price]);
         const x = us[0];
-        const layout = ctx.homes.layouts.find((l) => l.project === x.project && l.type === x.type && (!l.bua || l.bua.includes(x.bua)) && (!l.floor || l.floor === x.floor));
-        return { x, us, lo: prices.length ? lowest(prices) : null, hi: prices.length ? highest(prices) : null, sheets: x.sheets || (layout && layout.sheets) || [], building: layout && layout.building, mark: layout && layout.marks && layout.marks[x.bua] };
+        const layout = ctx.homes.layouts.find((l) => l.project === (x.project || p.id) && l.type === x.type && (!l.phase || l.phase === x.phase) && (!l.bua || l.bua.includes(x.bua)) && (!l.floor || l.floor === x.floor));
+        return { x, us, lo: prices.length ? lowest(prices) : null, hi: prices.length ? highest(prices) : null, sheets: x.sheets || (layout && layout.sheets) || [], photo: layout && layout.photo, building: layout && layout.building, mark: layout && layout.marks && layout.marks[x.bua] };
       }).sort((a, b) => (a.x.bua || 0) - (b.x.bua || 0) || a.lo - b.lo);
       return { ...t, options, lo: summaryOf(options).lo };
     });
@@ -1230,6 +1230,7 @@
             <p class="plan-card__meta">${esc(place || full)}</p>
           </div>
           ${opts.length > 1 ? `<div class="home-opts" role="group" aria-label="Size and floor">${opts.map((q, i) => `<button type="button" aria-pressed="${i === opt}" data-opt="${i}">${esc(optLabel(q))}</button>`).join("")}</div>` : ""}
+          ${o.photo ? `<button class="home-photo" type="button" data-zoom="${esc(u(o.photo.src))}" data-caption="${esc(o.photo.caption || t.name)}" aria-label="View a larger picture: ${esc(o.photo.caption || t.name)}"><img src="${esc(u(o.photo.src))}" alt="${esc(o.photo.caption || t.name)}, project render" width="${o.photo.w}" height="${o.photo.h}"></button>` : ""}
           <p class="home-price">${o.lo ? `<b>${x.from ? "From " : ""}${range(o.lo, o.hi, egp, "")}</b> EGP` : "<b>Price on request</b>"}${stand ? `<small>${esc(stand)}</small>` : ""}</p>
           <div class="plan-card__body">
             <div class="home-plan">

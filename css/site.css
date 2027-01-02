@@ -404,6 +404,11 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .home-price { padding: 18px 26px 0; font-size: 16px; }
 .home-price b { font-family: var(--display); font-size: clamp(25px, 2.6vw, 34px); font-weight: 500; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
 .home-price small { display: block; margin-top: 4px; font-size: 14px; color: var(--stone); }
+.home-photo { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; aspect-ratio: 21 / 9; overflow: hidden; }
+.home-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 719px) { .home-photo { aspect-ratio: 16 / 9; } }
+.home-opts + .home-photo { margin-top: 18px; }
+.home-plan .plan-card__img:not(.plan-card__img--photo) { min-height: 0; }
 .home-plan { min-width: 0; }
 .home-plan .plan-card__img { width: 100%; }
 .home-plan .plan-card__img:not(.plan-card__img--photo) img { max-width: 100%; height: auto; max-height: 520px; }
