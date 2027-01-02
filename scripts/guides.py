@@ -6,6 +6,8 @@ build_pages.py turns this into pages. {playa} and the like become that project's
 import json
 from pathlib import Path
 
+import prices
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 
@@ -24,6 +26,19 @@ def _lowest():
 PRICE = _lowest()
 
 
+def _example(key, project, plan_id):
+    """A worked example for the instalments guide: the cheapest home on that plan, as {key-price}, {key-1}, {key-2}, {key-each}, {key-n}, {key-years}."""
+    price = min(x["price"] for x in prices.UNITS if x["project"] == project and x["plan"] == plan_id and x["price"])
+    pl = prices.PLANS[plan_id]["plans"][0]
+    a, b = pl["down"]
+    for k, v in {"price": price, "1": price * a / 100, "2": price * b / 100, "each": price * (100 - a - b) / 100 / pl["installments"], "n": pl["installments"], "years": pl["years"]}.items():
+        PRICE[f"{key}-{k}"] = f"{round(v):,}"
+
+
+for _x in (("ex-urban", "newkairo", "nk-urban"), ("ex-ivy", "ivy", "ivy-evergreen"), ("ex-seashell", "seashell-rah", "sr-p12"), ("ex-golf", "newkairo", "nk-golf")):
+    _example(*_x)
+
+
 def _fill(x):
     """Puts the prices into every text."""
     if isinstance(x, str):
@@ -40,7 +55,7 @@ GUIDES = [
         "title": ("NEWGIZA guide: location, golf, university and homes", "دليل نيو جيزة NEWGIZA: الموقع والجولف والجامعة والوحدات"),
         "desc": ("What NEWGIZA is, where it sits, who built it and what is inside: 1,550 acres by the Giza plateau with golf, a university, a hospital and a sporting club.",
                  "كل ما تريد معرفته عن نيو جيزة: الموقع، من بناها، وماذا بداخلها. 1,550 فداناً قرب هضبة الأهرامات، وملعب جولف وجامعة ومستشفى ونادٍ رياضي."),
-        "lede": ("The first city by G Developments, built around an old quarry beside the Giza plateau.", "أول مدينة من جي ديفلوبمنتس، بُنيت حول محجر قديم بجوار هضبة الأهرامات."),
+        "lede": ("A city of its own, built around an old quarry beside the Giza plateau.", "مدينة كاملة بُنيت حول محجر قديم بجوار هضبة الأهرامات."),
         "facts": [(("Area", "المساحة"), ("1,550+ acres", "أكثر من 1,550 فداناً")), (("Location", "الموقع"), ("KM 22, Cairo–Alexandria Desert Road", "الكيلو 22، طريق مصر الإسكندرية الصحراوي")),
                   (("Started", "البداية"), ("2006", "2006")), (("Golf", "الجولف"), ("18 holes", "18 حفرة"))],
         "sections": [
@@ -60,7 +75,7 @@ GUIDES = [
                                                 "المدينة مقسمة إلى أحياء يمكنك التجول فيها سيراً. من الأسماء التي ستسمعها ويستريدج وكينجزرينج وديستركت وان. اسأل دائماً عن الحي، لأن المسافة إلى الجولف والمدارس والنادي تتغير معه.")]),
         ],
         "faq": [(("How much is a home in NEWGIZA?", "كم أسعار نيو جيزة؟"), ("Developer homes start from {newgiza} million Egyptian pounds in cash. Resale prices depend on the home.", "تبدأ وحدات المطور من {newgiza} مليون جنيه كاش، وأسعار إعادة البيع حسب الوحدة.")),
-                (("Who owns NEWGIZA?", "من هو مالك نيو جيزة؟"), ("It was developed by the company now called G Developments, founded in 2006 by Mahmoud El Gammal and Salah Diab.", "طورتها الشركة التي تُعرف اليوم باسم جي ديفلوبمنتس، وأسسها محمود الجمال وصلاح دياب عام 2006.")),
+                (("Who owns NEWGIZA?", "من هو مالك نيو جيزة؟"), ("Mahmoud El Gammal and Salah Diab founded it in 2006. El Gammal went on to set up G Developments.", "أسسها محمود الجمال وصلاح دياب عام 2006، ثم أسس الجمال جي ديفلوبمنتس.")),
                 (("Where is NEWGIZA?", "أين تقع نيو جيزة؟"), ("At KM 22 on the Cairo–Alexandria Desert Road, in West Cairo.", "عند الكيلو 22 على طريق مصر الإسكندرية الصحراوي، غرب القاهرة."))],
         "sources": [("UCL", "https://www.ucl.ac.uk/medical-sciences/news/2023/nov/ucl-and-new-giza-university-strengthen-relationship-renewed-health-sciences-collaboration"), ("King's College London", "https://www.kcl.ac.uk/news/kings-business-school-signs-agreement-with-new-giza-university-2")],
     },
@@ -83,7 +98,7 @@ GUIDES = [
                                                          ("Krypton is serviced apartments above The Boulevard. EOIs are open now for Blocks 3 and 4.",
                                                           "كريبتون شقق فندقية فوق البوليفارد. باب إبداء الرغبة EOI مفتوح الآن لبلوك 3 وبلوك 4.")]),
         ],
-        "faq": [(("Who is the developer of NEWKAIRO?", "من هو مطور نيو كايرو؟"), ("G Developments, the company that built NEWGIZA.", "جي ديفلوبمنتس، الشركة التي بنت نيو جيزة.")),
+        "faq": [(("Who is the developer of NEWKAIRO?", "من هو مطور نيو كايرو؟"), ("G Developments, led by Mahmoud El Gammal, who also built NEWGIZA.", "جي ديفلوبمنتس برئاسة محمود الجمال، الذي بنى نيو جيزة أيضاً.")),
                 (("How do I pay?", "كيف يتم السداد؟"), ("On the current plan, 5% at signing, 5% after three months and the rest in equal instalments every three months, over up to eight years.", "في النظام الحالي 5% عند التعاقد و5% بعد ثلاثة أشهر، والباقي أقساط متساوية كل ثلاثة أشهر حتى ثماني سنوات."))],
         "sources": [],
     },
@@ -151,38 +166,34 @@ GUIDES = [
         "sources": [],
     },
     {
-        "slug": "g-developments", "theme": "krypton", "image": "assets/img/newgiza/ng-aerial", "projects": ["newgiza", "ivy", "seashell-rah", "playa-rah", "krypton"],
+        "slug": "g-developments", "theme": "newgiza", "image": "assets/img/newgiza/ng-aerial", "projects": ["newgiza", "ivy", "seashell-rah", "playa-rah", "krypton"],
         "name": ("G Developments", "جي ديفلوبمنتس"),
-        "title": ("G Developments: history, projects and founders", "جي ديفلوبمنتس G Developments: تاريخها ومشروعاتها ومؤسسوها"),
-        "desc": ("The story of G Developments, formerly NEWGIZA: founded in 2006, from one city by the Pyramids to East Cairo, the North Coast and Ain Sokhna.",
-                 "قصة جي ديفلوبمنتس، نيو جيزة سابقاً: تأسست عام 2006، من مدينة بجوار الأهرامات إلى شرق القاهرة والساحل الشمالي والعين السخنة."),
-        "lede": ("From one city beside the Pyramids to twelve addresses across Egypt.", "من مدينة واحدة بجوار الأهرامات إلى اثني عشر عنواناً في مصر."),
-        "facts": [(("Founded", "التأسيس"), ("2006", "2006")), (("First name", "الاسم الأول"), ("NEWGIZA", "نيو جيزة")), (("Founders", "المؤسسان"), ("Mahmoud El Gammal and Salah Diab", "محمود الجمال وصلاح دياب")), (("First city", "أول مدينة"), ("NEWGIZA, 1,550 acres", "نيو جيزة، 1,550 فداناً"))],
+        "title": ("G Developments: history, projects and founder", "جي ديفلوبمنتس G Developments: تاريخها ومشروعاتها ومؤسسها"),
+        "desc": ("The story of G Developments: what Mahmoud El Gammal built first, from City View to NEWGIZA and Hacienda Red, and where the company builds today.",
+                 "قصة جي ديفلوبمنتس: ما بناه محمود الجمال أولاً، من سيتي فيو إلى نيو جيزة وهاسيندا ريد، وأين تبني الشركة اليوم."),
+        "lede": ("The company Mahmoud El Gammal set up after City View, NEWGIZA and Hacienda Red.", "الشركة التي أسسها محمود الجمال بعد سيتي فيو ونيو جيزة وهاسيندا ريد."),
+        "facts": [(("Led by", "برئاسة"), ("Mahmoud El Gammal", "محمود الجمال")), (("Current projects", "المشروعات الحالية"), ("5", "5")), (("Homes", "الوحدات"), ("10,420", "10,420")), (("Land", "الأرض"), ("2,800 acres", "2,800 فدان"))],
         "sections": [
-            (("2006: one city", "2006: مدينة واحدة"), [("The company was founded in 2006 as NEWGIZA for Real Estate Development, and its first work was the city of the same name.",
-                                                       "تأسست الشركة عام 2006 باسم نيو جيزة للتنمية العقارية، وكان أول أعمالها المدينة التي تحمل الاسم نفسه.")]),
-            (("The coast", "الساحل"), [("In the 2010s it moved to the North Coast with Seashell at Sidi Abdelrahman and Playa at Ghazala Bay. Seashell Ras El Hekma and Playa Ras El Hekma came later.",
-                                       "في العقد الثاني من الألفية انتقلت إلى الساحل الشمالي بسي شيل في سيدي عبد الرحمن وبلايا في خليج غزالة، ثم جاءت سي شيل رأس الحكمة وبلايا رأس الحكمة."),
-                                      ("The last phase of the first Seashell was handed over in July 2020, according to Al Borsa newspaper. Hotel services on the coast carry the G Hotel name.",
-                                       "سُلمت آخر مراحل سي شيل الأولى في يوليو 2020 حسب جريدة البورصة. وتحمل الخدمات الفندقية في الساحل اسم جي هوتيل.")]),
-            (("A new name", "اسم جديد"), [("As the projects spread beyond Giza, the company took the name G Developments, around 2024.", "ومع خروج المشروعات من الجيزة أخذت الشركة اسم جي ديفلوبمنتس، حوالي عام 2024.")]),
-            (("East Cairo", "شرق القاهرة"), [("NEWKAIRO, in New Heliopolis, is its first city on that side of Cairo. IVY in New Zayed continues the work in the west, and its next phase, IVY Lakes, launches on 20 January 2027.",
-                                             "نيو كايرو في هليوبوليس الجديدة أول مدينة لها في شرق القاهرة. وتواصل آيفي في نيو زايد العمل غرباً، ومرحلتها التالية آيفي ليكس تُطرح يوم 20 يناير 2027.")]),
-            (("What its projects have in common", "ما يجمع مشروعاتها"), [("Two habits run through them. Most of the land stays open: buildings cover 13% of NEWKAIRO. And something people use every day sits in the middle, such as a university, a golf course, a lake or a beach club.",
-                                                                       "عادتان تتكرران. معظم الأرض تبقى مفتوحة: المباني 13% من نيو كايرو. وفي القلب شيء يستخدمه الناس كل يوم، مثل جامعة أو ملعب جولف أو بحيرة أو نادٍ على الشاطئ.")]),
+            (("What came first", "البداية"), [("Before G Developments there were City View, NEWGIZA and Hacienda Red. NEWGIZA began in 2006, founded by El Gammal with Salah Diab, and grew into a full city beside the Pyramids.", "قبل جي ديفلوبمنتس كانت سيتي فيو ونيو جيزة وهاسيندا ريد. بدأت نيو جيزة عام 2006 على يد الجمال مع صلاح دياب، وأصبحت مدينة كاملة بجوار الأهرامات."),
+                ("The company itself describes its family business in property as going back to 1955.", "وتذكر الشركة أن عمل العائلة في العقارات يعود إلى عام 1955.")]),
+            (("The coast", "الساحل"), [("Seashell at Sidi Abdelrahman came next, then Playa at Ghazala Bay. The last phase of the first Seashell was handed over in July 2020, according to Al Borsa newspaper. Seashell Ras El Hekma and Playa Ras El Hekma followed further west.", "ثم جاءت سي شيل في سيدي عبد الرحمن، وبعدها بلايا في خليج غزالة. سُلمت آخر مراحل سي شيل الأولى في يوليو 2020 حسب جريدة البورصة. وتلتها سي شيل رأس الحكمة وبلايا رأس الحكمة غرباً.")]),
+            (("Cairo today", "القاهرة اليوم"), [("NEWKAIRO, in New Heliopolis, is the company's city in East Cairo. IVY is in New Zayed in the west, and its next phase, IVY Lakes, launches on 20 January 2027.", "نيو كايرو في هليوبوليس الجديدة هي مدينة الشركة في شرق القاهرة. وآيفي في نيو زايد غرباً، ومرحلتها التالية آيفي ليكس تُطرح يوم 20 يناير 2027.")]),
+            (("What its projects have in common", "ما يجمع مشروعاتها"), [("Two habits run through them. Most of the land stays open: buildings cover 13% of NEWKAIRO. And something people use every day sits in the middle, such as a school, a golf course, a lake or a beach club.", "عادتان تتكرران. معظم الأرض تبقى مفتوحة: المباني 13% من نيو كايرو. وفي القلب شيء يستخدمه الناس كل يوم، مثل مدرسة أو ملعب جولف أو بحيرة أو نادٍ على الشاطئ.")]),
         ],
-        "faq": [(("Is G Developments the same as NEWGIZA?", "هل جي ديفلوبمنتس هي نفسها نيو جيزة؟"), ("Yes. It is the new name of the company that built NEWGIZA.", "نعم، هو الاسم الجديد للشركة التي بنت نيو جيزة.")),
-                (("Who is the CEO of G Developments?", "من هو الرئيس التنفيذي لشركة جي ديفلوبمنتس؟"), ("Mahmoud El Gammal, who founded the company with Salah Diab.", "محمود الجمال، الذي أسس الشركة مع صلاح دياب.")),
-                (("What has G Developments built?", "ما مشروعات جي ديفلوبمنتس؟"), ("NEWGIZA and IVY in West Cairo, NEWKAIRO in East Cairo, Seashell and Playa on the North Coast, and Ein Bay and Ein Resort at Ain Sokhna.", "نيو جيزة وآيفي في غرب القاهرة، ونيو كايرو في شرقها، وسي شيل وبلايا في الساحل الشمالي، وعين باي وعين ريزورت في العين السخنة.")),
-                (("Is this the official company website?", "هل هذا هو الموقع الرسمي للشركة؟"), ("No. This is the site of Mahmoud Elhemaly, an independent adviser for G Developments projects.", "لا، هذا موقع محمود الهمالي، مستشار مستقل لمشروعات جي ديفلوبمنتس."))],
-        "sources": [("Al Borsa", "https://alborsaanews.com/2020/12/30/1409708")],
+        "faq": [
+            (("Is G Developments the same as NEWGIZA?", "هل جي ديفلوبمنتس هي نفسها نيو جيزة؟"), ("No. NEWGIZA came first. G Developments is the company Mahmoud El Gammal set up after it, and NEWGIZA homes are still sold here.", "لا، نيو جيزة جاءت أولاً، وجي ديفلوبمنتس هي الشركة التي أسسها محمود الجمال بعدها، وما زالت وحدات نيو جيزة تُباع هنا.")),
+            (("Who is the CEO of G Developments?", "من هو الرئيس التنفيذي لشركة جي ديفلوبمنتس؟"), ("Mahmoud El Gammal.", "محمود الجمال.")),
+            (("What has G Developments built?", "ما مشروعات جي ديفلوبمنتس؟"), ("NEWKAIRO in East Cairo, IVY in New Zayed, and Seashell, Seashell Ras El Hekma, Playa and Playa Ras El Hekma on the North Coast.", "نيو كايرو في شرق القاهرة، وآيفي في نيو زايد، وسي شيل وسي شيل رأس الحكمة وبلايا وبلايا رأس الحكمة في الساحل الشمالي.")),
+            (("Who runs this site?", "من يدير هذا الموقع؟"), ("A salesperson from G Developments, to help you compare homes, prices and payment plans. The company's corporate website is thegdevelopments.com.", "مسؤول مبيعات من جي ديفلوبمنتس، لمساعدتك في مقارنة الوحدات والأسعار وأنظمة السداد. وموقع الشركة هو thegdevelopments.com.")),
+        ],
+        "sources": [("G Developments", "https://www.thegdevelopments.com/"), ("Al Borsa", "https://alborsaanews.com/2020/12/30/1409708")],
     },
     {
         "slug": "mahmoud-el-gammal", "theme": "artlife", "image": "assets/img/newgiza/ng-hog", "projects": ["newgiza", "krypton", "ivy", "seashell-rah", "playa"],
         "name": ("Mahmoud El Gammal", "محمود الجمال"),
         "title": ("Mahmoud El Gammal: the founder behind NEWGIZA", "محمود الجمال: مؤسس نيو جيزة وجي ديفلوبمنتس"),
-        "desc": ("Who is Mahmoud El Gammal, co-founder of NEWGIZA, now G Developments? His education, the companies he led and the places he built.",
-                 "من هو محمود الجمال، الشريك المؤسس لنيو جيزة، جي ديفلوبمنتس حالياً؟ دراسته والشركات التي قادها والأماكن التي بناها."),
+        "desc": ("Who is Mahmoud El Gammal, co-founder of NEWGIZA and head of G Developments? His education, the companies he led and the places he built.",
+                 "من هو محمود الجمال، الشريك المؤسس لنيو جيزة ورئيس جي ديفلوبمنتس؟ دراسته والشركات التي قادها والأماكن التي بناها."),
         "lede": ("The developer who set out to build a city instead of a compound.", "المطور الذي أراد بناء مدينة لا مجرد كومباوند."),
         "facts": [(("Full name", "الاسم الكامل"), ("Mahmoud Yehia Ali El Gammal", "محمود يحيى علي الجمال")), (("Studied at", "الدراسة"), ("Cairo University, 1976", "جامعة القاهرة، 1976")), (("Co-founded", "شارك في تأسيس"), ("NEWGIZA, 2006", "نيو جيزة، 2006")), (("Role", "المنصب"), ("Co-founder and chief executive", "شريك مؤسس ورئيس تنفيذي"))],
         "sections": [
@@ -192,12 +203,12 @@ GUIDES = [
                                                 "في 2006 أسس نيو جيزة مع صلاح دياب وتولى رئاستها التنفيذية. تضم المدينة التي خططاها بجوار هضبة الأهرامات وحدات سكنية وجامعة ومستشفى وملعب جولف من تصميم شركة بيتر طومسون، الفائز ببطولة بريطانيا المفتوحة خمس مرات.")]),
             (("On the North Coast", "في الساحل الشمالي"), [("Seashell is his too. In December 2020 Al Borsa newspaper reported that his company, Seashell Real Estate, had handed over the last phase of the Sidi Abdelrahman resort that July and had started Playa on Ghazala Bay.",
                                                        "سي شيل أيضاً من مشروعاته. في ديسمبر 2020 ذكرت جريدة البورصة أن شركته سي شيل العقارية سلمت آخر مراحل قرية سيدي عبد الرحمن في يوليو من العام نفسه، وبدأت مشروع بلايا على خليج غزالة.")]),
-            (("After NEWGIZA", "بعد نيو جيزة"), [("The same company, now G Developments, went on to the North Coast, New Zayed and East Cairo. The pattern stays: land left open, and a school, a club or a golf course at the centre.",
-                                                "واصلت الشركة نفسها، باسم جي ديفلوبمنتس، إلى الساحل الشمالي ونيو زايد وشرق القاهرة. والأسلوب واحد: مساحات مفتوحة، وفي القلب مدرسة أو نادٍ أو ملعب جولف.")]),
+            (("After NEWGIZA", "بعد نيو جيزة"), [("After City View, NEWGIZA and Hacienda Red he set up G Developments, which builds on the North Coast, in New Zayed and in East Cairo. The pattern stays: land left open, and a school, a club or a golf course at the centre.",
+                                                "بعد سيتي فيو ونيو جيزة وهاسيندا ريد أسس جي ديفلوبمنتس، التي تبني في الساحل الشمالي ونيو زايد وشرق القاهرة. والأسلوب واحد: مساحات مفتوحة، وفي القلب مدرسة أو نادٍ أو ملعب جولف.")]),
         ],
         "faq": [(("Who founded NEWGIZA?", "من أسس نيو جيزة؟"), ("Mahmoud El Gammal and Salah Diab, in 2006.", "محمود الجمال وصلاح دياب عام 2006.")),
-                (("What does Mahmoud El Gammal do today?", "ما منصب محمود الجمال اليوم؟"), ("He is the chief executive of G Developments, the company he founded with Salah Diab.", "هو الرئيس التنفيذي لشركة جي ديفلوبمنتس التي أسسها مع صلاح دياب.")),
-                (("Which projects has he built?", "ما أهم مشروعات محمود الجمال؟"), ("NEWGIZA, IVY and NEWKAIRO around Cairo, and Seashell and Playa on the North Coast.", "نيو جيزة وآيفي ونيو كايرو حول القاهرة، وسي شيل وبلايا في الساحل الشمالي."))],
+                (("What does Mahmoud El Gammal do today?", "ما منصب محمود الجمال اليوم؟"), ("He is the chief executive of G Developments.", "هو الرئيس التنفيذي لشركة جي ديفلوبمنتس.")),
+                (("Which projects has he built?", "ما أهم مشروعات محمود الجمال؟"), ("City View, NEWGIZA, IVY and NEWKAIRO around Cairo, and Hacienda Red, Seashell and Playa on the North Coast.", "سيتي فيو ونيو جيزة وآيفي ونيو كايرو حول القاهرة، وهاسيندا ريد وسي شيل وبلايا في الساحل الشمالي."))],
         "sources": [("Al Borsa", "https://alborsaanews.com/2020/12/30/1409708"), ("MarketScreener", "https://www.marketscreener.com/insider/MAHMOUD-YEHIA-ALI-EL-GAMMAL-A1YKOU"), ("Dun & Bradstreet", "https://www.dnb.com/business-directory/company-profiles.new_giza_for_real_estate_development_sae.9a4e8c5035b71eb88607de7b00972fd9.html")],
     },
     {
@@ -212,8 +223,8 @@ GUIDES = [
         "sections": [
             (("The first Seashell", "سي شيل الأولى"), [("The original resort is at kilometre 135, on Sidi Abdelrahman bay. Al Borsa newspaper reported that it covers about one million square metres, that buildings take up 20% of it, and that its last phase was handed over in July 2020.",
                                                        "تقع القرية الأصلية عند الكيلو 135 على خليج سيدي عبد الرحمن. ذكرت جريدة البورصة أن مساحتها حوالي مليون متر مربع، وأن المباني 20% منها، وأن آخر مراحلها سُلمت في يوليو 2020."),
-                                                      ("It is lived in, with the restaurants and shops of Seashell Walk. The developer's last homes sell for cash, with handover in three months. Everything else is resale.",
-                                                       "القرية مسكونة، وبها مطاعم ومحلات سي شيل ووك. آخر وحدات المطور تُباع كاش بتسليم خلال ثلاثة أشهر، والباقي إعادة بيع.")]),
+                                                      ("It is lived in, with the restaurants and shops of Seashell Walk. The resort is sold out. Homes come up for resale directly through the company.",
+                                                       "القرية مسكونة، وبها مطاعم ومحلات سي شيل ووك. القرية مباعة بالكامل، وتتوفر وحدات إعادة بيع مباشرة من خلال الشركة.")]),
             (("Seashell Ras El Hekma", "سي شيل رأس الحكمة"), [("The newer one is further west, at kilometre 194, with 1.6 km of private beach and lagoons you can swim in. It is released in parts: Lagoon View came in August 2025, and the Waterfront homes in June 2026.",
                                                               "الأحدث تقع غرباً عند الكيلو 194، ولها 1.6 كم من الشاطئ الخاص ولاجونات للسباحة. تُطرح على أجزاء: لاجون فيو في أغسطس 2025، ووحدات الواجهة المائية في يونيو 2026."),
                                                              ("The choice is wide: chalets on the lagoon, floating chalets, lofts and duplexes in G Residence, beach houses, and villas up to the first row on the sea.",
@@ -224,7 +235,7 @@ GUIDES = [
                                                        "تريد استخدامها الصيف القادم؟ اختر سيدي عبد الرحمن. تفضل التقسيط على سنوات ووحدة جديدة تختارها من المخطط؟ اختر رأس الحكمة.")]),
         ],
         "faq": [(("Where is Seashell?", "أين تقع سي شيل؟"), ("The first Seashell is at KM 135 in Sidi Abdelrahman. Seashell Ras El Hekma is at KM 194.", "سي شيل الأولى عند الكيلو 135 في سيدي عبد الرحمن، وسي شيل رأس الحكمة عند الكيلو 194.")),
-                (("Who is the developer of Seashell?", "من هو مطور سي شيل؟"), ("G Developments, the company that built NEWGIZA.", "جي ديفلوبمنتس، الشركة التي بنت نيو جيزة.")),
+                (("Who is the developer of Seashell?", "من هو مطور سي شيل؟"), ("G Developments, led by Mahmoud El Gammal, who also built NEWGIZA.", "جي ديفلوبمنتس برئاسة محمود الجمال، الذي بنى نيو جيزة أيضاً.")),
                 (("How much is a chalet in Seashell Ras El Hekma?", "كم سعر الشاليه في سي شيل رأس الحكمة؟"), ("Homes start from {seashell-rah} million Egyptian pounds.", "تبدأ الوحدات من {seashell-rah} مليون جنيه.")),
                 (("Is it paid in instalments?", "هل يوجد تقسيط؟"), ("Yes. 5% at signing, 5% after three months, and the rest over eight years.", "نعم، 5% عند التعاقد و5% بعد ثلاثة أشهر، والباقي على ثماني سنوات."))],
         "sources": [("Al Borsa", "https://alborsaanews.com/2020/12/30/1409708")],
@@ -251,7 +262,7 @@ GUIDES = [
                                                        "اختر غزالة إذا أردت قرية تزورها وتحكم عليها اليوم، أو تسليماً قريباً. واختر رأس الحكمة للاجونات ولشاليه يعتني به فريق الفندق، مع انتظار أطول.")]),
         ],
         "faq": [(("Where is Playa?", "أين تقع بلايا؟"), ("Playa Ghazala is at KM 141 on Ghazala Bay. Playa Ras El Hekma is at KM 204.", "بلايا غزالة عند الكيلو 141 على خليج غزالة، وبلايا رأس الحكمة عند الكيلو 204.")),
-                (("Who is the developer of Playa?", "من هو مطور بلايا؟"), ("G Developments, which also built NEWGIZA and Seashell.", "جي ديفلوبمنتس، التي بنت أيضاً نيو جيزة وسي شيل.")),
+                (("Who is the developer of Playa?", "من هو مطور بلايا؟"), ("G Developments, which also built Seashell.", "جي ديفلوبمنتس، التي بنت أيضاً سي شيل.")),
                 (("What are the prices?", "ما الأسعار؟"), ("Playa Ghazala starts from {playa} million Egyptian pounds, and Playa Ras El Hekma from {playa-rah} million.", "تبدأ بلايا غزالة من {playa} مليون جنيه، وبلايا رأس الحكمة من {playa-rah} مليون."))],
         "sources": [("Al Borsa", "https://alborsaanews.com/2020/12/30/1409708")],
     },
@@ -269,8 +280,8 @@ GUIDES = [
                   [("Seashell Ras El Hekma", "سي شيل رأس الحكمة"), ("KM 194", "الكيلو 194"), ("{seashell-rah}M EGP", "{seashell-rah} مليون جنيه"), ("5% + 5%, 8 years", "5% + 5%، 8 سنوات"), ("36 to 48 months", "36 إلى 48 شهراً")],
                   [("Playa Ras El Hekma", "بلايا رأس الحكمة"), ("KM 204", "الكيلو 204"), ("{playa-rah}M EGP", "{playa-rah} مليون جنيه"), ("5% + 5%, 7 years", "5% + 5%، 7 سنوات"), ("48 months", "48 شهراً")]],
         "sections": [
-            (("If you want it soon", "إذا أردتها قريباً"), [("The two older resorts are closer to Alexandria and already open. Seashell at Sidi Abdelrahman sells its last homes for cash. Playa Ghazala still has instalments, and its cabins are handed over in six months.",
-                                                          "القريتان الأقدم أقرب إلى الإسكندرية وتعملان بالفعل. سي شيل سيدي عبد الرحمن تبيع آخر وحداتها كاش. وبلايا غزالة ما زال بها تقسيط، وكبائنها تُسلم خلال ستة أشهر.")]),
+            (("If you want it soon", "إذا أردتها قريباً"), [("The two older resorts are closer to Alexandria and already open. Seashell at Sidi Abdelrahman is sold out, with resale directly through the company. Playa Ghazala still has instalments, and its cabins are handed over in six months.",
+                                                          "القريتان الأقدم أقرب إلى الإسكندرية وتعملان بالفعل. سي شيل سيدي عبد الرحمن مباعة بالكامل، وبها إعادة بيع مباشرة من خلال الشركة. وبلايا غزالة ما زال بها تقسيط، وكبائنها تُسلم خلال ستة أشهر.")]),
             (("If you want time to pay", "إذا أردت وقتاً للسداد"), [("Ras El Hekma is where the long plans are. Seashell gives eight years and a 1.6 km beach. Playa gives seven years and more than 25 lagoons.",
                                                                   "الخطط الطويلة في رأس الحكمة. سي شيل تعطيك ثماني سنوات وشاطئاً بطول 1.6 كم، وبلايا سبع سنوات وأكثر من 25 لاجون.")]),
             (("If you want it looked after", "إذا أردت من يعتني بها"), [("The G Serviced Chalets at Playa Ras El Hekma are managed by G Hotel. Ask what the service covers and what it costs before you sign.",
@@ -300,12 +311,98 @@ GUIDES = [
                                                           "كنت تسكن أو تعمل في غرب القاهرة، أو تريد أن ترى المدرسة والمستشفى والجيران قبل أن تدفع، أو تريد السكن قريباً.")]),
             (("Choose NEWKAIRO if", "اختر نيو كايرو إذا"), [("Your life is in the east, around New Cairo, Madinaty or Heliopolis, and you prefer a small down payment with years to pay. You accept that the city is still being built.",
                                                            "كانت حياتك في الشرق، حول القاهرة الجديدة أو مدينتي أو مصر الجديدة، وتفضل مقدماً صغيراً وسنوات للسداد، وتقبل أن المدينة ما زالت تُبنى.")]),
-            (("What they share", "ما يجمعهما"), [("The same developer, and the same plan: most of the land left open, with golf, schools, sport and health care inside the gates.",
-                                                "المطور نفسه والفكرة نفسها: معظم الأرض مفتوحة، والجولف والمدارس والرياضة والعلاج داخل البوابات.")]),
+            (("What they share", "ما يجمعهما"), [("The same man behind both, and the same plan: most of the land left open, with golf, schools, sport and health care inside the gates.",
+                                                "الرجل نفسه والفكرة نفسها: معظم الأرض مفتوحة، والجولف والمدارس والرياضة والعلاج داخل البوابات.")]),
         ],
-        "faq": [(("Is NEWKAIRO by the same company as NEWGIZA?", "هل نيو كايرو من نفس شركة نيو جيزة؟"), ("Yes. Both are by G Developments, which was called NEWGIZA before.", "نعم، الاثنتان من جي ديفلوبمنتس، وكان اسمها نيو جيزة.")),
+        "faq": [(("Is NEWKAIRO by the same company as NEWGIZA?", "هل نيو كايرو من نفس شركة نيو جيزة؟"), ("Both are led by Mahmoud El Gammal. He built NEWGIZA first, and NEWKAIRO is by G Developments, the company he set up afterwards.", "الاثنتان بقيادة محمود الجمال. بنى نيو جيزة أولاً، ونيو كايرو من جي ديفلوبمنتس، الشركة التي أسسها بعدها.")),
                 (("Can I buy in NEWGIZA in instalments?", "هل يوجد تقسيط في نيو جيزة؟"), ("Yes, at Cypher in Artlife: 10% down and six years to pay. Most other developer homes there are cash.", "نعم، في سايفر بآرت لايف: مقدم 10% وتقسيط ست سنوات. معظم وحدات المطور الأخرى هناك كاش."))],
         "sources": [],
+    },
+    {
+        "slug": "instalments", "theme": "urban-living", "image": "assets/img/newkairo/nk-aerial", "projects": ["urban-living", "ivy", "seashell-rah", "golf-views"],
+        "name": ("How instalments work", "كيف يعمل التقسيط"),
+        "title": ("G Developments payment plans: real instalment examples", "أنظمة سداد جي ديفلوبمنتس: أمثلة حقيقية للأقساط"),
+        "desc": ("What you pay at signing, after three months and every quarter on homes at NEWKAIRO, IVY and Seashell Ras El Hekma, worked out in pounds.", "كم تدفع عند التعاقد وبعد ثلاثة أشهر وكل ربع سنة في نيو كايرو وآيفي وسي شيل رأس الحكمة، بالجنيه."),
+        "lede": ("The same plan in real numbers, from signing to the last payment.", "النظام نفسه بأرقام حقيقية، من التعاقد حتى آخر قسط."),
+        "facts": [], "narrow": True,
+        "table": [[("Lowest price", "أقل سعر"), ("Price", "السعر"), ("5%, paid twice", "5% مرتين"), ("Every 3 months", "كل 3 أشهر")],
+            [("Urban Living", "أوربان ليفنج"), ("{ex-urban-price}", "{ex-urban-price}"), ("{ex-urban-1}", "{ex-urban-1}"), ("{ex-urban-each}", "{ex-urban-each}")],
+            [("IVY", "آيفي"), ("{ex-ivy-price}", "{ex-ivy-price}"), ("{ex-ivy-1}", "{ex-ivy-1}"), ("{ex-ivy-each}", "{ex-ivy-each}")],
+            [("Seashell Ras El Hekma", "سي شيل رأس الحكمة"), ("{ex-seashell-price}", "{ex-seashell-price}"), ("{ex-seashell-1}", "{ex-seashell-1}"), ("{ex-seashell-each}", "{ex-seashell-each}")],
+            [("Golf Views", "جولف فيوز"), ("{ex-golf-price}", "{ex-golf-price}"), ("{ex-golf-1}", "{ex-golf-1}"), ("{ex-golf-each}", "{ex-golf-each}")]],
+        "sections": [
+            (("How to read it", "كيف تقرأ الجدول"), [("All figures are in Egyptian pounds and use the lowest price in each project. Take Urban Living: you sign with {ex-urban-1}, pay {ex-urban-2} three months later, then {ex-urban-n} equal payments of {ex-urban-each} over eight years. IVY runs for {ex-ivy-years} years, the other three for eight.", "كل الأرقام بالجنيه المصري وعلى أقل سعر في كل مشروع. مثلاً أوربان ليفنج: تدفع {ex-urban-1} عند التعاقد، و{ex-urban-2} بعد ثلاثة أشهر، ثم {ex-urban-n} قسطاً متساوياً بقيمة {ex-urban-each} على ثماني سنوات. مدة آيفي {ex-ivy-years} سنوات، والباقي ثماني سنوات.")]),
+            (("Cash or instalments", "كاش أم تقسيط"), [("The instalment price is the full price. Paying in cash takes a large part off: up to 35% at Seashell Ras El Hekma and up to 30% at Golf Views, Neon Views and IVY. Ask for both figures on the same home, then compare.", "سعر التقسيط هو السعر الكامل. والسداد كاش يخصم جزءاً كبيراً: حتى 35% في سي شيل رأس الحكمة وحتى 30% في جولف فيوز ونيون فيوز وآيفي. اطلب الرقمين للوحدة نفسها ثم قارن.")]),
+            (("What is not in the table", "ما لا يظهر في الجدول"), [("Maintenance is paid on top, usually once and before handover. The guide to the full cost explains it.", "مصاريف الصيانة تُدفع فوق السعر، غالباً مرة واحدة وقبل التسليم. ستجد شرحها في دليل التكلفة الكاملة.")]),
+        ],
+        "faq": [
+            (("What is the lowest down payment?", "ما أقل مقدم؟"), ("5% at signing at NEWKAIRO, IVY, Seashell Ras El Hekma and Playa Ras El Hekma, followed by another 5% after three months.", "5% عند التعاقد في نيو كايرو وآيفي وسي شيل رأس الحكمة وبلايا رأس الحكمة، ثم 5% بعد ثلاثة أشهر.")),
+            (("What is the longest plan?", "ما أطول مدة تقسيط؟"), ("Eight years, at NEWKAIRO and Seashell Ras El Hekma.", "ثماني سنوات في نيو كايرو وسي شيل رأس الحكمة.")),
+        ],
+        "sources": [],
+    },
+    {
+        "slug": "full-cost", "theme": "ivy", "image": "assets/img/newkairo/nk-welcome", "projects": ["neon-views", "ivy", "playa"],
+        "name": ("The full cost of a home", "التكلفة الكاملة للوحدة"),
+        "title": ("What a home really costs: maintenance, finishing and fees", "التكلفة الحقيقية للوحدة: الصيانة والتشطيب والمصاريف"),
+        "desc": ("The costs beyond the price of a home in Egypt: maintenance, finishing, parking, club and contract registration, with what to ask before you sign.", "المصاريف بعد سعر الوحدة: الصيانة والتشطيب والجراج والنادي وتسجيل العقد، وما تسأل عنه قبل التعاقد."),
+        "lede": ("The price is the first number, not the last one.", "السعر هو أول رقم، وليس الأخير."),
+        "facts": [],
+        "table": [[("Cost", "البند"), ("How much", "كم"), ("When", "متى")],
+            [("Maintenance", "الصيانة"), ("7% to 8% of the price for most homes", "7% إلى 8% من السعر لمعظم الوحدات"), ("Usually 6 to 12 months before handover", "غالباً قبل التسليم بـ 6 إلى 12 شهراً")],
+            [("Finishing", "التشطيب"), ("Depends on the home and your taste", "حسب الوحدة وذوقك"), ("After handover, if not finished", "بعد التسليم، إن لم تكن متشطبة")],
+            [("Parking and storage", "الجراج والمخزن"), ("Ask per project", "اسأل عن كل مشروع"), ("At signing or handover", "عند التعاقد أو التسليم")],
+            [("Registering the contract", "تسجيل العقد"), ("Ask your lawyer", "اسأل محاميك"), ("After signing", "بعد التعاقد")]],
+        "sections": [
+            (("Maintenance", "الصيانة"), [("This is the one people forget. On a home at 20 million pounds, 8% is 1.6 million, paid on top of the instalments. Offices can be higher: 10% at Pixel Labs.", "هذا هو البند الذي ينساه كثيرون. لوحدة سعرها 20 مليون جنيه، 8% تساوي 1.6 مليون تُدفع فوق الأقساط. وقد تزيد في المكاتب: 10% في بيكسل لابز.")]),
+            (("Finishing", "التشطيب"), [("Two homes at the same price can be far apart if one is finished and the other is not. Neon Views and Urban Living are delivered fully finished. Golf Views villas come with basic finishing, so keep a budget for the rest.", "وحدتان بالسعر نفسه قد تختلفان كثيراً إذا كانت واحدة متشطبة والأخرى لا. نيون فيوز وأوربان ليفنج تُسلم متشطبة بالكامل. أما فيلات جولف فيوز فتشطيب أساسي، فاحتفظ بميزانية للباقي.")]),
+            (("Ask these before you sign", "اسأل قبل التعاقد"), [("What is the maintenance, and when is it due? What exactly is finished? Is parking included? What happens if handover is late? Get each answer in the contract.", "كم الصيانة ومتى تُستحق؟ ما الذي يشمله التشطيب بالضبط؟ هل الجراج ضمن السعر؟ ماذا يحدث إذا تأخر التسليم؟ اطلب كل إجابة مكتوبة في العقد.")]),
+        ],
+        "faq": [
+            (("Is maintenance included in the price?", "هل الصيانة ضمن السعر؟"), ("No, it is paid on top, usually before handover.", "لا، تُدفع فوق السعر، غالباً قبل التسليم.")),
+            (("Which homes are fully finished?", "ما الوحدات المتشطبة بالكامل؟"), ("Krypton, Neon Views and Urban Living at NEWKAIRO. At other projects it depends on the home, so check before you choose.", "كريبتون ونيون فيوز وأوربان ليفنج في نيو كايرو. في باقي المشروعات حسب الوحدة، فتأكد قبل الاختيار.")),
+        ],
+        "sources": [],
+    },
+    {
+        "slug": "ready-or-off-plan", "theme": "playa", "image": "assets/img/newgiza/ng-aerial", "projects": ["newgiza", "playa", "seashell", "hacienda-red", "krypton"],
+        "name": ("Ready or under construction?", "جاهز أم تحت الإنشاء؟"),
+        "title": ("Ready home or off plan in Egypt: how to choose", "شقة جاهزة أم تحت الإنشاء: كيف تختار"),
+        "desc": ("The difference between a ready home and one bought off plan: price, payment, handover and risk, with G Developments examples of both.", "الفرق بين الوحدة الجاهزة وتحت الإنشاء: السعر والسداد والتسليم والمخاطرة، مع أمثلة من مشروعات جي ديفلوبمنتس."),
+        "lede": ("One you can walk into. The other you pay for slowly.", "واحدة تدخلها اليوم، والأخرى تدفع ثمنها على مهل."),
+        "facts": [], "narrow": True,
+        "table": [[("", ""), ("Ready or resale", "جاهز أو إعادة بيع"), ("Under construction", "تحت الإنشاء")],
+            [("Payment", "السداد"), ("Mostly cash", "غالباً كاش"), ("5% or 10% down, then years", "مقدم 5% أو 10% ثم سنوات")],
+            [("Moving in", "السكن"), ("Now or within months", "الآن أو خلال أشهر"), ("36 to 48 months for most", "36 إلى 48 شهراً غالباً")],
+            [("Choice", "الاختيار"), ("What is on the market", "المعروض فقط"), ("Floor, view and size", "الدور والإطلالة والمساحة")],
+            [("What you see", "ما تراه"), ("The real home", "الوحدة نفسها"), ("Plans and a model", "مساقط ونموذج")]],
+        "sections": [
+            (("Choose ready if", "اختر الجاهز إذا"), [("You need it this year, or you want to rent it out straight away. NEWGIZA is lived in. On the coast, Seashell at Sidi Abdelrahman and Hacienda Red are delivered, with homes coming up for resale.", "تحتاجها هذا العام أو تريد تأجيرها فوراً. نيو جيزة مسكونة. وفي الساحل سي شيل سيدي عبد الرحمن وهاسيندا ريد تم تسليمهما وبهما وحدات إعادة بيع.")]),
+            (("Choose under construction if", "اختر تحت الإنشاء إذا"), [("You would rather spread the cost and pick the exact home. NEWKAIRO and IVY start with 5% down. Remember that prices, views and dates are promises until they are in your contract.", "تفضل توزيع التكلفة واختيار الوحدة بالضبط. نيو كايرو وآيفي تبدآن بمقدم 5%. وتذكر أن الأسعار والإطلالات والمواعيد وعود حتى تُكتب في عقدك.")]),
+            (("There is a middle way", "وهناك حل وسط"), [("Some homes are nearly done. Playa Ghazala has cabins handed over in six months, on a resort that already runs.", "بعض الوحدات شبه منتهية. في بلايا غزالة كبائن تُسلم خلال ستة أشهر داخل قرية تعمل بالفعل.")]),
+        ],
+        "faq": [
+            (("Is off plan cheaper?", "هل تحت الإنشاء أرخص؟"), ("Often the first payment is smaller, but compare the full price, the cash price and the wait.", "غالباً الدفعة الأولى أقل، لكن قارن السعر الكامل وسعر الكاش ومدة الانتظار.")),
+            (("What is an EOI?", "ما معنى EOI؟"), ("An expression of interest: a cheque that holds your place before a launch. At Krypton, EOIs are open for Blocks 3 and 4. Ask how the cheque is returned if you change your mind.", "إبداء رغبة: شيك يحجز دورك قبل الطرح. في كريبتون الباب مفتوح لبلوك 3 و4. اسأل كيف يُرد الشيك إذا غيرت رأيك.")),
+        ],
+        "sources": [],
+    },
+    {
+        "slug": "news", "theme": "krypton", "image": "assets/img/ivy/ivy-lake-onsite", "projects": ["ivy", "krypton", "seashell-rah", "playa-rah"],
+        "name": ("What is new", "آخر الأخبار"),
+        "title": ("G Developments news: launches and releases", "أخبار جي ديفلوبمنتس: آخر الطروحات"),
+        "desc": ("The latest from G Developments, newest first: IVY Lakes, Krypton Blocks 3 and 4, Seashell Waterfront and Playa Ras El Hekma.", "أحدث أخبار جي ديفلوبمنتس: آيفي ليكس وكريبتون بلوك 3 و4 وواجهة سي شيل المائية وبلايا رأس الحكمة."),
+        "lede": ("Launches and releases, newest first.", "الطروحات من الأحدث إلى الأقدم."),
+        "facts": [],
+        "sections": [
+            (("20 January 2027: IVY Lakes", "20 يناير 2027: آيفي ليكس"), [("A new phase of IVY in New Zayed opens with twinhouses and standalone villas, on plans of up to eight years.", "مرحلة جديدة من آيفي في نيو زايد: توين هاوس وفيلات مستقلة، بتقسيط حتى ثماني سنوات.")]),
+            (("Open now: Krypton Blocks 3 and 4", "مفتوح الآن: كريبتون بلوك 3 و4"), [("EOIs are being taken for the next two blocks of serviced homes above The Boulevard at NEWKAIRO.", "باب إبداء الرغبة مفتوح للبلوكين التاليين من الشقق الفندقية فوق البوليفارد في نيو كايرو.")]),
+            (("June 2026: Seashell Waterfront", "يونيو 2026: واجهة سي شيل المائية"), [("Waterfront homes were released at Seashell Ras El Hekma.", "طُرحت وحدات الواجهة المائية في سي شيل رأس الحكمة.")]),
+            (("April 2026: Playa Ras El Hekma, Phase 3", "أبريل 2026: بلايا رأس الحكمة، المرحلة 3"), [("The third phase brought the G Serviced Chalets, managed by G Hotel.", "المرحلة الثالثة هي الشاليهات الفندقية بإدارة جي هوتيل.")]),
+            (("August 2025: Lagoon View", "أغسطس 2025: لاجون فيو"), [("Lagoon View chalets and the G Residence lofts and duplexes came to Seashell Ras El Hekma.", "طُرحت شاليهات لاجون فيو ولوفت ودوبلكس جي ريزيدنس في سي شيل رأس الحكمة.")]),
+        ],
+        "faq": [(("How do I hear about a launch first?", "كيف أعرف الطرح أولاً؟"), ("Register your interest on the home page, or send a message on WhatsApp.", "سجّل اهتمامك في الصفحة الرئيسية أو أرسل رسالة على واتساب."))],
+        "sources": [("G Developments, New Cairo", "https://www.pc-thegdevelopments.com/")],
     },
 ]
 

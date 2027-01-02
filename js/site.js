@@ -1,4 +1,4 @@
-/* Mahmoud Elhemaly · Private advisory for G Developments
+/* G Developments homes
    One script, no dependencies. Data lives in /data/*.json. */
 (() => {
   "use strict";
@@ -65,7 +65,7 @@
     const saved = store.get("gme.attr");
     attr = saved && Date.now() - saved.at < 30 * 864e5 ? saved : {};
   }
-  // The code every WhatsApp message carries back to the sales team: a Tracked
+  // The code every WhatsApp message carries back to the sales desk: a Tracked
   // link's ref as it is, W- and the ad id in base 36 after an ad, WEB otherwise.
   // The dashboard turns it back into the campaign, ad set and ad.
   function refCode() {
@@ -268,16 +268,15 @@
   }
   function fillPrivacy(dlg) {
     const phone = (siteCfg.contact && siteCfg.contact.phoneDisplay) || "+20 122 727 5122";
-    const who = (siteCfg.advisor && siteCfg.advisor.name) || "Mahmoud Elhemaly";
     const copyKept = Boolean(siteCfg.leadCapture && siteCfg.leadCapture.webhookUrl);
     dlg.innerHTML = `<div class="privacy-dlg__body">
       <button class="privacy-dlg__close" type="button" data-privacy-close>Close</button>
       <h2>Privacy and ad measurement</h2>
-      <p><strong>Who.</strong> ${esc(who)}, an independent advisor for G Developments projects. Questions: WhatsApp or call <span class="nowrap">${esc(phone)}</span>.</p>
+      <p><strong>Who.</strong> A salesperson from G Developments runs this site. Questions: WhatsApp or call <span class="nowrap">${esc(phone)}</span>.</p>
       <p><strong>What is measured.</strong> The pages you open and the buttons you tap: WhatsApp, call, payment plans, floor plans, the film and the brief. With each: your browser type, your IP address, and a random number kept in your browser to recognise a return visit.</p>
       <p><strong>Who receives it.</strong> Meta, to measure and improve this site's ads on Facebook and Instagram, under <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's privacy policy</a>. It passes through the advisor's own ads dashboard on the way.</p>
       <p><strong>Cookies and storage.</strong> Meta's <code>_fbp</code> and <code>_fbc</code> cookies (90 days), and the ad that brought you here (30 days), kept in your browser. Homes you save to compare stay in your browser too. Messages you start on WhatsApp from this site end with a short code, such as <code>(Ref WEB)</code>, that says which ad you came from. You can delete it before sending.</p>
-      <p><strong>Never sent to Meta.</strong> Your name, your phone number, or anything you write. The brief opens in your own WhatsApp${copyKept ? ", and its answers are also saved for the advisor when you tap Send brief." : ", and nothing reaches the advisor until you press send there."}</p>
+      <p><strong>Never sent to Meta.</strong> Your name, your phone number, or anything you write. The brief opens in your own WhatsApp${copyKept ? ", and its answers are also saved for us when you tap Send brief." : ", and nothing reaches the advisor until you press send there."}</p>
       <p class="privacy-dlg__state">Measuring is <strong>${measure ? "on" : "off"}</strong> in this browser.</p>
       <div class="privacy-dlg__actions">${measure ? '<button type="button" class="btn btn--small btn--line" data-privacy-set="off">Turn it off</button>' : '<button type="button" class="btn btn--small btn--dark" data-privacy-set="ok">Turn it on</button>'}<button type="button" class="btn btn--small btn--line" data-privacy-close>Close</button></div>
     </div>`;
@@ -562,7 +561,7 @@
         navLinks.forEach((a) => a.classList.toggle("is-current", a.hash === `#${id}`));
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    if (PAGE === "home") ["newkairo", "portfolio", "projects", "payments", "brochures", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    if (PAGE === "home") ["payments", "launches", "newkairo", "projects", "portfolio", "brochures", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
   }
 
   /* ------------------------------------------------------------------ */
@@ -927,7 +926,8 @@
     const cities = portfolio.cities || {};
     const entries = (region) => [...new Set(portfolio.projects.filter((p) => p.region === region).map((p) => cities[p.parent] || p))];
     const phasesOf = (c) => portfolio.projects.filter((p) => cities[p.parent] === c);
-    tabList.innerHTML = portfolio.regions.map((r, i) => {
+    const regions = portfolio.regions.filter((r) => r.id !== "east"); // NEWKAIRO has its own section above
+    tabList.innerHTML = regions.map((r, i) => {
       const n = entries(r.id).length;
       return `<button role="tab" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ""} data-region="${r.id}">${esc(r.name)}<small>${n}</small></button>`;
     }).join("");
@@ -971,7 +971,7 @@
         <p class="muted">Call a salesperson for the exact amount to reserve and today's available units.</p>
         <div class="atlas__actions">
           <a class="btn btn--red" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-          <a class="btn btn--dark" href="${wa(`Hello Mahmoud, which ${p.parent ? `${p.parent} ${p.name}` : p.name} units and released holds are available right now?`)}" target="_blank" rel="noopener">${WA_ICON} Ask what's available</a>
+          <a class="btn btn--dark" href="${wa(`Hello, which ${p.parent ? `${p.parent} ${p.name}` : p.name} units and released holds are available right now?`)}" target="_blank" rel="noopener">${WA_ICON} Ask what's available</a>
           <a class="btn btn--line" href="${p.href || `/${p.slug}/`}">Explore ${esc(p.name)}</a>
         </div>`;
     }
@@ -986,7 +986,7 @@
       const pl = e.target.closest("[data-see-plan]");
       if (pl) ctx.showPlan && ctx.showPlan(portfolio.projects.find((x) => x.id === pl.dataset.seePlan));
     });
-    showRegion(portfolio.regions[0].id);
+    showRegion(regions[0].id);
   }
 
   // The residence type a buyer would choose by: bedrooms for apartments, otherwise the kind of home
@@ -1025,7 +1025,10 @@
     $$("[data-from]").forEach((el) => {
       const p = ctx.portfolio.projects.find((x) => x.id === el.dataset.from);
       const min = p && fromPrice(ctx, p);
-      el.textContent = p && p.eoi ? p.status : min ? `From ${short(min)} EGP · 5% down` : p ? p.status : "";
+      const unit = min && unitsFor(ctx, p).find((x) => x.price === min);
+      const plan = min && p.payment && ctx.planById[(unit && unit.plan) || p.payment.phases[0]];
+      const down = plan && !plan.plans[0].cashOnly && plan.plans[0].down[0];
+      el.textContent = p && p.eoi ? p.status : min ? `From ${short(min)} EGP${down ? ` · ${down}% down` : ""}` : p ? p.status : "";
     });
   }
 
@@ -1272,7 +1275,7 @@
       const stand = p.eoi ? p.eoi.note : x.checked ? `${x.sheet && !open ? `On hold on our ${longDate(x.sheet)} sheet. ` : ""}Price listed on ${longDate(x.checked)}.`
         : x.sheet ? `From our ${longDate(x.sheet)} sheet. Ask us if it is still available.` : "";
       const optLabel = (q) => [q.x.code, q.x.bua ? `${nf.format(q.x.bua)} m²` : q.x.size, floorName(q.x.floor), new Set(t.options.map((z) => z.x.beds)).size > 1 && q.x.beds ? `${q.x.beds} bed` : ""].filter(Boolean).join(" · ");
-      const ask = `Hello Mahmoud, I'm looking at ${t.name} at ${full}${sizeText ? `, ${optLabel(o)}` : ""}. ${p.eoi ? "Please tell me how to place an EOI for Block 3 or 4." : "Please send me the available units and the final price."}`;
+      const ask = `Hello, I'm looking at ${t.name} at ${full}${sizeText ? `, ${optLabel(o)}` : ""}. ${p.eoi ? "Please tell me how to place an EOI for Block 3 or 4." : "Please send me the available units and the final price."}`;
 
       card.innerHTML = `
         <article class="plan-card">
@@ -1352,7 +1355,7 @@
         const by = f.basis === "quarter" ? others.filter((x) => x.q).map((x) => x.q.each) : others.map((x) => x.lo);
         const near = by.length ? lowest(by) : null;
         card.innerHTML = `<div class="home-none"><h3>Nothing within this budget here</h3><p>${near ? `The closest match at ${esc(full)} starts from ${egp(near)} EGP${f.basis === "quarter" ? " every 3 months" : ""}.` : `Try fewer choices, or ask us to look across every project.`}</p>
-          <a class="btn btn--red btn--small" href="${wa(`Hello Mahmoud, I'm looking for a home at ${full}${f.beds ? ` with ${f.beds}${f.beds === 5 ? " or more" : ""} bedrooms` : ""}${f.max ? `, ${budgetWords(f)}` : ""}. What do you suggest?`)}" target="_blank" rel="noopener">${WA_ICON} Ask for a match</a></div>`;
+          <a class="btn btn--red btn--small" href="${wa(`Hello, I'm looking for a home at ${full}${f.beds ? ` with ${f.beds}${f.beds === 5 ? " or more" : ""} bedrooms` : ""}${f.max ? `, ${budgetWords(f)}` : ""}. What do you suggest?`)}" target="_blank" rel="noopener">${WA_ICON} Ask for a match</a></div>`;
         return;
       }
       pick(shown.includes(cur) ? cur : groups[0].list[0]);
@@ -1515,7 +1518,7 @@
         <p class="home-note">A guide, not an offer. The final price and payments depend on the exact unit and are confirmed when you reserve.</p>` : ""}
         <div class="shelf__actions">${list.length ? `
           ${shared ? '<button type="button" class="btn btn--dark btn--small" data-shelf-keep>Save these homes</button>' : ""}
-          <a class="btn ${shared ? "btn--line" : "btn--dark"} btn--small" href="${wa(`Hello Mahmoud, I'm comparing these homes:\n${names.map((n) => `- ${n}`).join("\n")}\nWhich is available, and what do you recommend?`)}" target="_blank" rel="noopener">${WA_ICON} Ask about these homes</a>
+          <a class="btn ${shared ? "btn--line" : "btn--dark"} btn--small" href="${wa(`Hello, I'm comparing these homes:\n${names.map((n) => `- ${n}`).join("\n")}\nWhich is available, and what do you recommend?`)}" target="_blank" rel="noopener">${WA_ICON} Ask about these homes</a>
           ${shared ? "" : `<button type="button" class="btn btn--line btn--small" data-shelf-share>${SHARE_ICON} Send to family</button>
           <button type="button" class="btn btn--line btn--small" data-shelf-copy>Copy link</button>`}` : ""}
           <a class="shelf__more" href="/#payments" data-shelf-close>Find another home</a>
@@ -1586,13 +1589,13 @@
             <p>${esc(l.line)}</p>
             ${l.homes.some((h) => h[2]) ? `<dl class="home-facts">${l.homes.map(([n, m, price]) => `<div><dt>${esc(n)}<small>from ${m} m²</small></dt><dd>from ${egp(price)} EGP</dd></div>`).join("")}</dl>` : ""}
             <p class="launch__terms">${esc(l.terms)}</p>
-            <form class="launch__form" data-launch="${esc(l.id)}" novalidate>
+            <details class="launch__ask"><summary class="btn btn--red btn--small">Register my interest</summary><form class="launch__form" data-launch="${esc(l.id)}" novalidate>
               <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
               <label class="field"><span>Home you want</span><select name="home">${l.homes.map((h) => `<option>${esc(h[0])}</option>`).join("")}<option>Not sure yet</option></select></label>
               <p class="enquiry__error" data-launch-error hidden>Add your name so we know who is writing.</p>
-              <button class="btn btn--red btn--small" type="submit">${WA_ICON} Register my interest</button>
+              <button class="btn btn--red btn--small" type="submit">${WA_ICON} Open WhatsApp</button>
               <p class="home-note">Opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
-            </form>
+            </form></details>
           </div>
         </article>`;
       }).join("");
@@ -1605,7 +1608,7 @@
         err.hidden = Boolean(d.name.trim());
         if (!err.hidden) { form.elements.name.focus(); return; }
         track("Launch interest", { launch: l.name, home: d.home });
-        window.open(wa(`Hello Mahmoud, this is ${d.name.trim()}. ${askFor(l)}\nHome: ${d.home}.`), "_blank", "noopener");
+        window.open(wa(`Hello, this is ${d.name.trim()}. ${askFor(l)}\nHome: ${d.home}.`), "_blank", "noopener");
       });
     }
     // On the launch's own project page: one line above the homes
@@ -1616,7 +1619,7 @@
       const w = launchWhen(l);
       const strip = document.createElement("p");
       strip.className = "launch-strip";
-      strip.innerHTML = `<span><strong>${esc(l.name)}</strong> ${esc(w.label)}</span><a href="${wa(`Hello Mahmoud, ${askFor(l)}`)}" target="_blank" rel="noopener">Hear about it first</a>`;
+      strip.innerHTML = `<span><strong>${esc(l.name)}</strong> ${esc(w.label)}</span><a href="${wa(`Hello, ${askFor(l)}`)}" target="_blank" rel="noopener">Hear about it first</a>`;
       at.before(strip);
     }
   }
@@ -1683,7 +1686,7 @@
           </div>
           <div class="plan-card__actions">
             <a class="btn btn--red btn--small" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-            <a class="btn btn--dark btn--small" href="${wa(`Hello Mahmoud, I'm looking at ${rows.length ? `${r.name} at ` : ""}${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
+            <a class="btn btn--dark btn--small" href="${wa(`Hello, I'm looking at ${rows.length ? `${r.name} at ` : ""}${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
           </div>
         </article>`;
     }
@@ -1892,7 +1895,7 @@
           </div>
           <div class="home-card__actions">
             <a class="btn btn--light btn--small" href="/${p.slug}/${into}#${p.id === "krypton" ? "krypton" : "project"}">See these homes</a>
-            <a class="home-card__wa" href="${wa(`Hello Mahmoud, I'm interested in a ${c.one} at ${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener" aria-label="Ask about ${esc(full)} on WhatsApp">${WA_ICON}</a>
+            <a class="home-card__wa" href="${wa(`Hello, I'm interested in a ${c.one} at ${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener" aria-label="Ask about ${esc(full)} on WhatsApp">${WA_ICON}</a>
           </div>
         </article>`;
       }).join("");
@@ -1900,7 +1903,7 @@
       bespoke.innerHTML = `
         <p><strong>Particular about the view, the floor or the handover date?</strong> Tell us what matters to you and we will prepare a private shortlist of ${esc(c.many)}, with today's released holds.</p>
         <div class="finder__bespoke-actions">
-          <a class="btn btn--red btn--small" href="${wa(`Hello Mahmoud, I'm looking for a ${c.one}. Could you prepare a private shortlist for me with prices, payment plans and released holds?`)}" target="_blank" rel="noopener">${WA_ICON} Request a private shortlist</a>
+          <a class="btn btn--red btn--small" href="${wa(`Hello, I'm looking for a ${c.one}. Could you prepare a private shortlist for me with prices, payment plans and released holds?`)}" target="_blank" rel="noopener">${WA_ICON} Request a private shortlist</a>
           <a class="btn btn--line-light btn--small" href="tel:+201227275122">${PHONE_ICON} Speak with an advisor</a>
         </div>`;
       requestAnimationFrame(updateNav);
@@ -2003,7 +2006,7 @@
       const horizon = pl.cashOnly ? "Immediate cash contract" : `Up to ${pl.years} years`;
       const sp = startPrice(phase);
 
-      note.innerHTML = `Exact unit pricing and quarterly instalment schedules for <strong>${esc(dest.name)} (${esc(phase.name)})</strong> are calculated per unit. Speak directly with Mahmoud Elhemaly to unlock today's released holds and compare upgrade options.`;
+      note.innerHTML = `Exact unit pricing and quarterly instalment schedules for <strong>${esc(dest.name)} (${esc(phase.name)})</strong> are calculated per unit. Speak with a salesperson from G Developments to see today's released holds and compare upgrade options.`;
 
       result.innerHTML = `
         <dl class="result__lead">
@@ -2026,7 +2029,7 @@
         </div>
         <div class="result__actions">
           <a class="btn btn--red" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-          <a class="btn btn--light" href="${wa(`Hello Mahmoud, please send me the exact payment sheet, cash discount, and best available units for ${dest.name} (${phase.name}).`)}" target="_blank" rel="noopener">${WA_ICON} Get Custom Sheet on WhatsApp</a>
+          <a class="btn btn--light" href="${wa(`Hello, please send me the exact payment sheet, cash discount, and best available units for ${dest.name} (${phase.name}).`)}" target="_blank" rel="noopener">${WA_ICON} Get Custom Sheet on WhatsApp</a>
         </div>`;
     }
 
@@ -2068,7 +2071,7 @@
     if (lib) {
       const drawLib = (reg) => {
         const items = (!reg || reg === "all") ? LIBRARY : LIBRARY.filter((b) => b.region === reg);
-        lib.innerHTML = items.map(bookCard).join("");
+        lib.innerHTML = items.map(bookRow).join("");
       };
       if (libTabs) {
         initTabs(libTabs, (tab) => drawLib(tab.dataset.libRegion));
@@ -2082,6 +2085,9 @@
       el.innerHTML = LIBRARY.filter((b) => ids.includes(b.id)).map(bookCard).join("");
     });
   }
+  function bookRow(b) {
+    return `<a class="book-row" href="${wa(`Hello, please send me the ${b.title} brochure along with today's available units and cash discount.`)}" target="_blank" rel="noopener"><span>${esc(b.title)}</span>${WA_ICON}</a>`;
+  }
   function bookCard(b) {
     return `
       <article class="book">
@@ -2089,7 +2095,7 @@
         <h3>${esc(b.title)}</h3>
         <p>${esc(b.meta)}</p>
         <div class="book__actions">
-          <a class="btn btn--light" href="${wa(`Hello Mahmoud, please send me the ${b.title} brochure along with today's available units and cash discount.`)}" target="_blank" rel="noopener">${WA_ICON} Get Brochure &amp; Price List on WhatsApp</a>
+          <a class="btn btn--light" href="${wa(`Hello, please send me the ${b.title} brochure along with today's available units and cash discount.`)}" target="_blank" rel="noopener">${WA_ICON} Get Brochure &amp; Price List on WhatsApp</a>
           <a class="btn btn--ghost-light" href="tel:+201227275122">Call to Review Layouts</a>
         </div>
       </article>`;

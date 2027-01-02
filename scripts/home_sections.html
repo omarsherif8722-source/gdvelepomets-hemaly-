@@ -1,132 +1,11 @@
     <!-- Home sections between the NEWKAIRO hero and Contact. Included by scripts/build_pages.py -->
 
-    <!-- NEWKAIRO and its parcels -->
-    <section class="showcase" id="newkairo">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="brandline brandline--light">G Developments<span>/</span>NEWKAIRO</p>
-          <h2 class="sec-title">One city, four ways to live in it.</h2>
-          <p class="sec-lede">NEWKAIRO sits on the Cairo–Suez Road in New Heliopolis, opposite Madinaty. Only 13% of the land is built; the rest is golf, parks, schools and The Boulevard. Choose a phase to step inside.</p>
-        </div>
-
-        <div class="tabs tabs--light" role="tablist" aria-label="NEWKAIRO">
-          <button role="tab" id="nt-parcels" aria-controls="np-parcels" aria-selected="true">The phases</button>
-          <button role="tab" id="nt-city" aria-controls="np-city" aria-selected="false" tabindex="-1">The city</button>
-          <button role="tab" id="nt-gallery" aria-controls="np-gallery" aria-selected="false" tabindex="-1">Gallery</button>
-        </div>
-
-        <div class="panels">
-          <div class="panel" role="tabpanel" id="np-parcels" aria-labelledby="nt-parcels">
-            <div class="parcels" data-parcels>
-{{PARCELS}}
-            </div>
-          </div>
-
-          <div class="panel" role="tabpanel" id="np-city" aria-labelledby="nt-city" hidden>
-            <div class="place">
-              <figure class="place__hero">
-                <img src="/assets/img/newkairo/nk-welcome.jpg" srcset="/assets/img/newkairo/nk-welcome-sm.jpg 800w, /assets/img/newkairo/nk-welcome.jpg 1440w" sizes="(min-width: 900px) 60vw, 100vw" alt="NEWKAIRO main gate with its sculpted canopy and palms" loading="lazy" decoding="async">
-              </figure>
-              <div class="place__text">
-                <h3>Everything inside the gates.</h3>
-                <p>NEWKAIRO brings the NEWGIZA model to East Cairo: a whole town around a championship golf course, with schools, sports, work and hospitality within walking distance or a tram ride.</p>
-                <ul class="place__list">
-                  <li><strong>Golf</strong> An 18-hole championship course with a golf hotel, clubhouse and lake.</li>
-                  <li><strong>Schools</strong> Three international schools and a university campus.</li>
-                  <li><strong>The Boulevard</strong> Downtown retail, dining and offices along an electric tram line.</li>
-                  <li><strong>Sports and health</strong> Two sports clubs and a medical hub.</li>
-                </ul>
-                <dl class="facts facts--dark">
-                  <div><dt>Footprint</dt><dd>13% built</dd></div>
-                  <div><dt>Location</dt><dd>Cairo–Suez Road</dd></div>
-                  <div><dt>Entry</dt><dd>5% down</dd></div>
-                  <div><dt>Plans</dt><dd>Up to 8 years</dd></div>
-                </dl>
-              </div>
-              <figure class="place__side">
-                <img src="/assets/img/newkairo/nk-golf-lake-sm.jpg" alt="Golfers by the lake at NEWKAIRO Golf, with the golf hotel behind" loading="lazy" decoding="async">
-                <figcaption>The golf hotel across the lake.</figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="panel" role="tabpanel" id="np-gallery" aria-labelledby="nt-gallery" hidden>
-            <div class="gallery" data-nk-gallery></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portfolio: the G Developments timeline, then the projects -->
-    <section class="developer" id="portfolio" aria-labelledby="history-title">
-      <div class="wrap">
-        <h2 class="sr-only" id="history-title">G Developments, from before 2006 to today</h2>
-        <div class="timeline-wrap" data-timeline>
-          <ol class="timeline">
-            <li tabindex="0">
-              <span class="timeline__year">Before 2006</span>
-              <p>The first hillside and Red Sea communities.</p>
-              <div class="timeline__projects"><span>City View</span><a href="/ein-bay/">Ein Bay</a><a href="/ein-resort/">Ein Resort</a></div>
-            </li>
-            <li tabindex="0">
-              <span class="timeline__year">2006</span>
-              <p>NEWGIZA launches on 1,550 acres above the Giza plateau.</p>
-              <div class="timeline__projects"><a href="/newgiza/">NEWGIZA</a></div>
-            </li>
-            <li tabindex="0">
-              <span class="timeline__year">2010s</span>
-              <p>The North Coast, at Sidi Abdelrahman and Ghazala Bay.</p>
-              <div class="timeline__projects"><a href="/seashell/">Seashell</a><a href="/playa-ghazala/">Playa Ghazala</a></div>
-            </li>
-            <li tabindex="0">
-              <span class="timeline__year">2020 – 2024</span>
-              <p>The company becomes G Developments and opens Ras El Hekma and New Zayed.</p>
-              <div class="timeline__projects"><a href="/seashell-ras-el-hekma/">Seashell Ras El Hekma</a><a href="/playa-ras-el-hekma/">Playa Ras El Hekma</a><a href="/ivy/">IVY</a></div>
-            </li>
-            <li tabindex="0">
-              <span class="timeline__year">2025 – 2026</span>
-              <p>NEWKAIRO in East Cairo, and branded homes at NEWGIZA.</p>
-              <div class="timeline__projects"><a href="/#newkairo">NEWKAIRO</a><a href="/krypton/">Krypton</a><a href="/golf-views/">Golf Views</a><a href="/neon-views/">Neon Views</a><a href="/urban-living/">Urban Living</a><a href="/artlife/">Cypher at Artlife</a></div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portfolio projects -->
-    <section class="atlas" id="projects">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="brandline">G Developments<span>/</span>Portfolio</p>
-          <h2 class="sec-title">Twelve addresses, four directions.</h2>
-          <p class="sec-lede" data-region-line></p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Destinations" data-region-tabs></div>
-        <div class="atlas__grid">
-          <ul class="atlas__list" data-atlas-list aria-label="Projects"></ul>
-          <article class="atlas__view" data-atlas-view aria-live="polite"></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Launching soon, from data/launches.json -->
-    <section class="launches" id="launches" aria-labelledby="launches-title" hidden>
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="brandline">Coming next<span>/</span>Register early</p>
-          <h2 class="sec-title" id="launches-title">Be first in line.</h2>
-          <p class="sec-lede">Leave your name and we tell you how to register for the next homes, before they open to everyone.</p>
-        </div>
-        <div class="launches__grid" data-launches></div>
-      </div>
-    </section>
-
     <!-- Your future home: find the homes that suit you -->
     <section class="atelier" id="payments">
       <div class="wrap">
         <div class="sec-head sec-head--split">
           <div>
-            <p class="brandline brandline--light">Your future home<span>/</span>Private advisory</p>
+            <p class="brandline brandline--light">Your future home<span>/</span>Bedrooms and budget</p>
             <h2 class="sec-title">Choose your future home.</h2>
             <p class="sec-lede">Begin with what suits you: the number of bedrooms, or the kind of home you have in mind. We show every G Developments address that offers it and where it starts.</p>
           </div>
@@ -160,6 +39,128 @@
       </div>
     </section>
 
+    <!-- Launching soon, from data/launches.json -->
+    <section class="launches" id="launches" aria-labelledby="launches-title" hidden>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="brandline">Coming next<span>/</span>Register early</p>
+          <h2 class="sec-title" id="launches-title">Be first in line.</h2>
+          <p class="sec-lede">Leave your name and we tell you how to register for the next homes, before they open to everyone.</p>
+        </div>
+        <div class="launches__grid" data-launches></div>
+      </div>
+    </section>
+
+    <!-- NEWKAIRO and its parcels -->
+    <section class="showcase" id="newkairo">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="brandline brandline--light">G Developments<span>/</span>NEWKAIRO</p>
+          <h2 class="sec-title">One city, four ways to live in it.</h2>
+          <p class="sec-lede">NEWKAIRO sits on the Cairo–Suez Road in New Heliopolis, opposite Madinaty. Only 13% of the land is built; the rest is golf, parks, schools and The Boulevard. Choose a phase to step inside.</p>
+        </div>
+
+        <div class="tabs tabs--light" role="tablist" aria-label="NEWKAIRO">
+          <button role="tab" id="nt-parcels" aria-controls="np-parcels" aria-selected="true">The phases</button>
+          <button role="tab" id="nt-city" aria-controls="np-city" aria-selected="false" tabindex="-1">The city</button>
+          <button role="tab" id="nt-gallery" aria-controls="np-gallery" aria-selected="false" tabindex="-1">Gallery</button>
+        </div>
+
+        <div class="panels">
+          <div class="panel" role="tabpanel" id="np-parcels" aria-labelledby="nt-parcels">
+            <div class="parcels" data-parcels>
+{{PARCELS}}
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="np-city" aria-labelledby="nt-city" hidden>
+            <div class="place">
+              <figure class="place__hero">
+                <img src="/assets/img/newkairo/nk-welcome.jpg" srcset="/assets/img/newkairo/nk-welcome-sm.jpg 800w, /assets/img/newkairo/nk-welcome.jpg 1440w" sizes="(min-width: 900px) 60vw, 100vw" alt="NEWKAIRO main gate with its sculpted canopy and palms" loading="lazy" decoding="async">
+              </figure>
+              <div class="place__text">
+                <h3>Everything inside the gates.</h3>
+                <p>NEWKAIRO brings the NEWGIZA model to East Cairo: a whole town around a championship golf course, with schools, sports, work and hospitality within walking distance or a tram ride.</p>
+                <ul class="place__list">
+                  <li><strong>Golf</strong> An 18-hole championship course with a golf hotel, clubhouse and lake.</li>
+                  <li><strong>Close by</strong> 5 minutes from Madinaty, 10 from the New Administrative Capital and 15 from Cairo Airport.</li>
+                  <li><strong>Schools</strong> Three international schools and a university campus.</li>
+                  <li><strong>The Boulevard</strong> Downtown retail, dining and offices along an electric tram line.</li>
+                  <li><strong>Sports and health</strong> Two sports clubs and a medical hub.</li>
+                </ul>
+                <dl class="facts facts--dark">
+                  <div><dt>Footprint</dt><dd>13% built</dd></div>
+                  <div><dt>Location</dt><dd>Cairo–Suez Road</dd></div>
+                  <div><dt>Entry</dt><dd>5% down</dd></div>
+                  <div><dt>Plans</dt><dd>Up to 8 years</dd></div>
+                </dl>
+              </div>
+              <figure class="place__side">
+                <img src="/assets/img/newkairo/nk-golf-lake-sm.jpg" alt="Golfers by the lake at NEWKAIRO Golf, with the golf hotel behind" loading="lazy" decoding="async">
+                <figcaption>The golf hotel across the lake.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="np-gallery" aria-labelledby="nt-gallery" hidden>
+            <div class="gallery" data-nk-gallery></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio projects -->
+    <section class="atlas" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="brandline">G Developments<span>/</span>Portfolio</p>
+          <h2 class="sec-title">Beyond NEWKAIRO.</h2>
+          <p class="sec-lede" data-region-line></p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Destinations" data-region-tabs></div>
+        <div class="atlas__grid">
+          <ul class="atlas__list" data-atlas-list aria-label="Projects"></ul>
+          <article class="atlas__view" data-atlas-view aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio: the G Developments timeline, then the projects -->
+    <section class="developer" id="portfolio" aria-labelledby="history-title">
+      <div class="wrap">
+        <h2 class="sr-only" id="history-title">G Developments, from before 2006 to today</h2>
+        <div class="timeline-wrap" data-timeline>
+          <ol class="timeline">
+            <li tabindex="0">
+              <span class="timeline__year">Before 2006</span>
+              <p>Mahmoud El Gammal's first communities, from City View to the Red Sea.</p>
+              <div class="timeline__projects"><span>City View</span><a href="/ein-bay/">Ein Bay</a><a href="/ein-resort/">Ein Resort</a></div>
+            </li>
+            <li tabindex="0">
+              <span class="timeline__year">2006</span>
+              <p>He launches NEWGIZA on 1,550 acres above the Giza plateau. Hacienda Red follows on the coast.</p>
+              <div class="timeline__projects"><a href="/newgiza/">NEWGIZA</a><a href="/hacienda-red/">Hacienda Red</a></div>
+            </li>
+            <li tabindex="0">
+              <span class="timeline__year">2010s</span>
+              <p>The North Coast, at Sidi Abdelrahman and Ghazala Bay.</p>
+              <div class="timeline__projects"><a href="/seashell/">Seashell</a><a href="/playa-ghazala/">Playa Ghazala</a></div>
+            </li>
+            <li tabindex="0">
+              <span class="timeline__year">2020 – 2024</span>
+              <p>After City View, NEWGIZA and Hacienda Red, he sets up G Developments and opens Ras El Hekma and New Zayed.</p>
+              <div class="timeline__projects"><a href="/seashell-ras-el-hekma/">Seashell Ras El Hekma</a><a href="/playa-ras-el-hekma/">Playa Ras El Hekma</a><a href="/ivy/">IVY</a></div>
+            </li>
+            <li tabindex="0">
+              <span class="timeline__year">2025 – 2026</span>
+              <p>NEWKAIRO in East Cairo, and branded homes at NEWGIZA.</p>
+              <div class="timeline__projects"><a href="/#newkairo">NEWKAIRO</a><a href="/krypton/">Krypton</a><a href="/golf-views/">Golf Views</a><a href="/neon-views/">Neon Views</a><a href="/urban-living/">Urban Living</a><a href="/artlife/">Cypher at Artlife</a></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <!-- Guides, from scripts/guides.py -->
     <section class="guides" id="guides">
       <div class="wrap">
@@ -180,9 +181,9 @@
         <div class="sec-head sec-head--split">
           <div>
             <p class="brandline brandline--light">Library<span>/</span>Official releases</p>
-            <h2 class="sec-title">Brochures &amp; floor plans, sent with a tailored shortlist.</h2>
+            <h2 class="sec-title">Brochures and floor plans.</h2>
           </div>
-          <p class="sec-lede">Request any brochure below on WhatsApp or call our desk—we send the full PDF together with the best currently available units and upgrade options in your budget.</p>
+          <p class="sec-lede">Tap one and we send the full PDF on WhatsApp.</p>
         </div>
         <div class="tabs tabs--light" role="tablist" aria-label="Brochures by destination" data-library-tabs>
           <button role="tab" aria-selected="true" data-lib-region="east">NEWKAIRO</button>
@@ -190,7 +191,7 @@
           <button role="tab" aria-selected="false" tabindex="-1" data-lib-region="coast">North Coast</button>
           <button role="tab" aria-selected="false" tabindex="-1" data-lib-region="all">All releases</button>
         </div>
-        <div class="library__grid" data-library></div>
+        <div class="book-rows" data-library></div>
       </div>
     </section>
 

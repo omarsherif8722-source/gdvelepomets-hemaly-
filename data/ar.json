@@ -1,7 +1,7 @@
 {
  "live": true,
  "note": "English to Arabic. Edited by hand; see scripts/arabic.py.",
- "keep": "(?:[A-F]|TW\\d+–TW\\d+|\\d+b-\\d+|B\\d+|[A-Z]?\\d+[A-Z]?|TW\\d+|[A-Z]{1,2}-?\\d+|B\\d – B\\d|\\d+B-\\d+|[\\d.,]+|_fb[pc]|\\(Ref [\\w-]+\\)|krypton|golf|neon|urban|artlife|meditown|seashell|hacienda red|playa|ein bay|ein resort|newgiza|ivy|UCL|King's College London|Golf Course Architecture|Golf Business News|Top 100 Golf Courses|Ahram Online|Elsewedy Electric|Zawya|MarketScreener|Dun & Bradstreet|English|test|Test)",
+ "keep": "(?:[A-F]|TW\\d+–TW\\d+|\\d+b-\\d+|B\\d+|(?!\\d+M\\b)[A-Z]?\\d+[A-Z]?|TW\\d+|[A-Z]{1,2}-?\\d+|B\\d – B\\d|\\d+B-\\d+|[\\d.,]+|_fb[pc]|\\(Ref [\\w-]+\\)|krypton|golf|neon|urban|artlife|meditown|seashell|hacienda red|playa|ein bay|ein resort|newgiza|ivy|UCL|King's College London|Golf Course Architecture|Golf Business News|Top 100 Golf Courses|Ahram Online|Elsewedy Electric|Zawya|MarketScreener|Dun & Bradstreet|English|test|Test)",
  "text": {
   "NEWGIZA": "نيو جيزة",
   "NEWKAIRO": "نيو كايرو",
@@ -51,7 +51,6 @@
   "Playa Cabins": "كبائن بلايا",
   "Seashell Ras El Hekma Cabins": "كبائن سي شيل رأس الحكمة",
   "G Developments": "جي ديفلوبمنتس",
-  "Mahmoud Elhemaly": "محمود الهمالي",
   "Mahmoud El Gammal": "محمود الجمال",
   "East Cairo": "شرق القاهرة",
   "West Cairo": "غرب القاهرة",
@@ -326,7 +325,6 @@
   "Plan": "النظام",
   "Plans": "السداد",
   "Exact unit pricing and quarterly instalment schedules for": "أسعار الوحدات وجداول الأقساط ربع السنوية في",
-  "are calculated per unit. Speak directly with Mahmoud Elhemaly to unlock today's released holds and compare upgrade options.": "تُحسب لكل وحدة على حدة. تحدث مباشرة مع محمود الهمالي لمعرفة المتاح اليوم ومقارنة الخيارات.",
   "Starting price": "يبدأ السعر من",
   "Contract entry": "مقدم التعاقد",
   "Cash": "كاش",
@@ -345,9 +343,6 @@
   "NEWGIZA, Artlife and IVY site visits": "زيارات نيو جيزة وآرت لايف وآيفي",
   "Private investor meetings, by appointment": "لقاءات خاصة للمستثمرين بموعد مسبق",
   "Ras El Hekma and Ghazala Bay viewings, May to October": "معاينات رأس الحكمة وخليج غزالة، من مايو إلى أكتوبر",
-  "Independent advisory for G Developments projects in Egypt. This is not the official G Developments website. Prices, payment plans and availability come from developer releases (Standard Payment Plans of October 18, 2026 and Primary ATS sheets of November 2026) and are confirmed at reservation.": "استشارات مستقلة لمشروعات جي ديفلوبمنتس في مصر. هذا ليس الموقع الرسمي للشركة. الأسعار وأنظمة السداد والمتاح من إصدارات المطور (أنظمة السداد بتاريخ 18 أكتوبر 2026 وقوائم الوحدات بتاريخ نوفمبر 2026) وتُؤكد عند الحجز.",
-  "Independent advisory for G Developments projects in Egypt. This is not the official G Developments website. Prices, payment plans and availability come from developer releases and are confirmed at reservation.": "استشارات مستقلة لمشروعات جي ديفلوبمنتس في مصر. هذا ليس الموقع الرسمي للشركة. الأسعار وأنظمة السداد والمتاح من إصدارات المطور وتُؤكد عند الحجز.",
-  "Images, masterplans and films across NEWKAIRO, NEWGIZA, Artlife, Meditown, IVY, Seashell Ras El Hekma and Playa are from official G Developments releases. Ein Bay imagery is illustrative. © 2026 ·": "الصور والمخططات والأفلام في نيو كايرو ونيو جيزة وآرت لايف وميديتاون وآيفي وسي شيل رأس الحكمة وبلايا من الإصدارات الرسمية لجي ديفلوبمنتس. صور عين باي توضيحية. © 2026 ·",
   "Price on request": "السعر عند الطلب",
   "Ask a salesperson": "اسأل مستشار المبيعات",
   "ask a salesperson": "اسأل مستشار المبيعات",
@@ -421,7 +416,6 @@
   "Privacy and ad measurement": "الخصوصية وقياس الإعلانات",
   "This site measures visits and taps on its WhatsApp and call buttons, and shares them with Meta to measure its ads on Facebook and Instagram. Your name and phone number are never sent.": "يقيس هذا الموقع الزيارات والضغط على أزرار واتساب والاتصال، ويشاركها مع ميتا لقياس إعلاناته على فيسبوك وإنستجرام. لا يُرسل اسمك أو رقم هاتفك أبداً.",
   "Who.": "من نحن.",
-  "Mahmoud Elhemaly, an independent advisor for G Developments projects. Questions: WhatsApp or call": "محمود الهمالي، مستشار مستقل لمشروعات جي ديفلوبمنتس. للأسئلة: واتساب أو اتصال",
   "What is measured.": "ما الذي يُقاس.",
   "The pages you open and the buttons you tap: WhatsApp, call, payment plans, floor plans, the film and the brief. With each: your browser type, your IP address, and a random number kept in your browser to recognise a return visit.": "الصفحات التي تفتحها والأزرار التي تضغطها: واتساب والاتصال وأنظمة السداد والمساقط والفيلم والطلب. ومع كل منها: نوع المتصفح وعنوان IP ورقم عشوائي محفوظ في متصفحك للتعرف على زيارتك التالية.",
   "Who receives it.": "من يستقبله.",
@@ -553,7 +547,6 @@
   "All releases": "كل الإصدارات",
   "Private viewings": "معاينات خاصة",
   "By appointment": "بموعد مسبق",
-  "Speak with our sales team.": "تحدث مع فريق المبيعات.",
   "Tell us what you are looking for and a salesperson will come back with the units that fit, their current status, and a time to see them.": "أخبرنا بما تبحث عنه ويعود إليك مستشار المبيعات بالوحدات المناسبة وحالتها وموعد للمعاينة.",
   "Message on WhatsApp": "راسلنا على واتساب",
   "Send your brief": "أرسل طلبك",
@@ -687,8 +680,6 @@
   "Three international schools in the masterplan": "ثلاث مدارس دولية في المخطط",
   "Two sports clubs and a medical hub": "ناديان رياضيان ومركز طبي",
   "The original G Developments city, ready now.": "مدينة جي ديفلوبمنتس الأولى، جاهزة الآن.",
-  "The founding city of G Developments: 1,550 acres on the Giza plateau with an 18-hole golf course, New Giza University, the sporting club and Health Park.": "المدينة الأولى لجي ديفلوبمنتس: 1,550 فداناً على هضبة الجيزة، بها ملعب جولف 18 حفرة وجامعة نيو جيزة والنادي الرياضي والحي الطبي.",
-  "The founding city of G Developments: 1,550 acres on the Giza plateau with an 18-hole golf course, New Giza University, the sporting club and Health Park. Today's releases are cash sales close to handover.": "المدينة الأولى لجي ديفلوبمنتس: 1,550 فداناً على هضبة الجيزة، بها ملعب جولف 18 حفرة وجامعة نيو جيزة والنادي الرياضي والحي الطبي. المتاح اليوم بيع كاش وقريب من التسليم.",
   "New Giza University": "جامعة نيو جيزة",
   "New Giza Sporting Club": "نادي نيو جيزة الرياضي",
   "New Giza Health Park": "حي نيو جيزة الطبي",
@@ -913,12 +904,12 @@
   "NEWKAIRO Urban Living, Buildings B-03, B-10, B-11 and B-12, NEWKAIRO": "أوربان ليفنج، مباني B-03 وB-10 وB-11 وB-12، نيو كايرو",
   "Cypher, Twilight and Pixel Labs, NEWGIZA": "سايفر وتوايلايت وبيكسل لابز، نيو جيزة",
   "Artlife, Cypher, Twilight and Pixel Labs, NEWGIZA": "آرت لايف، سايفر وتوايلايت وبيكسل لابز، نيو جيزة",
-  "Hello Mahmoud, I'm looking at Seashell.": "أهلاً أستاذ محمود، أنا مهتم بسي شيل.",
+  "Hello, I'm looking at Seashell.": "أهلاً، أنا مهتم بسي شيل.",
   "13% built": "المباني 13%",
   "Stand-alone villa, Phase 1 A, B, C, D & E": "فيلا مستقلة، المرحلة 1 (A, B, C, D, E)",
   "Townhome, Phase 1 A, B, C, D & E": "تاون هوم، المرحلة 1 (A, B, C, D, E)",
   "Artlife (Spectre Series (TW01–TW03))": "آرت لايف، سبيكتر سيريز (TW01–TW03)",
-  "Hello Mahmoud, I'm looking at Ein Resort.": "أهلاً أستاذ محمود، أنا مهتم بعين ريزورت.",
+  "Hello, I'm looking at Ein Resort.": "أهلاً، أنا مهتم بعين ريزورت.",
   "The first city by G Developments, built around an old quarry beside the Giza plateau.": "أول مدينة من جي ديفلوبمنتس، بُنيت حول محجر قديم بجوار هضبة الأهرامات.",
   "The NEWGIZA idea, brought to East Cairo and built around an 18-hole course.": "فكرة نيو جيزة في شرق القاهرة، حول ملعب جولف من 18 حفرة.",
   "The golf courses": "ملاعب الجولف",
@@ -934,9 +925,66 @@
   "Seashell or Playa?": "سي شيل أم بلايا؟",
   "Four resorts, one developer. Here is how they differ.": "أربع قرى ومطور واحد. هذا هو الفرق بينها.",
   "NEWGIZA or NEWKAIRO?": "نيو جيزة أم نيو كايرو؟",
-  "The same idea on two sides of Cairo, at two very different ages.": "الفكرة نفسها على جانبي القاهرة، مع فرق كبير في العمر."
+  "The same idea on two sides of Cairo, at two very different ages.": "الفكرة نفسها على جانبي القاهرة، مع فرق كبير في العمر.",
+  "G Developments homes in Egypt: prices, floor plans and payment plans. This site is run by a salesperson from G Developments; the company's corporate website is thegdevelopments.com. Prices, payment plans and availability come from developer releases (Standard Payment Plans of October 18, 2026 and Primary ATS sheets of November 2026) and are confirmed at reservation.": "وحدات جي ديفلوبمنتس في مصر: الأسعار والمساقط وأنظمة السداد. يدير هذا الموقع مسؤول مبيعات من جي ديفلوبمنتس، وموقع الشركة هو thegdevelopments.com. الأسعار وأنظمة السداد والمتاح من إصدارات المطور (أنظمة السداد بتاريخ 18 أكتوبر 2026 وقوائم الوحدات بتاريخ نوفمبر 2026) وتُؤكد عند الحجز.",
+  "G Developments homes in Egypt: prices, floor plans and payment plans. This site is run by a salesperson from G Developments; the company's corporate website is thegdevelopments.com. Prices, payment plans and availability come from developer releases and are confirmed at reservation.": "وحدات جي ديفلوبمنتس في مصر: الأسعار والمساقط وأنظمة السداد. يدير هذا الموقع مسؤول مبيعات من جي ديفلوبمنتس، وموقع الشركة هو thegdevelopments.com. الأسعار وأنظمة السداد والمتاح من إصدارات المطور وتُؤكد عند الحجز.",
+  "Homes and prices": "وحدات وأسعار",
+  "Homes and prices in Egypt": "وحدات وأسعار في مصر",
+  "Tell us what you need.": "أخبرنا بما تحتاجه.",
+  "You get the homes that fit, whether they are free today, and a time to see them.": "نرسل لك الوحدات المناسبة وحالتها اليوم وموعداً للمعاينة.",
+  "Launches": "الطروحات",
+  "Prices": "الأسعار",
+  "Home": "الوحدة",
+  "Size": "المساحة",
+  "From, in EGP": "تبدأ من، بالجنيه",
+  "Bedrooms and budget": "الغرف والميزانية",
+  "Beyond NEWKAIRO.": "خارج نيو كايرو.",
+  "Tap one and we send the full PDF on WhatsApp.": "اختر واحداً ونرسل لك الملف كاملاً على واتساب.",
+  "Brochures and floor plans.": "البروشورات والمساقط.",
+  "Close by": "قريب من",
+  "5 minutes from Madinaty, 10 from the New Administrative Capital and 15 from Cairo Airport.": "5 دقائق من مدينتي، و10 من العاصمة الإدارية، و15 من مطار القاهرة.",
+  "Mahmoud El Gammal's first communities, from City View to the Red Sea.": "أول مجتمعات محمود الجمال، من سيتي فيو إلى البحر الأحمر.",
+  "He launches NEWGIZA on 1,550 acres above the Giza plateau. Hacienda Red follows on the coast.": "يطلق نيو جيزة على 1,550 فداناً فوق هضبة الجيزة، وتليها هاسيندا ريد على الساحل.",
+  "After City View, NEWGIZA and Hacienda Red, he sets up G Developments and opens Ras El Hekma and New Zayed.": "بعد سيتي فيو ونيو جيزة وهاسيندا ريد يؤسس جي ديفلوبمنتس ويبدأ في رأس الحكمة ونيو زايد.",
+  "Sold out, resale": "مباع بالكامل، إعادة بيع",
+  "Sold out": "مباع بالكامل",
+  "Direct from the company": "مباشرة من الشركة",
+  "Resale direct from the company": "إعادة بيع مباشرة من الشركة",
+  "The original Seashell on Sidi Abdelrahman bay. It is sold out, lived in and open every summer. Homes come up for resale directly through the company.": "سي شيل الأصلية على خليج سيدي عبد الرحمن. مباعة بالكامل ومسكونة وتعمل كل صيف، وتتوفر وحدات إعادة بيع مباشرة من خلال الشركة.",
+  "A salesperson from G Developments runs this site. Questions: WhatsApp or call": "يدير هذا الموقع مسؤول مبيعات من جي ديفلوبمنتس. للأسئلة: واتساب أو اتصال",
+  "Homes, prices and payment plans by G Developments in Egypt": "وحدات وأسعار وأنظمة سداد جي ديفلوبمنتس في مصر",
+  "The city Mahmoud El Gammal launched before G Developments: 1,550 acres on the Giza plateau with an 18-hole golf course, New Giza University, the sporting club and Health Park.": "المدينة التي أطلقها محمود الجمال قبل جي ديفلوبمنتس: 1,550 فداناً على هضبة الجيزة، بها ملعب جولف 18 حفرة وجامعة نيو جيزة والنادي الرياضي والحي الطبي.",
+  "The city Mahmoud El Gammal launched before G Developments: 1,550 acres on the Giza plateau with an 18-hole golf course, New Giza University, the sporting club and Health Park. Today's releases are cash sales close to handover.": "المدينة التي أطلقها محمود الجمال قبل جي ديفلوبمنتس: 1,550 فداناً على هضبة الجيزة، بها ملعب جولف 18 حفرة وجامعة نيو جيزة والنادي الرياضي والحي الطبي. المتاح اليوم بيع كاش وقريب من التسليم.",
+  "A city of its own, built around an old quarry beside the Giza plateau.": "مدينة كاملة بُنيت حول محجر قديم بجوار هضبة الأهرامات.",
+  "The company Mahmoud El Gammal set up after City View, NEWGIZA and Hacienda Red.": "الشركة التي أسسها محمود الجمال بعد سيتي فيو ونيو جيزة وهاسيندا ريد.",
+  "How instalments work": "كيف يعمل التقسيط",
+  "The same plan in real numbers, from signing to the last payment.": "النظام نفسه بأرقام حقيقية، من التعاقد حتى آخر قسط.",
+  "The full cost of a home": "التكلفة الكاملة للوحدة",
+  "The price is the first number, not the last one.": "السعر هو أول رقم، وليس الأخير.",
+  "Ready or under construction?": "جاهز أم تحت الإنشاء؟",
+  "One you can walk into. The other you pay for slowly.": "واحدة تدخلها اليوم، والأخرى تدفع ثمنها على مهل.",
+  "What is new": "آخر الأخبار",
+  "Launches and releases, newest first.": "الطروحات من الأحدث إلى الأقدم.",
+  "Chalets and villas": "شاليهات وفيلات",
+  "Open WhatsApp": "افتح واتساب",
+  "A finished city beside the Pyramids.": "مدينة مكتملة بجوار الأهرامات.",
+  "Krypton, Golf Views, Neon Views and Urban Living. Start with 5% down and pay over up to 8 years.": "كريبتون وجولف فيوز ونيون فيوز وأوربان ليفنج. ابدأ بمقدم 5% وقسّط على مدة تصل إلى 8 سنوات.",
+  "Instalments": "تقسيط",
+  "are calculated per unit. Speak with a salesperson from G Developments to see today's released holds and compare upgrade options.": "تُحسب لكل وحدة على حدة. تحدث مع مسؤول مبيعات من جي ديفلوبمنتس لمعرفة المتاح اليوم ومقارنة الخيارات."
  },
  "patterns": [
+  [
+   "From ([\\d.]+M) EGP",
+   "من $1 جنيه"
+  ],
+  [
+   "EOIs open, guide price from ([\\d.]+M) EGP",
+   "إبداء الرغبة مفتوح، سعر استرشادي من $1 جنيه"
+  ],
+  [
+   "Images, masterplans and films across NEWKAIRO, NEWGIZA, Artlife, Meditown, IVY, Seashell Ras El Hekma and Playa are from official G Developments releases\\. Ein Bay imagery is illustrative\\. © (\\d{4}) ·",
+   "الصور والمخططات والأفلام في نيو كايرو ونيو جيزة وآرت لايف وميديتاون وآيفي وسي شيل رأس الحكمة وبلايا من الإصدارات الرسمية لجي ديفلوبمنتس. صور عين باي توضيحية. © $1 ·"
+  ],
   [
    "([\\d.,]+) – ([\\d.,]+) EGP each",
    "$1 – $2 جنيه للقسط"
@@ -962,8 +1010,8 @@
    "افتح الصورة: $1"
   ],
   [
-   "Hello Mahmoud, I'm looking at (.+), Phase 1 A, B, C, D & E at (.+), (.+)\\\\.",
-   "أهلاً أستاذ محمود، أنا مهتم بـ $1، المرحلة 1 (A, B, C, D, E) في $2، $3."
+   "Hello, I'm looking at (.+), Phase 1 A, B, C, D & E at (.+), (.+)\\\\.",
+   "أهلاً، أنا مهتم بـ $1، المرحلة 1 (A, B, C, D, E) في $2، $3."
   ],
   [
    "(.+), Phase 1 A, B, C, D & E, (.+)",
@@ -1434,16 +1482,16 @@
    "أهلاً، أريد معرفة المزيد عن $1."
   ],
   [
-   "Hello Mahmoud, I\\'d like to hear first about (.+)\\.",
-   "أهلاً أستاذ محمود، أريد أن أعرف أولاً عن $1."
+   "Hello, I\\'d like to hear first about (.+)\\.",
+   "أهلاً، أريد أن أعرف أولاً عن $1."
   ],
   [
    "I\\'d like to hear first about (.+)\\.",
    "أريد أن أعرف أولاً عن $1."
   ],
   [
-   "Hello Mahmoud, this is (.+)\\.",
-   "أهلاً أستاذ محمود، معك $1."
+   "Hello, this is (.+)\\.",
+   "أهلاً، معك $1."
   ],
   [
    "Home: (.+)\\.",
@@ -1458,12 +1506,12 @@
    "أهلاً، أنا مهتم بوحدة من جي ديفلوبمنتس."
   ],
   [
-   "Hello Mahmoud, I\\'m looking at (.+) at (Krypton, NEWKAIRO|[^,]+), (.+)\\.",
-   "أهلاً أستاذ محمود، أنا مهتم بـ $1 في $2، $3."
+   "Hello, I\\'m looking at (.+) at (Krypton, NEWKAIRO|[^,]+), (.+)\\.",
+   "أهلاً، أنا مهتم بـ $1 في $2، $3."
   ],
   [
-   "Hello Mahmoud, I\\'m looking at (.+) at (Krypton, NEWKAIRO|[^,]+)\\.",
-   "أهلاً أستاذ محمود، أنا مهتم بـ $1 في $2."
+   "Hello, I\\'m looking at (.+) at (Krypton, NEWKAIRO|[^,]+)\\.",
+   "أهلاً، أنا مهتم بـ $1 في $2."
   ],
   [
    "Please send me the available units and the final price\\.",
@@ -1482,24 +1530,24 @@
    "من فضلك أرسل لي الوحدات المتاحة والسعر ومبلغ الحجز."
   ],
   [
-   "Hello Mahmoud, please send me the exact payment sheet, cash discount, and best available units for (.+)\\.",
-   "أهلاً أستاذ محمود، من فضلك أرسل لي جدول السداد وخصم الكاش وأفضل الوحدات المتاحة في $1."
+   "Hello, please send me the exact payment sheet, cash discount, and best available units for (.+)\\.",
+   "أهلاً، من فضلك أرسل لي جدول السداد وخصم الكاش وأفضل الوحدات المتاحة في $1."
   ],
   [
-   "Hello Mahmoud, please send me the (.+) brochure along with today\\'s available units and cash discount\\.",
-   "أهلاً أستاذ محمود، من فضلك أرسل لي بروشور $1 مع الوحدات المتاحة اليوم وخصم الكاش."
+   "Hello, please send me the (.+) brochure along with today\\'s available units and cash discount\\.",
+   "أهلاً، من فضلك أرسل لي بروشور $1 مع الوحدات المتاحة اليوم وخصم الكاش."
   ],
   [
-   "Hello Mahmoud, which (.+) units and released holds are available right now\\?",
-   "أهلاً أستاذ محمود، ما الوحدات المتاحة الآن في $1؟"
+   "Hello, which (.+) units and released holds are available right now\\?",
+   "أهلاً، ما الوحدات المتاحة الآن في $1؟"
   ],
   [
-   "Hello Mahmoud, I\\'m interested in an? (.+) at (.+)\\.",
-   "أهلاً أستاذ محمود، أنا مهتم بـ $1 في $2."
+   "Hello, I\\'m interested in an? (.+) at (.+)\\.",
+   "أهلاً، أنا مهتم بـ $1 في $2."
   ],
   [
-   "Hello Mahmoud, I\\'m looking for an? (.+)\\.",
-   "أهلاً أستاذ محمود، أبحث عن $1."
+   "Hello, I\\'m looking for an? (.+)\\.",
+   "أهلاً، أبحث عن $1."
   ],
   [
    "Could you prepare a private shortlist for me with prices, payment plans and released holds\\?",
@@ -1512,6 +1560,10 @@
   [
    "(.+), (.+)",
    "$1، $2"
+  ],
+  [
+   "([\\d.]+)M",
+   "$1 مليون"
   ]
  ],
  "pages": {
@@ -1564,8 +1616,8 @@
    "بلايا غزالة عند الكيلو 141: فيلات وتاون هوم وشاليهات جي فيليدج على 1.5 كم من خليج غزالة. الأسعار والمساقط وأنظمة السداد."
   ],
   "/seashell/": [
-   "سي شيل سيدي عبد الرحمن Seashell: وحدات للبيع وإعادة البيع",
-   "سي شيل الأصلية عند الكيلو 135 بسيدي عبد الرحمن: وحدات كاش بتسليم خلال 3 أشهر، وشاليهات وفيلات إعادة بيع."
+   "سي شيل سيدي عبد الرحمن Seashell: وحدات إعادة بيع",
+   "سي شيل الأصلية عند الكيلو 135 بسيدي عبد الرحمن: مباعة بالكامل، وشاليهات وفيلات إعادة بيع مباشرة من خلال الشركة."
   ],
   "/hacienda-red/": [
    "هاسيندا ريد الساحل الشمالي Hacienda Red: الوحدات والموقع",

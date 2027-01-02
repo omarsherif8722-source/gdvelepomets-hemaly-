@@ -1,4 +1,4 @@
-# Mahmoud Elhemaly · Private advisory for G Developments
+# G Developments homes
 
 A static, no-build website for Krypton at NEWKAIRO and the wider G Developments portfolio.
 Plain HTML, CSS and JavaScript, so any static host serves it as-is (Render, GitHub Pages, Netlify).
@@ -80,4 +80,4 @@ Then open http://localhost:4174. Opening `index.html` directly from disk won't l
 ## Notes
 
 - Krypton, Golf Views, Neon Views and NEWKAIRO images are extracted from the developer brochures. Images for NEWGIZA, IVY, the North Coast and Ain Sokhna are illustrative and labelled as such.
-- The site states it is independent advisory and not the official G Developments website.
+- The footer says a salesperson from G Developments runs the site and links the name of the corporate website. Never describe it as official or unofficial anywhere else, and do not show a person's name.
