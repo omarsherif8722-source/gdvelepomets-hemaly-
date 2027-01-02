@@ -1016,7 +1016,7 @@
       const pay = p.payment ? ctx.planById[p.payment.phases[0]] : null;
       view.innerHTML = `
         <figure class="atlas__figure">
-          ${p.image ? picture(p.image, `${p.name}, ${p.place}`, "(min-width: 960px) 55vw, 100vw") : `<div class="typo-panel" style="--c:${p.theme.dark2};--d:${p.theme.dark3};--a:${p.theme.accent}"><span>${esc(p.name)}</span></div>`}
+          ${p.image ? picture(p.image, p.illustrative ? `Illustrative image for ${p.name}` : `${p.name}, ${p.place}`, "(min-width: 960px) 55vw, 100vw") : `<div class="typo-panel" style="--c:${p.theme.dark2};--d:${p.theme.dark3};--a:${p.theme.accent}"><span>${esc(p.name)}</span></div>`}
           ${p.illustrative && p.image ? "<figcaption>Illustrative image</figcaption>" : ""}
         </figure>
         <p class="atlas__place">${esc(p.place)}</p>
@@ -1198,7 +1198,7 @@
     const galEl = $("[data-p-gallery]");
     if (galEl) {
       const items = gal.map((g) => ({ base: g.src, caption: g.caption ? `${g.caption}, ${p.name}` : p.name }));
-      if (p.heroImage && !gal.some((g) => g.src === p.heroImage)) items.unshift({ base: p.heroImage, caption: `${p.name}, ${p.place}` });
+      if (p.heroImage && !gal.some((g) => g.src === p.heroImage)) items.unshift({ base: p.heroImage, caption: p.illustrative ? `${p.name}, illustrative image` : `${p.name}, ${p.place}` });
       mountGallery(galEl, items);
     }
   }

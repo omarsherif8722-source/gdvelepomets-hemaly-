@@ -945,7 +945,7 @@ dialog::backdrop { background: rgba(34, 11, 14, 0.72); backdrop-filter: blur(3px
 .parcels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .parcel { position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--c, var(--oxblood-2)); color: #fff; text-decoration: none; overflow: hidden; border-top: 4px solid var(--a, var(--vermilion)); transition: transform 0.4s var(--ease); }
 .parcel:hover { transform: translateY(-3px); }
-.parcel__img { display: block; aspect-ratio: 16 / 8.5; overflow: hidden; background: rgba(0,0,0,0.25); }
+.parcel__img { position: relative; display: block; aspect-ratio: 16 / 8.5; overflow: hidden; background: rgba(0,0,0,0.25); }
 .parcel__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .parcel__word { display: grid; place-items: center; height: 100%; font-family: var(--display); font-size: clamp(48px, 7vw, 104px); line-height: 1; letter-spacing: -0.03em; color: var(--a, #fff); }
 .parcel:hover .parcel__img img { transform: scale(1.04); }

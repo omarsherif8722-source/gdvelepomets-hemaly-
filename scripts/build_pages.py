@@ -451,11 +451,16 @@ def siblings(p):
     </section>'''
 
 
+def pic_alt(x):
+    """Alt text: an illustrative picture must not be described as the project itself."""
+    return f'Illustrative image for {x["name"]}' if x.get("illustrative") else f'{x["name"]}, {x["place"]}'
+
+
 def parcel_card(x):
     t = x["theme"]
-    pic = img(x["heroImage"], f'{x["name"]}, {x["place"]}', "(min-width: 900px) 45vw, 100vw") if x.get("heroImage") else f'<span class="parcel__word" aria-hidden="true">{h(x["wordmark"])}</span>'
+    pic = img(x["heroImage"], pic_alt(x), "(min-width: 900px) 45vw, 100vw") if x.get("heroImage") else f'<span class="parcel__word" aria-hidden="true">{h(x["wordmark"])}</span>'
     return f'''          <a class="parcel" href="/{x["slug"]}/" style="--c:{t["dark"]};--a:{t["accent"]}" data-parcel="{x["id"]}">
-            <span class="parcel__img">{pic}</span>
+            <span class="parcel__img">{pic}{'<small class="place__tag">Illustrative image</small>' if x.get("illustrative") and x.get("heroImage") else ""}</span>
             <span class="parcel__body">
               <span class="parcel__parent">{h(x.get("parent") or REGIONS[x["region"]]["name"])}</span>
               <span class="parcel__name">{h(x["name"])}</span>
@@ -489,7 +494,7 @@ def project_page(p):
         for i, (k, label) in enumerate(tabs))
     facts = facts_html(p)
     highlights = "".join(f'<li>{h(x)}</li>' for x in p.get("highlights", []))
-    place_img = img(p["heroImage"], f'{p["name"]}, {p["place"]}', "(min-width: 900px) 60vw, 100vw") if p.get("heroImage") else f'<div class="typo-panel"><span>{h(p["name"])}</span></div>'
+    place_img = img(p["heroImage"], pic_alt(p), "(min-width: 900px) 60vw, 100vw") if p.get("heroImage") else f'<div class="typo-panel"><span>{h(p["name"])}</span></div>'
     illus = '<figcaption class="place__tag">Illustrative image</figcaption>' if p.get("illustrative") else ""
     pay_panel = ""
     if has_pay:
