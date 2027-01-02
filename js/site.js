@@ -354,8 +354,8 @@
       const i = all.indexOf(document.activeElement);
       if (i < 0) return;
       let next = null;
-      if (e.key === "ArrowRight") next = all[(i + 1) % all.length];
-      if (e.key === "ArrowLeft") next = all[(i - 1 + all.length) % all.length];
+      if (e.key === (RTL ? "ArrowLeft" : "ArrowRight")) next = all[(i + 1) % all.length];
+      if (e.key === (RTL ? "ArrowRight" : "ArrowLeft")) next = all[(i - 1 + all.length) % all.length];
       if (e.key === "Home") next = all[0];
       if (e.key === "End") next = all[all.length - 1];
       if (next) { e.preventDefault(); select(next, true); }
@@ -422,7 +422,7 @@
     group.addEventListener("keydown", (e) => {
       const all = btns(); const i = all.indexOf(document.activeElement);
       if (i < 0) return;
-      const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      const d = e.key === (RTL ? "ArrowLeft" : "ArrowRight") || e.key === "ArrowDown" ? 1 : e.key === (RTL ? "ArrowRight" : "ArrowLeft") || e.key === "ArrowUp" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
       const n = all[(i + d + all.length) % all.length]; n.focus(); set(n);
@@ -614,9 +614,9 @@
     // Put the point (and the red line behind it) at p
     function place(p) {
       const a = centre(steps[0]);
-      fill.style.left = `${a.x}px`;
+      fill.style.left = `${Math.min(a.x, p.x)}px`;
       fill.style.top = `${a.y}px`;
-      fill.style.width = `${Math.max(0, p.x - a.x)}px`;
+      fill.style.width = `${Math.abs(p.x - a.x)}px`;
       fill.style.height = `${Math.max(0, p.y - a.y)}px`;
       marker.style.transform = `translate(${p.x}px, ${p.y}px)`;
     }
@@ -647,7 +647,7 @@
       li.addEventListener("click", (e) => { if (!e.target.closest("a")) choose(i); });
       li.addEventListener("focus", () => { stopSweep(); chosen = i; show(i); });
       li.addEventListener("keydown", (e) => {
-        const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: last }[e.key];
+        const to = { ArrowRight: i + (RTL ? -1 : 1), ArrowDown: i + 1, ArrowLeft: i - (RTL ? -1 : 1), ArrowUp: i - 1, Home: 0, End: last }[e.key];
         if (to === undefined || to < 0 || to > last) return;
         e.preventDefault();
         steps[to].focus();
@@ -682,7 +682,7 @@
       const ax = wide.matches ? "x" : "y";
       const a = centre(steps[0]);
       const b = centre(steps[last]);
-      const pos = Math.min(b[ax], Math.max(a[ax], ax === "x" ? e.clientX - box.left : e.clientY - box.top));
+      const pos = Math.min(Math.max(a[ax], b[ax]), Math.max(Math.min(a[ax], b[ax]), ax === "x" ? e.clientX - box.left : e.clientY - box.top));
       drag.near = nearest(pos, ax);
       mark(drag.near);
       place(ax === "x" ? { x: pos, y: a.y } : { x: a.x, y: pos });
@@ -1916,8 +1916,8 @@
       $("[data-finder-prev]", nav).disabled = Math.abs(rail.scrollLeft) <= 4;
       $("[data-finder-next]", nav).disabled = Math.abs(rail.scrollLeft) + rail.clientWidth >= rail.scrollWidth - 4;
     }
-    $("[data-finder-prev]", nav).addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
-    $("[data-finder-next]", nav).addEventListener("click", () => rail.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    $("[data-finder-prev]", nav).addEventListener("click", () => rail.scrollBy({ left: RTL ? step() : -step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    $("[data-finder-next]", nav).addEventListener("click", () => rail.scrollBy({ left: RTL ? -step() : step(), behavior: reduceMotion ? "auto" : "smooth" }));
     rail.addEventListener("scroll", updateNav, { passive: true });
     new ResizeObserver(updateNav).observe(rail);
 

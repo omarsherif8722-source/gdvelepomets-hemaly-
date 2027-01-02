@@ -1,7 +1,7 @@
 {
- "live": false,
+ "live": true,
  "note": "English to Arabic. Edited by hand; see scripts/arabic.py.",
- "keep": "(?:B\\d+|[A-Z]?\\d+[A-Z]?|TW\\d+|[A-Z]{1,2}-?\\d+|B\\d – B\\d|\\d+B-\\d+|[\\d.,]+|_fb[pc]|\\(Ref [\\w-]+\\)|krypton|golf|neon|urban|artlife|meditown|seashell|hacienda red|playa|ein bay|ein resort|newgiza|ivy|UCL|King's College London|Golf Course Architecture|Golf Business News|Top 100 Golf Courses|Ahram Online|Elsewedy Electric|Zawya|MarketScreener|Dun & Bradstreet|English|test|Test)",
+ "keep": "(?:[A-F]|TW\\d+–TW\\d+|\\d+b-\\d+|B\\d+|[A-Z]?\\d+[A-Z]?|TW\\d+|[A-Z]{1,2}-?\\d+|B\\d – B\\d|\\d+B-\\d+|[\\d.,]+|_fb[pc]|\\(Ref [\\w-]+\\)|krypton|golf|neon|urban|artlife|meditown|seashell|hacienda red|playa|ein bay|ein resort|newgiza|ivy|UCL|King's College London|Golf Course Architecture|Golf Business News|Top 100 Golf Courses|Ahram Online|Elsewedy Electric|Zawya|MarketScreener|Dun & Bradstreet|English|test|Test)",
  "text": {
   "NEWGIZA": "نيو جيزة",
   "NEWKAIRO": "نيو كايرو",
@@ -905,6 +905,19 @@
   "ground floor, first floor and penthouse": "الأرضي والأول والبنتهاوس",
   "ground floor, two homes side by side": "الدور الأرضي، وحدتان متجاورتان",
   "second and third floor": "الثاني والثالث",
+  "option a": "نموذج A",
+  "option b": "نموذج B",
+  "Buildings B-03, B-10, B-11 and B-12, NEWKAIRO": "مباني B-03 وB-10 وB-11 وB-12، نيو كايرو",
+  "Urban Living, Buildings B-03, B-10, B-11 and B-12, NEWKAIRO": "أوربان ليفنج، مباني B-03 وB-10 وB-11 وB-12، نيو كايرو",
+  "NEWKAIRO Urban Living, Buildings B-03, B-10, B-11 and B-12, NEWKAIRO": "أوربان ليفنج، مباني B-03 وB-10 وB-11 وB-12، نيو كايرو",
+  "Cypher, Twilight and Pixel Labs, NEWGIZA": "سايفر وتوايلايت وبيكسل لابز، نيو جيزة",
+  "Artlife, Cypher, Twilight and Pixel Labs, NEWGIZA": "آرت لايف، سايفر وتوايلايت وبيكسل لابز، نيو جيزة",
+  "Hello Mahmoud, I'm looking at Seashell.": "أهلاً أستاذ محمود، أنا مهتم بسي شيل.",
+  "13% built": "المباني 13%",
+  "Stand-alone villa, Phase 1 A, B, C, D & E": "فيلا مستقلة، المرحلة 1 (A, B, C, D, E)",
+  "Townhome, Phase 1 A, B, C, D & E": "تاون هوم، المرحلة 1 (A, B, C, D, E)",
+  "Artlife (Spectre Series (TW01–TW03))": "آرت لايف، سبيكتر سيريز (TW01–TW03)",
+  "Hello Mahmoud, I'm looking at Ein Resort.": "أهلاً أستاذ محمود، أنا مهتم بعين ريزورت.",
   "The first city by G Developments, built around an old quarry beside the Giza plateau.": "أول مدينة من جي ديفلوبمنتس، بُنيت حول محجر قديم بجوار هضبة الأهرامات.",
   "The NEWGIZA idea, brought to East Cairo and built around an 18-hole course.": "فكرة نيو جيزة في شرق القاهرة، حول ملعب جولف من 18 حفرة.",
   "The golf courses": "ملاعب الجولف",
@@ -917,6 +930,34 @@
   "The developer who set out to build a city instead of a compound.": "المطور الذي أراد بناء مدينة لا مجرد كومباوند."
  },
  "patterns": [
+  [
+   "([\\d.,]+) – ([\\d.,]+) EGP each",
+   "$1 – $2 جنيه للقسط"
+  ],
+  [
+   "(\\d bed) · ([\\d.,]+(?: – [\\d.,]+)? m²)(.*)",
+   "$1 · $2$3"
+  ],
+  [
+   "Floor plan: (.+)",
+   "المسقط: $1"
+  ],
+  [
+   "View a larger picture: (.+)",
+   "صورة أكبر: $1"
+  ],
+  [
+   "Open image: (.+)",
+   "افتح الصورة: $1"
+  ],
+  [
+   "Hello Mahmoud, I'm looking at (.+), Phase 1 A, B, C, D & E at (.+), (.+)\\\\.",
+   "أهلاً أستاذ محمود، أنا مهتم بـ $1، المرحلة 1 (A, B, C, D, E) في $2، $3."
+  ],
+  [
+   "(.+), Phase 1 A, B, C, D & E, (.+)",
+   "$1، المرحلة 1 (A, B, C, D, E)، $2"
+  ],
   [
    "([\\d.,]+)M",
    "$1 مليون"
@@ -934,7 +975,7 @@
    "$1 – $2 جنيه"
   ],
   [
-   "([\\d.,]+) EGP each",
+   "([\\d.,]+[MK]?) EGP each",
    "$1 جنيه للقسط"
   ],
   [
@@ -986,8 +1027,8 @@
    "$1. اتصل بنا لمعرفة المبلغ"
   ],
   [
-   "([\\d.]+)%, (\\d+) months before delivery",
-   "$1%، قبل التسليم بـ $2 أشهر"
+   "([\\d.]+)%, (\\d+ months) before delivery",
+   "$1%، قبل التسليم بـ $2"
   ],
   [
    "(\\d+) quarterly instal+ments",
