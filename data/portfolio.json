@@ -28,7 +28,7 @@
    "name": "Krypton",
    "parent": "NEWKAIRO",
    "place": "The Boulevard, NEWKAIRO",
-   "status": "Blocks 1 and 2 sold out, Block 3 soon",
+   "status": "EOIs open, Blocks 3 and 4",
    "image": "assets/img/krypton/kr-dusk",
    "gallery": [
     "assets/img/krypton/kr-canopy",
@@ -36,11 +36,11 @@
     "assets/img/krypton/kr-balcony",
     "assets/img/krypton/kr-tram"
    ],
-   "intro": "Serviced apartments set above an active retail street, with concierge, housekeeping and The Boulevard at the front door. Every home is delivered fully finished with air conditioning. Blocks 1 and 2 are sold out, and Block 3 is launching soon.",
+   "intro": "Serviced apartments set above an active retail street, with concierge, housekeeping and The Boulevard at the front door. Every home is delivered fully finished with air conditioning. EOIs are open now for Blocks 3 and 4.",
    "facts": [
     [
-     "Blocks 1–2",
-     "Sold out"
+     "EOIs open",
+     "Blocks 3 and 4"
     ],
     [
      "Plan",
@@ -148,9 +148,9 @@
      "Air conditioning installed"
     ]
    ],
-   "soldOut": {
-    "short": "Block 3 soon",
-    "note": "Blocks 1 and 2 are sold out. This is their price on 9 December 2026, as a guide while you wait for Block 3."
+   "eoi": {
+    "short": "EOIs open",
+    "note": "The Blocks 1 and 2 price on 9 December 2026, as a guide. EOIs are open now for Blocks 3 and 4."
    }
   },
   {
@@ -1586,6 +1586,32 @@
     [
      "medical",
      "New Giza Health Park"
+    ]
+   ]
+  }
+ },
+ "cities": {
+  "NEWKAIRO": {
+   "id": "newkairo",
+   "region": "east",
+   "name": "NEWKAIRO",
+   "place": "New Heliopolis, Cairo–Suez Road",
+   "status": "Four phases",
+   "image": "assets/img/newkairo/nk-aerial",
+   "href": "/#newkairo",
+   "intro": "One city built around an 18-hole golf course, with schools, two sports clubs and The Boulevard. Only 13% of the land is built. It is released in phases, and each has its own kind of home.",
+   "facts": [
+    [
+     "Golf",
+     "18 holes"
+    ],
+    [
+     "Built",
+     "13% of the land"
+    ],
+    [
+     "Plan",
+     "5% + 5%, 8 years"
     ]
    ]
   }

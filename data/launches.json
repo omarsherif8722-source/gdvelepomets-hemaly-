@@ -1,5 +1,5 @@
 {
- "note": "Launches still to come. Edit here: date (YYYY-MM-DD or null), homes [name, from size in m², from price in EGP or null], payment line.",
+ "note": "Launches still to come. Edit here: date (YYYY-MM-DD or null), homes [name, from size in m², from price in EGP or null], payment line. \"open\": what is open today, shown in place of a date.",
  "launches": [
   {
    "id": "ivy-lakes",
@@ -29,13 +29,13 @@
    "image": "assets/img/ivy/ivy-lake-onsite"
   },
   {
-   "id": "krypton-3",
+   "id": "krypton-3-4",
    "project": "krypton",
-   "name": "Krypton Block 3",
+   "name": "Krypton Blocks 3 and 4",
    "place": "The Boulevard, NEWKAIRO",
    "date": null,
-   "line": "Blocks 1 and 2 are sold out. Block 3 brings the same kind of fully finished, serviced apartments.",
-   "terms": "Prices and payment terms are announced at launch.",
+   "line": "Place an expression of interest (EOI) by cheque now, and choose your home first when units open.",
+   "terms": "Final prices and payment terms are confirmed when units open.",
    "homes": [
     [
      "One bedroom",
@@ -53,7 +53,8 @@
      null
     ]
    ],
-   "image": "assets/img/krypton/kr-dusk"
+   "image": "assets/img/krypton/kr-dusk",
+   "open": "EOIs open now"
   }
  ]
 }

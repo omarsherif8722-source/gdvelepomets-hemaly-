@@ -311,6 +311,8 @@
 
   const u = (path) => (!path ? "" : /^(\/|https?:)/.test(path) ? path : `/${path}`);
   const PAGE = document.body.dataset.page || "home";
+  const RTL = document.documentElement.dir === "rtl"; // the Arabic pages, under /ar/
+  const BASE = RTL ? "/ar" : "";
   const picture = (base, alt, sizes = "100vw", eager = false) => {
     if (!base) return "";
     base = u(base);
@@ -921,8 +923,12 @@
     const listEl = $("[data-atlas-list]");
     const view = $("[data-atlas-view]");
     const line = $("[data-region-line]");
+    // A city sold in phases (NEWKAIRO) is one entry, and its phases are listed inside it
+    const cities = portfolio.cities || {};
+    const entries = (region) => [...new Set(portfolio.projects.filter((p) => p.region === region).map((p) => cities[p.parent] || p))];
+    const phasesOf = (c) => portfolio.projects.filter((p) => cities[p.parent] === c);
     tabList.innerHTML = portfolio.regions.map((r, i) => {
-      const n = portfolio.projects.filter((p) => p.region === r.id).length;
+      const n = entries(r.id).length;
       return `<button role="tab" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ""} data-region="${r.id}">${esc(r.name)}<small>${n}</small></button>`;
     }).join("");
     let current = null;
@@ -930,7 +936,7 @@
     function showRegion(id) {
       const r = portfolio.regions.find((x) => x.id === id);
       line.textContent = r.line;
-      const ps = portfolio.projects.filter((p) => p.region === id);
+      const ps = entries(id);
       listEl.innerHTML = ps.map((p) => `
         <li><button type="button" aria-pressed="false" data-project="${p.id}">
           <span class="atlas__name">${esc(p.name)}</span>
@@ -940,11 +946,12 @@
       showProject(ps[0].id);
     }
     function showProject(id) {
-      const p = portfolio.projects.find((x) => x.id === id);
+      const p = [...Object.values(cities), ...portfolio.projects].find((x) => x.id === id);
+      const phases = phasesOf(p);
       current = p;
       $$("button", listEl).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.project === id)));
       const us = unitsFor(ctx, p);
-      const min = fromPrice(ctx, p);
+      const min = phases.length ? Math.min(...phases.map((x) => fromPrice(ctx, x)).filter(Boolean)) : fromPrice(ctx, p);
       const pay = p.payment ? ctx.planById[p.payment.phases[0]] : null;
       view.innerHTML = `
         <figure class="atlas__figure">
@@ -960,11 +967,12 @@
             : { label: "Starting price", text: "On request", note: "ask a salesperson" },
           ...p.facts.filter(([k]) => k.toLowerCase() !== "from").flatMap(([k, v]) => factItems(k, v)),
         ].map(factHtml).join("")}</dl>
+        ${phases.length ? `<ul class="atlas__phases" aria-label="Phases">${phases.map((x) => `<li><a href="/${x.slug}/"><b>${esc(x.name)}</b><span>${esc(x.status)}</span></a></li>`).join("")}</ul>` : ""}
         <p class="muted">Call a salesperson for the exact amount to reserve and today's available units.</p>
         <div class="atlas__actions">
           <a class="btn btn--red" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
           <a class="btn btn--dark" href="${wa(`Hello Mahmoud, which ${p.parent ? `${p.parent} ${p.name}` : p.name} units and released holds are available right now?`)}" target="_blank" rel="noopener">${WA_ICON} Ask what's available</a>
-          <a class="btn btn--line" href="/${p.slug}/">Explore ${esc(p.name)}</a>
+          <a class="btn btn--line" href="${p.href || `/${p.slug}/`}">Explore ${esc(p.name)}</a>
         </div>`;
     }
     initTabs(tabList, (tab) => showRegion(tab.dataset.region));
@@ -1017,7 +1025,7 @@
     $$("[data-from]").forEach((el) => {
       const p = ctx.portfolio.projects.find((x) => x.id === el.dataset.from);
       const min = p && fromPrice(ctx, p);
-      el.textContent = p && p.soldOut ? p.status : min ? `From ${short(min)} EGP · 5% down` : p ? p.status : "";
+      el.textContent = p && p.eoi ? p.status : min ? `From ${short(min)} EGP · 5% down` : p ? p.status : "";
     });
   }
 
@@ -1261,10 +1269,10 @@
         rowsOf.length && ["Row", lowest(rowsOf) === highest(rowsOf) ? ordinal(rowsOf[0]) : `${ordinal(lowest(rowsOf))} to ${ordinal(highest(rowsOf))}`],
         x.finishing && ["Finishing", x.finishing], pl && pl.delivery && ["Delivery", `${pl.delivery} months`],
       ].filter(Boolean);
-      const stand = p.soldOut ? p.soldOut.note : x.checked ? `${x.sheet && !open ? `On hold on our ${longDate(x.sheet)} sheet. ` : ""}Price listed on ${longDate(x.checked)}.`
+      const stand = p.eoi ? p.eoi.note : x.checked ? `${x.sheet && !open ? `On hold on our ${longDate(x.sheet)} sheet. ` : ""}Price listed on ${longDate(x.checked)}.`
         : x.sheet ? `From our ${longDate(x.sheet)} sheet. Ask us if it is still available.` : "";
       const optLabel = (q) => [q.x.code, q.x.bua ? `${nf.format(q.x.bua)} m²` : q.x.size, floorName(q.x.floor), new Set(t.options.map((z) => z.x.beds)).size > 1 && q.x.beds ? `${q.x.beds} bed` : ""].filter(Boolean).join(" · ");
-      const ask = `Hello Mahmoud, I'm looking at ${t.name} at ${full}${sizeText ? `, ${optLabel(o)}` : ""}. ${p.soldOut ? "Please tell me when Block 3 opens and what it will cost." : "Please send me the available units and the final price."}`;
+      const ask = `Hello Mahmoud, I'm looking at ${t.name} at ${full}${sizeText ? `, ${optLabel(o)}` : ""}. ${p.eoi ? "Please tell me how to place an EOI for Block 3 or 4." : "Please send me the available units and the final price."}`;
 
       card.innerHTML = `
         <article class="plan-card">
@@ -1274,7 +1282,7 @@
           </div>
           ${opts.length > 1 ? `<div class="home-opts" role="group" aria-label="Size and floor">${opts.map((q, i) => `<button type="button" aria-pressed="${i === opt}" data-opt="${i}">${esc(optLabel(q))}</button>`).join("")}</div>` : ""}
           ${o.photo ? `<button class="home-photo" type="button" data-zoom="${esc(u(o.photo.src))}" data-caption="${esc(o.photo.caption || t.name)}" aria-label="View a larger picture: ${esc(o.photo.caption || t.name)}"><img src="${esc(u(o.photo.src))}" alt="${esc(o.photo.caption || t.name)}, project render" width="${o.photo.w}" height="${o.photo.h}"></button>` : ""}
-          <p class="home-price">${o.lo ? `<b>${p.soldOut ? "Guide price " : x.from ? "From " : ""}${range(o.lo, o.hi, egp, "")}</b> EGP` : "<b>Price on request</b>"}${stand ? `<small>${esc(stand)}</small>` : ""}</p>
+          <p class="home-price">${o.lo ? `<b>${p.eoi ? "Guide price " : x.from ? "From " : ""}${range(o.lo, o.hi, egp, "")}</b> EGP` : "<b>Price on request</b>"}${stand ? `<small>${esc(stand)}</small>` : ""}</p>
           <div class="home-keep">
             <button type="button" data-keep aria-pressed="false"></button>
             <button type="button" data-share>${SHARE_ICON} Share</button>
@@ -1392,7 +1400,7 @@
   const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12.5V20h14v-7.5"/></svg>';
   const MAX_SAVED = 6;
   const homeKey = (p, t, o) => [p.id, t.name, o.key].join("~");
-  const homeUrl = (p, key) => `${location.origin}/${p.slug}/?home=${encodeURIComponent(key)}#${p.id === "krypton" ? "krypton" : "project"}`;
+  const homeUrl = (p, key) => `${location.origin}${BASE}/${p.slug}/?home=${encodeURIComponent(key)}#${p.id === "krypton" ? "krypton" : "project"}`;
   function shareLink(text, url) {
     if (navigator.share) navigator.share({ title: text, text, url }).catch(() => {});
     else window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener");
@@ -1459,7 +1467,7 @@
       const land = o.us.map((q) => q.land).filter(Boolean);
       const inst = pl && !pl.cashOnly && pl.installments && o.lo ? schedule(o.lo, pl).each : null;
       return {
-        price: o.lo ? { text: `${x.from ? "From " : ""}${range(o.lo, o.hi, egp, "EGP")}`, note: p.soldOut ? "Guide price. Sold out, Block 3 soon" : "", n: o.lo } : { text: "On request" },
+        price: o.lo ? { text: `${x.from ? "From " : ""}${range(o.lo, o.hi, egp, "EGP")}`, note: p.eoi ? "Guide price. EOIs open for Blocks 3 and 4" : "", n: o.lo } : { text: "On request" },
         beds: x.beds ? { text: String(x.beds) } : null,
         size: bua ? { text: `${nf.format(bua)} m²` } : null,
         perM: o.lo && bua ? { text: `${egp(o.lo / bua)} EGP`, n: o.lo / bua } : null,
@@ -1514,7 +1522,7 @@
         </div>
       </div>`;
     }
-    const linkTo = () => `${location.origin}/?${mine.map((x) => `h=${encodeURIComponent(x.plan ? `${x.k}~~${x.plan}` : x.k)}`).join("&")}`;
+    const linkTo = () => `${location.origin}${BASE}/?${mine.map((x) => `h=${encodeURIComponent(x.plan ? `${x.k}~~${x.plan}` : x.k)}`).join("&")}`;
     function open(from, note) { shared = from; draw(note); if (!dlg.open) dlg.showModal(); }
     tray.addEventListener("click", () => { open(null); track("Homes compared", { count: mine.length }); });
     dlg.addEventListener("close", () => { shared = null; });
@@ -1555,6 +1563,7 @@
   /* Launching soon                                                      */
   /* ------------------------------------------------------------------ */
   function launchWhen(l) {
+    if (l.open) return { label: l.open, left: "" };
     if (!l.date) return { label: "Date to be announced", past: false };
     const cairo = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
     const days = Math.round((Date.parse(l.date) - Date.parse(cairo)) / 864e5);
@@ -1819,14 +1828,17 @@
       hs.forEach((x) => { if (!by.has(x.name) || costOf(by.get(x.name)) > costOf(x)) by.set(x.name, x); });
       const names = [...by.values()].sort((a, b) => costOf(a) - costOf(b));
       return { p, from: costOf(names[0]), price: names[0].price, q: names[0].q, plan: names[0].plan, names: names.map((x) => x.name) };
-    }).filter(Boolean).sort((a, b) => !!a.p.soldOut - !!b.p.soldOut || a.from - b.from); // sold out goes last
+    }).filter(Boolean).sort((a, b) => a.from - b.from);
+
+    // NEWKAIRO is one address, however many of its phases match
+    const addresses = (rs) => new Set(rs.map((r) => ((ctx.portfolio.cities || {})[r.p.parent] ? r.p.parent : r.p.id))).size;
 
     const termsOf = (r) => {
       const ph = ctx.planById[r.plan] || (r.p.payment && ctx.planById[r.p.payment.phases[0]]);
       const pl = ph && ph.plans[f.basis === "quarter" && r.q ? r.q.i : 0];
       if (!pl) return [];
       if (pl.cashOnly) return ["Cash contract"];
-      return [r.p.soldOut && r.p.soldOut.short, f.basis === "quarter" ? `${short(r.price)} EGP in total` : null, `${pl.down[0]}% down`, `${pl.years} years`, pl.cash ? `${pl.cash}% off for cash` : null].filter(Boolean);
+      return [r.p.eoi && r.p.eoi.short, f.basis === "quarter" ? `${short(r.price)} EGP in total` : null, `${pl.down[0]}% down`, `${pl.years} years`, pl.cash ? `${pl.cash}% off for cash` : null].filter(Boolean);
     };
 
     let mode = "beds";
@@ -1842,7 +1854,7 @@
           <span class="pick__mark">${c.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true">${c.icon}</svg>` : `<span class="pick__num">${c.num}</span>`}</span>
           <span class="pick__text">
             <span class="pick__label">${esc(c.label)}</span>
-            <span class="pick__meta"><span>From ${short(rs[0].from)} EGP${f.basis === "quarter" ? " / 3 mo" : ""}</span><span>${rs.length} ${rs.length === 1 ? "address" : "addresses"}</span></span>
+            <span class="pick__meta"><span>From ${short(rs[0].from)} EGP${f.basis === "quarter" ? " / 3 mo" : ""}</span><span>${addresses(rs)} ${addresses(rs) === 1 ? "address" : "addresses"}</span></span>
           </span>
         </button>`).join("");
       const keep = list.find((x) => x.c.key === (current && current.key));
@@ -1856,9 +1868,10 @@
       current = c;
       const into = `?${mode === "beds" ? "beds" : "kind"}=${mode === "beds" ? c.key.slice(1) : c.key}${budgetQuery(f)}`;
       const rs = resultsFor(c);
-      const count = COUNT_WORDS[rs.length] || String(rs.length);
+      const n = addresses(rs);
+      const count = COUNT_WORDS[n] || String(n);
       summary.innerHTML = `
-        <p class="finder__count">${count} ${rs.length === 1 ? "address offers" : "addresses offer"} ${esc(c.many)}</p>
+        <p class="finder__count">${count} ${n === 1 ? "address offers" : "addresses offer"} ${esc(c.many)}</p>
         <p class="finder__from">Starting from <b>${short(rs[0].from)}</b> EGP${f.basis === "quarter" ? " every 3 months" : ""}, the most accessible first${f.max ? `, up to ${short(f.max)}` : ""}</p>`;
       rail.innerHTML = rs.map((r, i) => {
         const p = r.p;
@@ -1874,7 +1887,7 @@
             <p class="home-card__place">${esc(regionName[p.region] || "")}${p.parent ? ` · ${esc(p.parent)}` : ""}</p>
             <h3 class="home-card__name"><a href="/${p.slug}/">${esc(p.name)}</a></h3>
             <p class="home-card__types">${shown.map(esc).join('<span aria-hidden="true"> · </span>')}${more > 0 ? ` <em>+${more} more</em>` : ""}</p>
-            <p class="home-card__price"><span class="pre">${p.soldOut ? "Guide price" : "From"}</span><b>${short(r.from)}</b><span class="u">EGP${f.basis === "quarter" ? " every 3 months" : ""}</span></p>
+            <p class="home-card__price"><span class="pre">${p.eoi ? "Guide price" : "From"}</span><b>${short(r.from)}</b><span class="u">EGP${f.basis === "quarter" ? " every 3 months" : ""}</span></p>
             <ul class="home-card__terms">${termsOf(r).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
           <div class="home-card__actions">
@@ -1900,8 +1913,8 @@
       const over = rail.scrollWidth > rail.clientWidth + 4;
       nav.hidden = !over;
       if (!over) return;
-      $("[data-finder-prev]", nav).disabled = rail.scrollLeft <= 4;
-      $("[data-finder-next]", nav).disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      $("[data-finder-prev]", nav).disabled = Math.abs(rail.scrollLeft) <= 4;
+      $("[data-finder-next]", nav).disabled = Math.abs(rail.scrollLeft) + rail.clientWidth >= rail.scrollWidth - 4;
     }
     $("[data-finder-prev]", nav).addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
     $("[data-finder-next]", nav).addEventListener("click", () => rail.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));

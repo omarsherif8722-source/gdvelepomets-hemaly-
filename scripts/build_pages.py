@@ -13,12 +13,20 @@ and run this again. To give a project a hero film, add to its entry:
               "poster": "assets/video/NAME-poster.jpg"}
 """
 import hashlib
+import html
 import json
 import re
+import sys
 from html import escape as h
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.dont_write_bytecode = True
+import arabic  # noqa: E402
+from guides import GUIDES  # noqa: E402
+AR_ON = bool(arabic.TEXT)
+SITE = "https://mahmoud-elhemaly.onrender.com"  # the live address: search engines are always pointed here
 P = json.loads((ROOT / "data/portfolio.json").read_text())
 PROJECTS = P["projects"]
 BY_ID = {p["id"]: p for p in PROJECTS}
@@ -208,11 +216,12 @@ def head(title, desc, og_image, theme, poster=None):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{h(title)}</title>
   <meta name="description" content="{h(desc)}">
+  <!--SEO-->
   <meta name="theme-color" content="{theme["dark"]}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{h(title)}">
   <meta property="og:description" content="{h(desc)}">
-  <meta property="og:image" content="{u(og_image)}">
+  <meta property="og:image" content="{SITE}{u(og_image)}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="G Developments">
@@ -230,6 +239,7 @@ NAV = [
     ("/#portfolio", "Portfolio"),
     ("/#payments", "Your future home"),
     ("/#brochures", "Brochures"),
+    ("/guides/", "Guides"),
     ("#contact", "Contact"),
 ]
 MENU = [
@@ -238,6 +248,7 @@ MENU = [
     ("/#portfolio", "Portfolio"),
     ("/#payments", "Your future home"),
     ("/#brochures", "Brochures"),
+    ("/guides/", "Guides"),
     ("#contact", "Contact"),
 ]
 CURRENT = ' aria-current="page"'
@@ -248,12 +259,12 @@ def area_menus(slug=None):
     """The area tabs in the top bar: one dropdown per region, listing its projects."""
     out = []
     for r in P["regions"]:
-        rows = [("/#newkairo", "NEWKAIRO", "The city and its four parcels", False)] if r["id"] == "east" else []
-        rows += [(f'/{p["slug"]}/', p["name"], " · ".join(x for x in (p.get("parent"), p.get("status")) if x), p["slug"] == slug)
+        rows = [("/#newkairo", "NEWKAIRO", "The city and its four phases", False)] if r["id"] == "east" else []
+        rows += [(f'/{p["slug"]}/', p["name"], " · ".join(x for x in (None if p.get("parent") == "NEWKAIRO" else p.get("parent"), p.get("status")) if x), p["slug"] == slug)
                  for p in PROJECTS if p["region"] == r["id"]]
         here = any(row[3] for row in rows)
         items = "\n".join(
-            f'            <li><a href="{href}"{CURRENT if cur else ""}><span class="areas__name">{h(name)}</span><span class="areas__meta">{h(meta)}</span></a></li>'
+            f'            <li{" class=" + chr(34) + "areas__phase" + chr(34) if r["id"] == "east" and href != "/#newkairo" else ""}><a href="{href}"{CURRENT if cur else ""}><span class="areas__name">{h(name)}</span><span class="areas__meta">{h(meta)}</span></a></li>'
             for href, name, meta, cur in rows)
         out.append(f'''      <div class="areas__item" data-area>
         <button class="areas__tab{" is-current" if here else ""}" type="button" aria-expanded="false" aria-controls="area-{r["id"]}" data-area-tab>{h(r["name"])}{CHEVRON}</button>
@@ -279,6 +290,7 @@ def masthead(slug=None):
     </a>
     <nav class="masthead__nav" aria-label="Sections">
 {links}
+      <!--LANG-->
     </nav>
     <a class="masthead__call" href="tel:{PHONE_TEL}" >Call a salesperson</a>
     <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>Menu</button>
@@ -289,6 +301,7 @@ def masthead(slug=None):
 
   <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Sections">
 {mlinks}
+    <!--LANG-->
     <a class="mobile-nav__call" href="tel:{PHONE_TEL}">{CONTACT}</a>
   </nav>'''
 
@@ -390,6 +403,7 @@ def contact(selected=None):
 
 
 def tail(film=None):
+    guide_list = "\n".join(f'      <a href="/guides/{g["slug"]}/">{h(g["name"][0])}</a>' for g in GUIDES)
     film_dlg = ""
     if film:
         film_dlg = f'''
@@ -401,6 +415,9 @@ def tail(film=None):
   </dialog>
 '''
     return f'''  <footer class="footer">
+    <nav class="wrap footer__guides" aria-label="Guides">
+{guide_list}
+    </nav>
     <div class="wrap footer__grid">
       <p class="footer__mark">Mahmoud Elhemaly <span>Private real estate advisory</span></p>
       <p class="footer__legal" data-disclaimer>Independent advisory for G Developments projects in Egypt. This is not the official G Developments website. Prices, payment plans and availability come from developer releases and are confirmed at reservation.</p>
@@ -420,7 +437,7 @@ def tail(film=None):
     <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </dialog>
 
-  <script src="/js/site.js?v={JS_V}" defer></script>
+  <!--AR-JS--><script src="/js/site.js?v={JS_V}" defer></script>
 </body>
 </html>
 '''
@@ -429,14 +446,14 @@ def tail(film=None):
 def siblings(p):
     if p.get("parent") == "NEWKAIRO":
         sibs = [x for x in PROJECTS if x.get("parent") == "NEWKAIRO" and x["id"] != p["id"]]
-        head_ = ("NEWKAIRO<span>/</span>Parcels", "More of NEWKAIRO.", '<a class="link" href="/#newkairo">Back to NEWKAIRO</a>')
+        head_ = ("NEWKAIRO<span>/</span>Phases", "More of NEWKAIRO.", '<a class="link" href="/#newkairo">Back to NEWKAIRO</a>')
     else:
         sibs = [x for x in PROJECTS if x["region"] == p["region"] and x["id"] != p["id"]]
         r = REGIONS[p["region"]]
         head_ = (f'{h(r["name"])}<span>/</span>Nearby', f'More in {h(r["name"])}.', '<a class="link" href="/#portfolio">See every destination</a>')
         if not sibs:
             sibs = [x for x in PROJECTS if x.get("parent") == "NEWKAIRO"]
-            head_ = ("NEWKAIRO<span>/</span>Parcels", "Also selling now: NEWKAIRO.", '<a class="link" href="/#newkairo">Visit NEWKAIRO</a>')
+            head_ = ("NEWKAIRO<span>/</span>Phases", "Also selling now: NEWKAIRO.", '<a class="link" href="/#newkairo">Visit NEWKAIRO</a>')
     cards = "\n".join(parcel_card(x) for x in sibs)
     return f'''    <section class="siblings">
       <div class="wrap">
@@ -522,7 +539,7 @@ def project_page(p):
           <div class="panel" role="tabpanel" id="pp-books" aria-labelledby="pt-books" hidden>
             <div class="library__grid" data-p-books="{",".join(books)}"></div>
           </div>''' if books else ""
-    body = f'''{head(f'{full_name(p)} | G Developments', f'{full_name(p)}: {p["heroTitle"]} {p["intro"]}', p["heroImage"] + ".jpg" if p.get("heroImage") else "apple-touch-icon.png", t, (p.get("video") or {}).get("poster"))}
+    body = f'''{head(f'{full_name(p)}: {"prices, floor plans and payment plans" if p.get("payment") else "homes, location and photos" if p.get("gallery") else "homes and location"} | G Developments', f'{full_name(p)}: {p["heroTitle"]} {p["intro"]}', p["heroImage"] + ".jpg" if p.get("heroImage") else "apple-touch-icon.png", t, (p.get("video") or {}).get("poster"))}
 <body data-page="project" data-project="{p["id"]}">
 {masthead(p["slug"])}
 
@@ -562,7 +579,7 @@ def project_page(p):
       </div>
     </section>
 
-{siblings(p)}
+{guide_links(p["id"])}{siblings(p)}
 
 {contact(INTEREST_FOR.get(p["id"]))}
   </main>
@@ -574,16 +591,16 @@ def project_page(p):
 def krypton_page(p):
     t = p["theme"]
     src = (ROOT / "scripts/krypton_section.html").read_text().replace("<!-- AMENITIES -->", amenities_html(p).strip())
-    return f'''{head("Krypton, NEWKAIRO | G Developments", "Krypton at NEWKAIRO: fully finished serviced residences above The Boulevard, Blocks 1 and 2 sold out, Block 3 launching soon. Floor plans, guide prices and how to register first.", "assets/img/krypton/kr-dusk.jpg", t, p["video"]["poster"])}
+    return f'''{head("Krypton, NEWKAIRO: EOIs open for Blocks 3 and 4, floor plans | G Developments", "Krypton at NEWKAIRO: fully finished serviced residences above The Boulevard, with EOIs open now for Blocks 3 and 4. Floor plans, guide prices and how to place an EOI.", "assets/img/krypton/kr-dusk.jpg", t, p["video"]["poster"])}
 <body data-page="krypton" data-project="krypton">
 {masthead("krypton")}
 
   <main id="main">
-{hero("krypton", "NEWKAIRO<span>/</span>Krypton", p["heroTitle"], "Fully finished serviced homes with one to three bedrooms. Blocks 1 and 2 are sold out. Block 3 is launching soon, so register now to hear first.", "Hello, I'd like to hear about Krypton at NEWKAIRO.", p["video"], None, False, "Krypton", ("Krypton", "#krypton"))}
+{hero("krypton", "NEWKAIRO<span>/</span>Krypton", p["heroTitle"], "Fully finished serviced homes with one to three bedrooms. EOIs are open now for Blocks 3 and 4.", "Hello, I'd like to hear about Krypton at NEWKAIRO.", p["video"], None, False, "Krypton", ("Krypton", "#krypton"))}
 
 {src}
 
-{siblings(p)}
+{guide_links(p["id"])}{siblings(p)}
 
 {contact(0)}
   </main>
@@ -595,8 +612,8 @@ def home_page():
     src = (ROOT / "scripts/home_sections.html").read_text()
     nk_video = {"loop": "assets/video/newkairo-loop-hd.mp4", "film": "assets/video/newkairo-film-hd.mp4", "poster": "assets/video/newkairo-poster-hd.jpg"}
     nk_cards = "\n".join(parcel_card(x) for x in PROJECTS if x.get("parent") == "NEWKAIRO")
-    src = src.replace("{{PARCELS}}", nk_cards)
-    return f'''{head("NEWKAIRO, Krypton and the full portfolio | G Developments", "Private advisory for G Developments in Egypt: NEWKAIRO with Krypton, Golf Views, Neon Views and Urban Living, plus NEWGIZA, IVY, Seashell, Playa, Hacienda Red, Ein Bay and Ein Resort. Official payment plans and brochures.", "assets/video/newkairo-poster-hd.jpg", NEWKAIRO_THEME, nk_video["poster"])}
+    src = src.replace("{{PARCELS}}", nk_cards).replace("{{GUIDES}}", "\n".join(guide_card(g, 0) for g in GUIDES))
+    return f'''{head("G Developments homes in Egypt: NEWKAIRO, NEWGIZA, IVY and the coast", "Private advisory for G Developments in Egypt: NEWKAIRO with Krypton, Golf Views, Neon Views and Urban Living, plus NEWGIZA, IVY, Seashell, Playa, Hacienda Red, Ein Bay and Ein Resort. Official payment plans and brochures.", "assets/video/newkairo-poster-hd.jpg", NEWKAIRO_THEME, nk_video["poster"])}
 <body data-page="home">
 {masthead()}
 
@@ -611,15 +628,187 @@ def home_page():
 {tail(nk_video)}'''
 
 
+# ---------------------------------------------------------------- guides
+def guide_card(g, n):
+    """n: 0 English, 1 Arabic"""
+    return f'''          <a class="guide-card" href="/guides/{g["slug"]}/">
+            <span class="guide-card__img">{img(g["image"], "", "(min-width: 900px) 30vw, 85vw")}</span>
+            <span class="guide-card__name">{h(g["name"][n])}</span>
+            <span class="guide-card__line">{h(g["lede"][n])}</span>
+          </a>'''
+
+
+def guide_links(pid):
+    """On a project's page: the guides that talk about it."""
+    gs = [g for g in GUIDES if pid in g["projects"]]
+    if not gs:
+        return ""
+    links = "".join(f'<a class="link" href="/guides/{g["slug"]}/">{h(g["name"][0])}</a>' for g in gs)
+    return f'''    <nav class="guide-links" aria-label="Guides"><div class="wrap"><span>Read more</span>{links}</div></nav>
+
+'''
+
+
+GUIDES_HEAD = {
+    "title": ("Guides to G Developments, NEWGIZA and NEWKAIRO", "دليلك إلى جي ديفلوبمنتس ونيو جيزة ونيو كايرو"),
+    "desc": ("Short, plain guides to the places and people behind G Developments: NEWGIZA, NEWKAIRO, the golf courses, Meditown, IVY Lakes and Mahmoud El Gammal.",
+             "أدلة قصيرة وواضحة عن الأماكن والأشخاص وراء جي ديفلوبمنتس: نيو جيزة ونيو كايرو وملاعب الجولف وميديتاون وآيفي ليكس ومحمود الجمال."),
+    "h1": ("Know the place before you buy.", "اعرف المكان قبل أن تشتري."),
+    "lede": ("Who built it, where it is and what is inside.", "من بناه، وأين يقع، وماذا بداخله."),
+}
+
+
+def guide_hero(crumb, title, lede, image):
+    return f'''    <section class="guide-hero" id="top" data-hero>
+      <div class="guide-hero__img" aria-hidden="true">{img(image, "", "100vw", eager=True)}</div>
+      <div class="wrap">
+        <p class="brandline brandline--light">{crumb}</p>
+        <h1 class="sec-title">{h(title)}</h1>
+        <p class="guide-hero__lede">{h(lede)}</p>
+      </div>
+    </section>'''
+
+
+def guides_index(n):
+    g = GUIDES_HEAD
+    return f'''{head(g["title"][n], g["desc"][n], "assets/img/newgiza/ng-aerial.jpg", NEWKAIRO_THEME)}
+<body data-page="guide">
+{masthead()}
+
+  <main id="main">
+{guide_hero("G Developments<span>/</span>Guides", g["h1"][n], g["lede"][n], "assets/img/newgiza/ng-aerial")}
+    <section class="guides">
+      <div class="wrap guides__grid">
+{chr(10).join(guide_card(x, n) for x in GUIDES)}
+      </div>
+    </section>
+
+{contact(len(INTERESTS) - 1)}
+  </main>
+
+{tail()}'''
+
+
+def guide_page(g, n):
+    facts = "".join(f"<div><dt>{h(k[n])}</dt><dd>{h(v[n])}</dd></div>" for k, v in g["facts"])
+    body = "\n".join(f"<h2>{h(t[n])}</h2>\n" + "\n".join(f"<p>{h(x[n])}</p>" for x in ps) for t, ps in g["sections"])
+    faq = "\n".join(f"<div><h3>{h(q[n])}</h3><p>{h(a[n])}</p></div>" for q, a in g["faq"])
+    src = ", ".join(f'<a href="{link}" target="_blank" rel="noopener">{h(name)}</a>' for name, link in g["sources"])
+    src = f'<p class="guide__sources"><span>Sources:</span> {src}</p>' if src else ""
+    first = g["projects"][0]
+    return f'''{head(f'{g["title"][n]} | G Developments', g["desc"][n], g["image"] + ".jpg", BY_ID[g["theme"]]["theme"])}
+<body data-page="guide" data-guide="{g["slug"]}">
+{masthead()}
+
+  <main id="main">
+{guide_hero(f'<a href="/guides/">Guides</a><span>/</span>{h(g["name"][n])}', g["name"][n], g["lede"][n], g["image"])}
+    <article class="guide">
+      <div class="wrap guide__grid">
+        <aside class="guide__facts">
+          <dl class="home-facts">{facts}</dl>
+        </aside>
+        <div class="guide__text">
+{body}
+          <div class="guide__faq">
+            <h2>Common questions</h2>
+{faq}
+          </div>
+          {src}
+        </div>
+      </div>
+    </article>
+
+    <section class="siblings">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="sec-title">See the homes.</h2></div>
+        <div class="parcels" data-parcels>
+{chr(10).join(parcel_card(BY_ID[x]) for x in g["projects"])}
+        </div>
+      </div>
+    </section>
+
+{contact(INTEREST_FOR.get(first))}
+  </main>
+
+{tail()}'''
+
+
+# ---------------------------------------------------------------- search engines and languages
+def schema(path, lang, title, desc):
+    """Structured data: who the site belongs to, where the page sits, and a guide's questions."""
+    n = 1 if lang == "ar" else 0
+    base = SITE + ("/ar" if n else "")
+    agent = {"@type": "RealEstateAgent", "@id": f"{SITE}/#agent", "name": "Mahmoud Elhemaly", "url": f"{SITE}/", "telephone": PHONE_TEL,
+             "image": f"{SITE}/icons/icon-512.png", "areaServed": {"@type": "Country", "name": "Egypt"}}
+    graph = [agent, {"@type": "WebPage", "@id": f"{base}{path}", "url": f"{base}{path}", "name": title, "description": desc, "inLanguage": lang, "publisher": {"@id": f"{SITE}/#agent"}}]
+    crumbs = [("الرئيسية" if n else "Home", "/")]
+    slug = path.strip("/")
+    if slug.startswith("guides"):
+        crumbs.append(("الأدلة" if n else "Guides", "/guides/"))
+        g = next((x for x in GUIDES if slug == f'guides/{x["slug"]}'), None)
+        if g:
+            crumbs.append((g["name"][n], path))
+            graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q[n], "acceptedAnswer": {"@type": "Answer", "text": a[n]}} for q, a in g["faq"]]})
+    elif slug:
+        p = next(x for x in PROJECTS if x["slug"] == slug)
+        crumbs.append(((arabic.tr(p["name"]) or p["name"]) if n else p["name"], path))
+    if len(crumbs) > 1:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a, "item": base + b} for i, (a, b) in enumerate(crumbs)]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def finish(page, path, lang):
+    """Fill in what differs between the two languages: addresses, links between them, structured data."""
+    ar = lang == "ar"
+    own = f'{SITE}{"/ar" if ar else ""}{path}'
+    title, desc = (html.unescape(re.search(rx, page)[1]) for rx in (r"<title>(.*?)</title>", r'name="description" content="(.*?)"'))
+    seo = f'''<link rel="canonical" href="{own}">
+  <link rel="alternate" hreflang="en" href="{SITE}{path}">
+  <link rel="alternate" hreflang="ar" href="{SITE}/ar{path}">
+  <link rel="alternate" hreflang="x-default" href="{SITE}{path}">
+  <meta property="og:url" content="{own}">
+  <meta property="og:locale" content="{"ar_EG" if ar else "en_US"}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{schema(path, lang, title, desc)}</script>'''
+    other = f'<a class="lang" href="{path}" hreflang="en" lang="en">English</a>' if ar else f'<a class="lang" href="/ar{path}" hreflang="ar" lang="ar">العربية</a>'
+    if not AR_ON:
+        other, seo = "", "\n".join(x for x in seo.split("\n") if "hreflang" not in x)
+    page = page.replace("<!--SEO-->", seo).replace("<!--LANG-->", other)
+    if ar:
+        page = page.replace('<html lang="en"', '<html lang="ar" dir="rtl"')
+        page = page.replace("family=Instrument+Sans", "family=Alexandria:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans")
+        page = page.replace("<!--AR-JS-->", f'<script src="/js/ar-text.js?v={version("js/ar-text.js")}" defer></script>\n  <script src="/js/ar.js?v={version("js/ar.js")}" defer></script>\n  ')
+    return page.replace("<!--AR-JS-->", "")
+
+
 def main():
-    (ROOT / "index.html").write_text(home_page())
-    written = ["index.html"]
-    for p in PROJECTS:
-        out = ROOT / p["slug"] / "index.html"
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(krypton_page(p) if p["id"] == "krypton" else project_page(p))
-        written.append(f'{p["slug"]}/index.html')
-    print("Wrote", len(written), "pages:", ", ".join(written))
+    (ROOT / "js/ar-text.js").write_text("/* Made from data/ar.json by scripts/build_pages.py */\nwindow.AR_TEXT = " + json.dumps({k: arabic.AR[k] for k in ("text", "patterns", "keep")}, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    pages = [("/", home_page(), None)]
+    pages += [(f'/{p["slug"]}/', krypton_page(p) if p["id"] == "krypton" else project_page(p), None) for p in PROJECTS]
+    pages += [("/guides/", guides_index(0), guides_index(1))]
+    pages += [(f'/guides/{g["slug"]}/', guide_page(g, 0), guide_page(g, 1)) for g in GUIDES]
+    for path, en, ar in pages:
+        seo = arabic.AR["pages"].get(path)
+        ar = ar or en
+        if seo:  # a page's Arabic title and description are written for what people search
+            ar = re.sub(r"<title>.*?</title>", lambda m: f"<title>{h(seo[0])}</title>", ar)
+            ar = re.sub(r'(property="og:title" content=")[^"]*', lambda m: m[1] + h(seo[0]), ar)
+            ar = re.sub(r'((?:name="description"|property="og:description") content=")[^"]*', lambda m: m[1] + h(seo[1]), ar)
+        for lang, page in (("en", en), ("ar", arabic.to_ar(ar, path))) if AR_ON else (("en", en),):
+            out = ROOT / ("ar" if lang == "ar" else ".") / path.strip("/") / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(finish(page, path, lang))
+    urls = "\n".join(f'''  <url><loc>{SITE}{pre}{path}</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}/ar{path}"/></url>''' for path, *_ in pages for pre in (("", "/ar") if AR_ON else ("",)))
+    (ROOT / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{urls}
+</urlset>
+''')
+    print("Wrote", len(pages), "pages in English and Arabic, and sitemap.xml")
+    if arabic.missing:
+        print(len(arabic.missing), "strings have no Arabic yet (add them to data/ar.json):")
+        for s, where in arabic.missing.items():
+            print("  ", where, "|", s)
 
 
 if __name__ == "__main__":

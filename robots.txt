@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /dashboard
 Disallow: /dashboard.html
-Disallow: /data/
+
+Sitemap: https://mahmoud-elhemaly.onrender.com/sitemap.xml
