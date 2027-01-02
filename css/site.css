@@ -364,6 +364,29 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .homes__info:last-child { border-bottom: 0; }
 .homes__info strong { display: block; margin-bottom: 4px; font-family: var(--display); font-size: 21px; font-weight: 400; color: #fff; }
 .homes__info--accent strong { color: var(--vermilion); }
+/* Filters above the home picker: bedrooms, kind and budget */
+.hfilter { display: flex; flex-wrap: wrap; gap: 20px 40px; margin-bottom: 26px; padding: 22px 24px 18px; border: 1px solid var(--on-dark-3); border-radius: 18px; background: rgba(255, 255, 255, 0.04); }
+.hfilter__set { min-width: 0; }
+.hfilter__set > p { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 10px; font-size: 14.5px; font-weight: 500; color: #fff; }
+.hfilter__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hchip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px 8px 12px; border: 1px solid var(--on-dark-3); border-radius: 999px; font-size: 14.5px; color: #fff; transition: border-color 0.2s, background-color 0.2s, color 0.2s, opacity 0.2s; }
+.hchip svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hchip--num { justify-content: center; min-width: 48px; padding: 8px 12px; font-size: 17px; font-weight: 500; font-variant-numeric: lining-nums; }
+.hchip:hover:not(:disabled) { border-color: #fff; }
+.hchip[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--charcoal); }
+.hchip:disabled { opacity: 0.38; cursor: not-allowed; }
+.hfilter__set--budget { flex: 1 1 260px; max-width: 460px; }
+.hfilter__set--budget output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hfilter__set--budget input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: linear-gradient(to right, #fff var(--at), var(--on-dark-3) var(--at)) center / 100% 4px no-repeat; cursor: pointer; }
+.hfilter__set--budget input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4); }
+.hfilter__set--budget input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4); }
+.hfilter__foot { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 44px; border-top: 1px solid var(--on-dark-3); padding-top: 10px; }
+.hfilter__foot p { margin: 0; font-size: 15px; color: var(--on-dark-2); }
+.hfilter__clear { min-height: 44px; padding: 0 4px; font-size: 14.5px; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.home-none { padding: 32px 26px; background: var(--paper); color: var(--ink); }
+.home-none h3 { font-family: var(--display); font-size: 28px; line-height: 1.15; }
+.home-none p { margin: 10px 0 20px; color: var(--stone); }
+.finder__budget { margin-bottom: 18px; }
 /* Home picker: types on the left, one home's plan, price and payments on the right */
 .homes__group { margin: 20px 0 2px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--on-dark-2); }
 .homes__group:first-child { margin-top: 12px; }
@@ -850,6 +873,8 @@ dialog::backdrop { background: rgba(34, 11, 14, 0.72); backdrop-filter: blur(3px
   .timeline__year { font-size: 30px; }
   .plan-card__body { grid-template-columns: minmax(0, 1fr); }
   .homes__list--types { max-height: 380px; }
+  .hfilter { gap: 18px; padding: 18px 16px 10px; }
+  .hfilter__set, .hfilter__set--budget { flex: 1 1 100%; max-width: none; }
   .plan-card__head, .home-opts, .home-price { padding-inline: 18px; }
   .plan-card__body { padding-inline: 18px; }
   .plan-card__actions { padding: 0 18px 22px; }

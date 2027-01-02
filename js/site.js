@@ -1099,7 +1099,7 @@
     if (!list.length || p.id === "artlife") (p.homes || []).forEach((h) => {
       const phases = (p.payment && p.payment.phases) || [];
       const plan = phases.find((id) => ctx.planById[id] && h.name.toLowerCase().startsWith(ctx.planById[id].name.toLowerCase())) || phases[0];
-      types.set(h.name, { name: h.name, kind: kindOf(h.name) || (/cypher/i.test(h.name) ? "apartment" : null), options: new Map([["0", [{ type: h.name, size: h.size, price: h.from, plan, from: true }]]]) });
+      types.set(h.name, { name: h.name, kind: kindOf(h.name) || (/cypher/i.test(h.name) ? "apartment" : null), options: new Map([["0", [{ type: h.name, beds: NUM_WORDS[(/\b(one|two|three|four|five|six) bedrooms?\b/i.exec(h.name) || [])[1]] || null, size: h.size, price: h.from, plan, from: true }]]]) });
     });
     return [...types.values()].map((t) => {
       const options = [...t.options.values()].map((us) => {
@@ -1108,14 +1108,41 @@
         const layout = ctx.homes.layouts.find((l) => l.project === x.project && l.type === x.type && (!l.bua || l.bua.includes(x.bua)) && (!l.floor || l.floor === x.floor));
         return { x, us, lo: prices.length ? lowest(prices) : null, hi: prices.length ? highest(prices) : null, sheets: x.sheets || (layout && layout.sheets) || [], building: layout && layout.building, mark: layout && layout.marks && layout.marks[x.bua] };
       }).sort((a, b) => (a.x.bua || 0) - (b.x.bua || 0) || a.lo - b.lo);
-      const ps = options.filter((o) => o.lo);
-      const sizes = options.map((o) => o.x.bua).filter(Boolean);
-      const beds = options.map((o) => o.x.beds).filter(Boolean);
-      return { ...t, options, lo: ps.length ? lowest(ps.map((o) => o.lo)) : null,
-        size: sizes.length ? range(lowest(sizes), highest(sizes), (n) => nf.format(Math.round(n)), "m²") : options[0].x.size || "",
-        beds: beds.length ? `${lowest(beds)}${highest(beds) > lowest(beds) ? `–${highest(beds)}` : ""} bed` : "" };
+      return { ...t, options, lo: summaryOf(options).lo };
     });
   }
+  // Starting price, sizes and bedrooms across some of a home type's options
+  function summaryOf(options) {
+    const ps = options.map((o) => o.lo).filter(Boolean);
+    const sizes = options.map((o) => o.x.bua).filter(Boolean);
+    const beds = options.map((o) => o.x.beds).filter(Boolean);
+    return { lo: ps.length ? lowest(ps) : null,
+      size: sizes.length ? range(lowest(sizes), highest(sizes), (n) => nf.format(Math.round(n)), "m²") : options[0].x.size || "",
+      beds: beds.length ? `${lowest(beds)}${highest(beds) > lowest(beds) ? `–${highest(beds)}` : ""} bed` : "" };
+  }
+
+  // Budget slider, shared by the project pages and the home page finder. The last stop is "any budget".
+  const BUDGETS = [8.5, 10, 12, 15, 18, 20, 22, 25, 30, 35, 40, 50, 60, 75, 100, 125, 150, 200].map((n) => n * 1e6);
+  function budgetSteps(lo, hi) { return BUDGETS.filter((n) => n >= lo && n < hi); }
+  const budgetText = (steps, i) => (i >= steps.length ? "Any budget" : `Up to ${short(steps[i])} EGP`);
+  function budgetHtml(steps, max) {
+    const i = max ? steps.indexOf(max) : steps.length;
+    return `<div class="hfilter__set hfilter__set--budget"><p>Budget <output data-budget-out>${budgetText(steps, i)}</output></p>
+      <input type="range" min="0" max="${steps.length}" step="1" value="${i}" aria-label="Highest price" aria-valuetext="${budgetText(steps, i)}" data-budget style="--at:${(i / steps.length) * 100}%"></div>`;
+  }
+  function paintBudget(el, steps, i) {
+    const r = $("[data-budget]", el);
+    $("[data-budget-out]", el).textContent = budgetText(steps, i);
+    r.setAttribute("aria-valuetext", budgetText(steps, i));
+    r.style.setProperty("--at", `${(i / steps.length) * 100}%`);
+  }
+  function bindBudget(el, steps, onInput, onDone) {
+    const r = $("[data-budget]", el);
+    if (!r) return;
+    r.addEventListener("input", () => { const i = Number(r.value); paintBudget(el, steps, i); onInput(i >= steps.length ? null : steps[i]); });
+    if (onDone) r.addEventListener("change", onDone);
+  }
+  function resetBudget(el, steps) { const r = $("[data-budget]", el); if (r) { r.value = steps.length; paintBudget(el, steps, steps.length); } }
 
   const ordinal = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
   const floorName = (f) => (!f ? "" : /^(ground|first|second|third|fourth|fifth|loft)$/i.test(f) ? `${f} floor` : f.replace(/^Ground\/first$/i, "Ground and first floor").replace(/^Second\/third$/i, "Second and third floor"));
@@ -1141,29 +1168,41 @@
   }
 
   function mountHomes(el, ctx, p, { full, picFor, place }) {
-    const types = homeTypes(ctx, p);
-    const groups = [...ORDER, null].map((id) => ({ label: id ? KINDS.find((k) => k.id === id).label : "Other homes", list: types.filter((t) => (t.kind || null) === id).sort((a, b) => (a.lo || 0) - (b.lo || 0)) })).filter((g) => g.list.length);
-    const flat = groups.flatMap((g) => g.list);
-    let cur = 0, opt = 0, sheet = 0, planIdx = 0;
+    const types = homeTypes(ctx, p).sort((a, b) => (a.lo || 0) - (b.lo || 0));
+    const every = types.flatMap((t) => t.options.map((o) => ({ t, o, beds: o.x.beds || null, kind: t.kind || null, lo: o.lo })));
+    const f = { beds: null, kind: null, max: null };
+    const bedsOk = (x, n) => !n || (n === 5 ? x.beds >= 5 : x.beds === n);
+    const match = (x, g) => bedsOk(x, g.beds) && (!g.kind || x.kind === g.kind) && (!g.max || (x.lo && x.lo <= g.max));
+    const priced = every.map((x) => x.lo).filter(Boolean);
+    const steps = priced.length ? budgetSteps(lowest(priced), highest(priced)) : [];
+    const bedList = BEDS.filter((q) => every.some((x) => bedsOk(x, q.n)));
+    const kindList = ORDER.map((id) => KINDS.find((k) => k.id === id)).filter((k) => every.some((x) => x.kind === k.id));
+    let shown = types, cur = types[0], opts = cur ? cur.options : [], opt = 0, sheet = 0, planIdx = 0;
+
+    // A shortlist carried over from the home page: /ivy/?beds=3&max=25
+    const q = new URLSearchParams(location.search);
+    if (bedList.some((x) => x.n === Number(q.get("beds")))) f.beds = Number(q.get("beds"));
+    if (kindList.some((k) => k.id === q.get("kind"))) f.kind = q.get("kind");
+    if (steps.includes(Number(q.get("max")) * 1e6)) f.max = Number(q.get("max")) * 1e6;
 
     el.innerHTML = `
+      ${every.length > 1 ? `<div class="hfilter" role="group" aria-label="Find your home">
+        ${bedList.length > 1 ? `<div class="hfilter__set"><p>Bedrooms</p><div class="hfilter__chips">${bedList.map((x) => `<button type="button" class="hchip hchip--num" aria-pressed="false" data-f-beds="${x.n}" aria-label="${esc(x.label)}">${x.n === 5 ? "5+" : x.n}</button>`).join("")}</div></div>` : ""}
+        ${kindList.length > 1 ? `<div class="hfilter__set"><p>Home type</p><div class="hfilter__chips">${kindList.map((k) => `<button type="button" class="hchip" aria-pressed="false" data-f-kind="${k.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg>${esc(k.label)}</button>`).join("")}</div></div>` : ""}
+        ${steps.length > 1 ? budgetHtml(steps, f.max) : ""}
+        <div class="hfilter__foot"><p data-h-count aria-live="polite"></p><button type="button" class="hfilter__clear" data-f-clear hidden>Clear filters</button></div>
+      </div>` : ""}
       <div class="homes homes--picker">
         <div class="homes__pick">
           <p class="homes__band"><strong>Choose a home</strong> to see its plan, price and payments</p>
-          <div class="homes__list homes__list--types" data-h-list>${groups.map((g) => `
-            <h4 class="homes__group">${esc(g.label)}</h4>
-            <ul>${g.list.map((t) => `<li><button type="button" aria-pressed="false" data-type="${flat.indexOf(t)}">
-              <span class="homes__code">${esc(t.name)}</span>
-              <span class="homes__count">${t.lo ? `from ${short(t.lo)}` : "on request"}</span>
-              <span class="homes__size">${esc([/bedroom/i.test(t.name) ? "" : t.beds, t.size].filter(Boolean).join(" · "))}</span>
-            </button></li>`).join("")}</ul>`).join("")}</div>
+          <div class="homes__list homes__list--types" data-h-list></div>
         </div>
         <div class="homes__plan" data-h-card aria-live="polite"></div>
       </div>`;
     const card = $("[data-h-card]", el);
 
     function draw() {
-      const t = flat[cur], o = t.options[opt], x = o.x;
+      const t = cur, o = opts[opt], x = o.x;
       const ph = x.plan && ctx.planById[x.plan];
       const pl = ph && ph.plans[planIdx];
       const sh = o.sheets[sheet];
@@ -1190,7 +1229,7 @@
             <h3 class="plan-card__title">${esc(t.name)}</h3>
             <p class="plan-card__meta">${esc(place || full)}</p>
           </div>
-          ${t.options.length > 1 ? `<div class="home-opts" role="group" aria-label="Size and floor">${t.options.map((q, i) => `<button type="button" aria-pressed="${i === opt}" data-opt="${i}">${esc(optLabel(q))}</button>`).join("")}</div>` : ""}
+          ${opts.length > 1 ? `<div class="home-opts" role="group" aria-label="Size and floor">${opts.map((q, i) => `<button type="button" aria-pressed="${i === opt}" data-opt="${i}">${esc(optLabel(q))}</button>`).join("")}</div>` : ""}
           <p class="home-price">${o.lo ? `<b>${x.from ? "From " : ""}${range(o.lo, o.hi, egp, "")}</b> EGP` : "<b>Price on request</b>"}${stand ? `<small>${esc(stand)}</small>` : ""}</p>
           <div class="plan-card__body">
             <div class="home-plan">
@@ -1217,12 +1256,48 @@
           </div>
         </article>`;
     }
-    function pick(i, byUser) {
-      cur = i; opt = 0; sheet = 0; planIdx = 0;
-      $$("[data-type]", el).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.type) === i)));
+    // Redraw the list for the chosen bedrooms, kind and budget, keeping the open home when it still fits
+    function filter() {
+      const fits = every.filter((x) => match(x, f));
+      const keep = (t) => fits.filter((x) => x.t === t).map((x) => x.o);
+      shown = types.filter((t) => keep(t).length);
+      const groups = [...ORDER, null].map((id) => ({ label: id ? KINDS.find((k) => k.id === id).label : "Other homes", list: shown.filter((t) => (t.kind || null) === id) })).filter((g) => g.list.length);
+      $("[data-h-list]", el).innerHTML = groups.map((g) => `
+        <h4 class="homes__group">${esc(g.label)}</h4>
+        <ul>${g.list.map((t) => {
+          const s = summaryOf(keep(t));
+          return `<li><button type="button" aria-pressed="false" data-type="${types.indexOf(t)}">
+            <span class="homes__code">${esc(t.name)}</span>
+            <span class="homes__count">${s.lo ? `from ${short(s.lo)}` : "on request"}</span>
+            <span class="homes__size">${esc([/bedroom/i.test(t.name) ? "" : s.beds, s.size].filter(Boolean).join(" · "))}</span>
+          </button></li>`;
+        }).join("")}</ul>`).join("");
+      $$("[data-f-beds]", el).forEach((b) => { const n = Number(b.dataset.fBeds); b.setAttribute("aria-pressed", String(f.beds === n)); b.disabled = f.beds !== n && !every.some((x) => match(x, { ...f, beds: n })); });
+      $$("[data-f-kind]", el).forEach((b) => { const k = b.dataset.fKind; b.setAttribute("aria-pressed", String(f.kind === k)); b.disabled = f.kind !== k && !every.some((x) => match(x, { ...f, kind: k })); });
+      const any = f.beds || f.kind || f.max;
+      const count = $("[data-h-count]", el);
+      if (count) {
+        count.textContent = fits.length ? `${fits.length} ${fits.length === 1 ? "home" : "homes"} to compare${any ? "" : ", by size and floor"}` : "No home here matches all three choices";
+        $("[data-f-clear]", el).hidden = !any;
+      }
+      if (!shown.length) {
+        const others = every.filter((x) => x.lo && match(x, { ...f, max: null }));
+        const near = others.length ? lowest(others.map((x) => x.lo)) : null;
+        card.innerHTML = `<div class="home-none"><h3>Nothing within this budget here</h3><p>${near ? `The closest match at ${esc(full)} starts from ${egp(near)} EGP.` : `Try fewer choices, or ask us to look across every project.`}</p>
+          <a class="btn btn--red btn--small" href="${wa(`Hello Mahmoud, I'm looking for a home at ${full}${f.beds ? ` with ${f.beds}${f.beds === 5 ? " or more" : ""} bedrooms` : ""}${f.max ? `, up to ${short(f.max)} EGP` : ""}. What do you suggest?`)}" target="_blank" rel="noopener">${WA_ICON} Ask for a match</a></div>`;
+        return;
+      }
+      pick(shown.includes(cur) ? cur : groups[0].list[0]);
+    }
+    function pick(t, byUser) {
+      const was = cur === t && opts[opt];
+      cur = t;
+      opts = every.filter((x) => x.t === t && match(x, f)).map((x) => x.o);
+      opt = Math.max(0, opts.indexOf(was)); sheet = 0; planIdx = 0;
+      $$("[data-type]", el).forEach((b) => b.setAttribute("aria-pressed", String(types[b.dataset.type] === t)));
       draw();
       if (!byUser) return;
-      track("Home type viewed", { project: p.id, home: flat[i].name });
+      track("Home type viewed", { project: p.id, home: t.name });
       if (window.matchMedia("(max-width: 960px)").matches) window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - masthead.offsetHeight - 8, behavior: reduceMotion ? "auto" : "smooth" });
     }
     el.addEventListener("click", (e) => {
@@ -1230,14 +1305,18 @@
       if (!b) return;
       const d = b.dataset;
       const redraw = (sel) => { draw(); const n = $(sel, card); if (n) n.focus({ preventScroll: true }); };
-      if (d.type !== undefined) pick(Number(d.type), true);
+      if (d.fBeds !== undefined) { f.beds = f.beds === Number(d.fBeds) ? null : Number(d.fBeds); filter(); track("Homes filtered", { project: p.id, by: "bedrooms" }); }
+      else if (d.fKind !== undefined) { f.kind = f.kind === d.fKind ? null : d.fKind; filter(); track("Homes filtered", { project: p.id, by: "type" }); }
+      else if (d.fClear !== undefined) { f.beds = f.kind = f.max = null; resetBudget(el, steps); filter(); }
+      else if (d.type !== undefined) pick(types[Number(d.type)], true);
       else if (d.opt !== undefined) { opt = Number(d.opt); sheet = 0; redraw(`[data-opt="${opt}"]`); }
       else if (d.sheet !== undefined) { sheet = Number(d.sheet); redraw(`[data-sheet="${sheet}"]`); }
       else if (d.payplan !== undefined) { planIdx = Number(d.payplan); redraw(`[data-payplan="${planIdx}"]`); }
       else if (d.zoom) openLightbox([{ src: d.zoom, caption: `${d.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
     });
-    if (flat.length) pick(0);
-    return flat.length;
+    bindBudget(el, steps, (max) => { f.max = max; filter(); }, () => track("Homes filtered", { project: p.id, by: "budget" }));
+    if (types.length) filter();
+    if (f.beds || f.kind || f.max) { const tab = $("#pt-homes") || $("#kt-homes"); if (tab) tab.click(); }
   }
 
   function renderProject(ctx) {
@@ -1437,8 +1516,11 @@
       kind: ORDER.map((id) => KINDS.find((k) => k.id === id)).map((k) => ({ key: k.id, label: k.label, one: k.one, many: k.label.toLowerCase(), icon: k.icon, match: (x) => x.kind === k.id })),
     };
     // The projects offering a choice: their matching homes by name, cheapest first
+    const prices = all.flatMap((x) => x.homes.map((y) => y.price));
+    const steps = budgetSteps(lowest(prices), highest(prices));
+    let max = null;
     const resultsFor = (c) => all.map(({ p, homes }) => {
-      const hs = homes.filter(c.match);
+      const hs = homes.filter((x) => c.match(x) && (!max || x.price <= max));
       if (!hs.length) return null;
       const by = new Map();
       hs.forEach((x) => { if (!by.has(x.name) || by.get(x.name).price > x.price) by.set(x.name, x); });
@@ -1479,11 +1561,12 @@
     function choose(key, byUser) {
       const c = choices[mode].find((x) => x.key === key);
       current = c;
+      const into = `?${mode === "beds" ? "beds" : "kind"}=${mode === "beds" ? c.key.slice(1) : c.key}${max ? `&max=${max / 1e6}` : ""}`;
       const rs = resultsFor(c);
       const count = COUNT_WORDS[rs.length] || String(rs.length);
       summary.innerHTML = `
         <p class="finder__count">${count} ${rs.length === 1 ? "address offers" : "addresses offer"} ${esc(c.many)}</p>
-        <p class="finder__from">Starting from <b>${short(rs[0].from)}</b> EGP, the most accessible first</p>`;
+        <p class="finder__from">Starting from <b>${short(rs[0].from)}</b> EGP, the most accessible first${max ? `, up to ${short(max)}` : ""}</p>`;
       rail.innerHTML = rs.map((r, i) => {
         const p = r.p;
         const full = p.parent ? `${p.parent} ${p.name}` : p.name;
@@ -1502,7 +1585,7 @@
             <ul class="home-card__terms">${termsOf(r).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
           <div class="home-card__actions">
-            <a class="btn btn--light btn--small" href="/${p.slug}/">Explore ${esc(p.name)}</a>
+            <a class="btn btn--light btn--small" href="/${p.slug}/${into}#${p.id === "krypton" ? "krypton" : "project"}">See these homes</a>
             <a class="home-card__wa" href="${wa(`Hello Mahmoud, I'm interested in a ${c.one} at ${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener" aria-label="Ask about ${esc(full)} on WhatsApp">${WA_ICON}</a>
           </div>
         </article>`;
@@ -1537,6 +1620,9 @@
       if (!b || !ctx.showPlan) return;
       ctx.showPlan(ctx.portfolio.projects.find((x) => x.id === b.dataset.finderPlan), b.dataset.phase);
     });
+    const budget = $("[data-finder-budget]", root);
+    budget.innerHTML = budgetHtml(steps, null);
+    bindBudget(budget, steps, (m) => { max = m; drawPicks(); }, () => track("Home finder", { by: "Budget" }));
     initSeg($("[data-finder-mode]", root), (btn) => { mode = btn.dataset.mode; current = null; drawPicks(); track("Home finder", { by: btn.textContent.trim() }); });
     drawPicks();
   }
