@@ -364,6 +364,46 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .homes__info:last-child { border-bottom: 0; }
 .homes__info strong { display: block; margin-bottom: 4px; font-family: var(--display); font-size: 21px; font-weight: 400; color: #fff; }
 .homes__info--accent strong { color: var(--vermilion); }
+/* Home picker: types on the left, one home's plan, price and payments on the right */
+.homes__group { margin: 20px 0 2px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--on-dark-2); }
+.homes__group:first-child { margin-top: 12px; }
+.homes__list--types { max-height: 860px; }
+.homes .homes__list--types button { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; }
+.homes__list--types .homes__code { font-size: 20px; line-height: 1.2; }
+.homes__list--types .homes__count { font-size: 14.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.homes__list--types .homes__size { grid-column: 1 / -1; font-size: 14px; }
+.home-opts, .home-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-opts { padding: 16px 26px 0; }
+.home-opts button, .home-tabs button { min-height: 40px; padding: 7px 14px; border: 1px solid var(--quiet); border-radius: 999px; font-size: 14px; color: var(--ink); text-align: left; transition: border-color 0.2s, background-color 0.2s; }
+.home-opts button:hover, .home-tabs button:hover { border-color: var(--vermilion); }
+.home-opts button[aria-pressed="true"], .home-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.home-tabs { margin-bottom: 12px; }
+.home-price { padding: 18px 26px 0; font-size: 16px; }
+.home-price b { font-family: var(--display); font-size: clamp(25px, 2.6vw, 34px); font-weight: 500; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+.home-price small { display: block; margin-top: 4px; font-size: 14px; color: var(--stone); }
+.home-plan { min-width: 0; }
+.home-plan .plan-card__img { width: 100%; }
+.home-plan .plan-card__img:not(.plan-card__img--photo) img { max-width: 100%; height: auto; max-height: 520px; }
+.home-note { margin-top: 10px; font-size: 13.5px; color: var(--stone); }
+.home-facts { margin: 0 0 14px; border-top: 1px solid var(--mist); }
+.home-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--mist); font-size: 15px; }
+.home-facts dt { color: var(--stone); }
+.home-facts dd { margin: 0; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.home-rooms { border-bottom: 1px solid var(--mist); font-size: 14.5px; }
+.home-rooms summary { padding: 11px 0; cursor: pointer; font-weight: 500; }
+.home-rooms summary span { font-size: 13px; font-weight: 400; color: var(--stone); }
+.home-rooms ul { margin: 0; padding: 0 0 10px; list-style: none; }
+.home-rooms li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-variant-numeric: tabular-nums; }
+.home-rooms li span:last-child { color: var(--stone); white-space: nowrap; }
+.home-pay { margin: 0 26px 26px; padding: 20px 22px; background: var(--sand); }
+.home-pay h4 { margin-bottom: 12px; font-family: var(--display); font-size: 23px; font-weight: 500; line-height: 1.2; }
+.home-pay h4 span { display: block; font-family: var(--sans); font-size: 14.5px; font-weight: 400; color: var(--stone); }
+.home-pay table { width: 100%; border-collapse: collapse; }
+.home-pay th, .home-pay td { padding: 10px 0; border-top: 1px solid var(--sand-2); text-align: left; vertical-align: top; font-size: 15px; font-weight: 500; }
+.home-pay th small { display: block; font-size: 13.5px; font-weight: 400; color: var(--stone); }
+.home-pay td { padding-left: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+.home-pay .is-key td { font-size: 17px; font-weight: 600; }
+
 .plan-card__actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 26px 26px; }
 
 .floors { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 2.6vw, 36px); }
@@ -809,6 +849,11 @@ dialog::backdrop { background: rgba(34, 11, 14, 0.72); backdrop-filter: blur(3px
   .timeline > li:not(:last-child)::after { left: 7px; right: auto; top: 23px; bottom: -8px; width: 1px; height: auto; }
   .timeline__year { font-size: 30px; }
   .plan-card__body { grid-template-columns: minmax(0, 1fr); }
+  .homes__list--types { max-height: 380px; }
+  .plan-card__head, .home-opts, .home-price { padding-inline: 18px; }
+  .plan-card__body { padding-inline: 18px; }
+  .plan-card__actions { padding: 0 18px 22px; }
+  .home-pay { margin: 0 18px 22px; padding: 16px; }
 }
 
 @media (max-width: 760px) {

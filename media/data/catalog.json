@@ -50,7 +50,7 @@
    "facts": [
     [
      "From",
-     "7.88M EGP"
+     "8.03M EGP"
     ],
     [
      "Plan",
@@ -65,7 +65,7 @@
      "1 to 3 bedrooms"
     ]
    ],
-   "fromText": "7.88M EGP",
+   "fromText": "8.03M EGP",
    "highlights": [
     "Hotel-style service and concierge",
     "Park and pool views or Boulevard views",
@@ -86,21 +86,21 @@
    "homes": [
     {
      "name": "One bedroom",
-     "from": 7875000,
-     "to": 9171750
+     "from": 8025000,
+     "to": 9309000
     },
     {
      "name": "Two bedrooms",
-     "from": 11287500,
-     "to": 13702500
+     "from": 11556000,
+     "to": 14017000
     },
     {
      "name": "Three bedrooms",
-     "from": 14810000,
-     "to": 20354250
+     "from": 15087000,
+     "to": 20758000
     }
    ],
-   "from": 7875000,
+   "from": 8025000,
    "fromSource": "Website homes list",
    "payment": {
     "destination": "NEWKAIRO",

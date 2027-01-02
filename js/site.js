@@ -779,13 +779,14 @@
     root.style.scrollBehavior = "";
   }
 
-  Promise.all([load("krypton"), load("portfolio"), load("payment_terms"), load("inventory"), load("site_config")])
-    .then(([krypton, portfolio, terms, inv, config]) => {
+  Promise.all([load("krypton"), load("portfolio"), load("payment_terms"), load("inventory"), load("homes"), load("site_config")])
+    .then(([krypton, portfolio, terms, inv, homes, config]) => {
       const units = inv.units.map((u) => Object.fromEntries(inv.fields.map((f, i) => [f, u[i]])));
-      const ctx = { krypton, portfolio, terms, inv, units, config };
+      const ctx = { krypton, portfolio, terms, inv, units, homes, config };
       ctx.planById = {};
       terms.destinations.forEach((d) => d.phases.forEach((ph) => { ctx.planById[ph.id] = { ...ph, destination: d }; }));
       ctx.planForUnit = (x) => { const ph = ctx.planById[x.plan]; return ph ? ph.plans[0] : null; };
+      applyPriceCheck(ctx);
       initPrivacy(config);
       renderStats(ctx);
       renderParcelPrices(ctx);
@@ -840,9 +841,9 @@
   /* ------------------------------------------------------------------ */
   /* Stats                                                               */
   /* ------------------------------------------------------------------ */
-  function renderStats({ units, inv }) {
+  function renderStats({ inv }) {
     const el = $('[data-stat="units"]');
-    if (el) el.textContent = nf.format(units.length);
+    if (el) el.textContent = nf.format(inv.units.length);
     const note = $('[data-stat="units-note"]');
     const dates = Object.values(inv.projects).map((p) => p.asOf).sort();
     const last = dates[dates.length - 1];
@@ -850,83 +851,12 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Krypton (Focused Call-Now & Upsell Mode)                            */
+  /* Krypton                                                             */
   /* ------------------------------------------------------------------ */
-  function renderKrypton({ krypton }) {
+  function renderKrypton(ctx) {
     autoRotate($("[data-kr-tabs]"), initTabs($("[data-kr-tabs]")));
 
-    const band = $("[data-kr-band]");
-    const list = $("[data-kr-list]");
-    const planEl = $("[data-kr-plan]");
-
-    const UPSELL_COPY = {
-      1: {
-        scarcity: "High demand · Limited Block 1 & Block 2 park-view quotas",
-        upsell: "Advisory upgrade note: For a modest step-up in quarterly payment, compare our 2-bedroom corner layouts with double the rental yield and wider park frontage.",
-      },
-      2: {
-        scarcity: "Most requested tier · Released holds update daily",
-        upsell: "Advisory upgrade note: At a 2-bedroom budget, ask us on your call to compare a 3-bedroom terrace home or an Urban Living ground-garden apartment at nearly the same entry.",
-      },
-      3: {
-        scarcity: "Corner & terrace allocations · Priority call list",
-        upsell: "Advisory upgrade note: Qualifying for a 3-bedroom apartment means you can also step into a Fully Finished Private-Garden Townhouse in Neon Views with 5% down. Ask Mahmoud to compare both live.",
-      },
-    };
-
-    function showBeds(b) {
-      const pb = krypton.priceBands.find((p) => p.beds === b) || krypton.priceBands[0];
-      const ls = krypton.layouts.filter((l) => l.beds === b);
-      const sample = ls[0];
-      const uInfo = UPSELL_COPY[b] || UPSELL_COPY[1];
-      const bedWord = ["", "One bedroom", "Two bedrooms", "Three bedrooms"][b];
-
-      band.innerHTML = `<strong>${pb.label}</strong> · From <strong>${egp(pb.min)} EGP</strong>`;
-
-      const keyFigures = [
-        { label: "Starting price", num: short(pb.min), unit: "EGP", note: pb.label },
-        { label: "Down payment", num: "5%", note: "at signing, then 5% three months later. Call us for the exact amount" },
-        { label: "Pay over", num: "8", unit: "years", note: "equal quarterly instalments" },
-        { label: "Paying in cash", text: "Terms on request", note: "no published discount yet: ask a salesperson" },
-      ];
-      list.innerHTML = `
-        <li class="homes__figures"><dl class="facts facts--dark facts--key">${keyFigures.map(factHtml).join("")}</dl></li>
-        <li class="homes__info"><strong>Unlisted Holds &amp; Cash Rate</strong>
-          Exact released unit codes, floor levels, and today's private cash discount are shared directly by phone or WhatsApp.</li>
-        <li class="homes__info homes__info--accent"><strong>Smart Upgrade Comparison</strong>${esc(uInfo.upsell)}</li>`;
-
-      planEl.innerHTML = `
-        <article class="plan-card">
-          <div class="plan-card__head">
-            <h3 class="plan-card__title">${bedWord} Collection</h3>
-            <p class="plan-card__meta">${esc(uInfo.scarcity)}</p>
-          </div>
-          <div class="plan-card__body">
-            <button class="plan-card__img" type="button" data-zoom="${esc(u(sample.plan))}" aria-label="Preview representative ${bedWord} floor plan">
-              <img src="${esc(u(sample.plan))}" alt="Representative floor plan of Krypton ${bedWord}" loading="lazy">
-            </button>
-            <div>
-              <p style="font-family:var(--display);font-size:24px;line-height:1.2;margin-bottom:12px;">From ${egp(pb.min)} EGP, with 5% down and up to 8 years to pay. Call us for the exact amount to reserve.</p>
-              <p class="plan-card__variants" style="margin-top:0;">We hold the complete ${ls.length}-layout floor-plan book, sun orientations, and live Block 1 &amp; Block 2 availability sheet at our advisory desk.</p>
-              <p class="plan-card__variants"><strong>Call or message now</strong> to receive the exact available unit numbers, net cash price, and a side-by-side upgrade comparison.</p>
-            </div>
-          </div>
-          <div class="plan-card__actions">
-            <a class="btn btn--red btn--small" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-            <a class="btn btn--dark btn--small" href="${wa(`Hello Mahmoud, I'm looking at a Krypton ${bedWord.toLowerCase()}. Please send me the available unit numbers, cash price, and upgrade options.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
-          </div>
-        </article>`;
-    }
-
-    initSeg($("[data-kr-beds]"), (btn) => {
-      showBeds(Number(btn.dataset.beds));
-      track("Krypton layout viewed", { beds: btn.dataset.beds });
-    });
-    planEl.addEventListener("click", (e) => {
-      const z = e.target.closest("[data-zoom]");
-      if (z) openLightbox([{ src: z.dataset.zoom, caption: "Representative Krypton residence layout — call for full layout book" }]);
-    });
-    showBeds(1);
+    mountHomes($("[data-kr-homes]"), ctx, ctx.portfolio.projects.find((x) => x.id === "krypton"), { full: "Krypton, NEWKAIRO", place: "The Boulevard, NEWKAIRO" });
 
     // Gallery
     const gal = [
@@ -1106,6 +1036,210 @@
     el.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) openLightbox(gal.map((g) => ({ src: `${u(g.base)}.jpg`, caption: g.caption })), Number(b.dataset.i)); });
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Homes: choose a home type, then a size, and see everything about it  */
+  /* ------------------------------------------------------------------ */
+  const longDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  // Bring the sheet's units up to the latest price check in data/homes.json: units still listed carry
+  // its date, units whose price is no longer listed give way to the ones that are, new ones are added.
+  function applyPriceCheck(ctx) {
+    const hm = ctx.homes;
+    const near = 0.06e6;
+    ctx.units.forEach((x) => {
+      x.sheet = ctx.inv.projects[x.project].asOf;
+      const seen = hm.seen[x.project] || {};
+      const r = seen[`${x.type}|${x.plan}`] || seen[x.type];
+      if (r && x.price >= r[0] * 1e6 - near && x.price <= r[1] * 1e6 + near) x.checked = hm.checkedOn;
+      if (hm.phasePlans[x.phase]) x.plan = hm.phasePlans[x.phase];
+    });
+    const key = (x) => [x.project, x.plan, homeTitle(x)].join("|");
+    const current = new Set(ctx.units.filter((x) => x.checked).map(key));
+    ctx.units = ctx.units.filter((x) => x.checked || !current.has(key(x)));
+    hm.added.forEach((x) => ctx.units.push({ ...x, checked: hm.checkedOn }));
+  }
+
+  // A home's name as a buyer would say it, from the price list's type
+  function homeTitle(x) {
+    const t = (x.type || "").replace(/^Fully Finished\s+/i, "").replace(/^Dwellings\s+\d+\s+/i, "");
+    if (/^apartment$/i.test(t)) return x.beds ? `${x.beds}-bedroom apartment` : "Apartment";
+    return t.replace(/\s+-\s+[GU]$/, "").replace(/-[a-z]$/i, "")
+      .replace(/^Semi Finished Stand Alone$/i, "Stand-alone villa, semi-finished").replace(/^Stand ?alone\b(?!\s+chalet)/i, "Stand-alone villa")
+      .replace(/^Single Storey Attached/i, "Single-storey attached villa").replace(/^Fairscapes$/i, "Fairscapes villa")
+      .replace(/Stand Alone Chalet/i, "stand-alone chalet").replace(/^Twinchalet$/i, "Twin chalet").replace(/^Lakeside$/i, "Lakeside home")
+      .replace(/\bWith Penthouse/i, "with penthouse").replace(/\+ Penthouse/i, "with penthouse").trim();
+  }
+  const range = (lo, hi, f, unit) => `${f(lo)}${hi > lo ? ` – ${f(hi)}` : ""} ${unit}`;
+  const lowest = (xs) => Math.min(...xs);
+  const highest = (xs) => Math.max(...xs);
+
+  // Home types for a project, each with the sizes and floors it comes in
+  function homeTypes(ctx, p) {
+    const types = new Map();
+    const kr = p.id === "krypton";
+    const list = kr
+      ? ctx.krypton.layouts.flatMap((l) => [...new Set([l.sqm, l.sqmMax || l.sqm])].map((m) => ({
+        type: "Apartment", beds: l.beds, bua: m, price: m * ctx.homes.kryptonPerSqm, plan: "nk-krypton", finishing: "Fully finished, with air conditioning", status: "available", checked: ctx.homes.checkedOn, code: l.code,
+        sheets: [{ src: l.plan, label: `Layout ${l.code}`, rooms: [["Rooms", l.rooms.map((r) => [r.room, r.dims])]] }],
+      })))
+      : unitsFor(ctx, p).filter((x) => x.price);
+    const plans = new Map();
+    list.forEach((x) => { const t = homeTitle(x); plans.set(t, (plans.get(t) || new Set()).add(x.plan)); });
+    list.forEach((x) => {
+      const t = homeTitle(x);
+      const ph = ctx.planById[x.plan];
+      const name = plans.get(t).size > 1 && ph ? `${t}, ${ph.name}` : t;
+      if (!types.has(name)) types.set(name, { name, kind: kindOf(name.replace(/\s+with penthouse/i, "")), options: new Map() });
+      const o = types.get(name).options;
+      const k = [x.code || x.type, x.bua, x.floor, x.beds].join("|");
+      if (!o.has(k)) o.set(k, []);
+      o.get(k).push(x);
+    });
+    // Published "from" prices fill in where there is no unit sheet
+    if (!list.length || p.id === "artlife") (p.homes || []).forEach((h) => {
+      const phases = (p.payment && p.payment.phases) || [];
+      const plan = phases.find((id) => ctx.planById[id] && h.name.toLowerCase().startsWith(ctx.planById[id].name.toLowerCase())) || phases[0];
+      types.set(h.name, { name: h.name, kind: kindOf(h.name) || (/cypher/i.test(h.name) ? "apartment" : null), options: new Map([["0", [{ type: h.name, size: h.size, price: h.from, plan, from: true }]]]) });
+    });
+    return [...types.values()].map((t) => {
+      const options = [...t.options.values()].map((us) => {
+        const prices = us.filter((x) => x.price).flatMap((x) => [x.price, x.priceMax || x.price]);
+        const x = us[0];
+        const layout = ctx.homes.layouts.find((l) => l.project === x.project && l.type === x.type && (!l.bua || l.bua.includes(x.bua)) && (!l.floor || l.floor === x.floor));
+        return { x, us, lo: prices.length ? lowest(prices) : null, hi: prices.length ? highest(prices) : null, sheets: x.sheets || (layout && layout.sheets) || [], building: layout && layout.building, mark: layout && layout.marks && layout.marks[x.bua] };
+      }).sort((a, b) => (a.x.bua || 0) - (b.x.bua || 0) || a.lo - b.lo);
+      const ps = options.filter((o) => o.lo);
+      const sizes = options.map((o) => o.x.bua).filter(Boolean);
+      const beds = options.map((o) => o.x.beds).filter(Boolean);
+      return { ...t, options, lo: ps.length ? lowest(ps.map((o) => o.lo)) : null,
+        size: sizes.length ? range(lowest(sizes), highest(sizes), (n) => nf.format(Math.round(n)), "m²") : options[0].x.size || "",
+        beds: beds.length ? `${lowest(beds)}${highest(beds) > lowest(beds) ? `–${highest(beds)}` : ""} bed` : "" };
+    });
+  }
+
+  const ordinal = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+  const floorName = (f) => (!f ? "" : /^(ground|first|second|third|fourth|fifth|loft)$/i.test(f) ? `${f} floor` : f.replace(/^Ground\/first$/i, "Ground and first floor").replace(/^Second\/third$/i, "Second and third floor"));
+
+  function paymentRows(ctx, o, pl, dest) {
+    const sum = (pct) => range((o.lo * pct) / 100, (o.hi * pct) / 100, egp, "EGP");
+    const rows = [];
+    if (pl.cashOnly) rows.push(["Paid in full", "cash contract", sum(100)]);
+    else {
+      const s = schedule(100, pl);
+      if (pl.down[0]) rows.push(["Down payment", `${pl.down[0]}%, at signing`, sum(pl.down[0])]);
+      if (pl.down[1]) rows.push(["Second payment", `${pl.down[1]}%, after 3 months`, sum(pl.down[1])]);
+      if (pl.installments) {
+        const first = pl.down[1] && ctx.homes.firstInstallmentMonths[o.x.project || "newkairo"];
+        rows.push([`${pl.installments} ${pl.annual ? "yearly" : "quarterly"} instalments`, `over ${pl.years} years${first ? `, the first ${first} months after contract` : ""}`, `${sum(s.each)} each`, true]);
+      }
+      if (pl.atDelivery) rows.push(["On delivery", `${pl.atDelivery}%`, sum(pl.atDelivery)]);
+    }
+    const pct = ctx.homes.phaseMaintenance[o.x.phase] || (dest && dest.maintenance && dest.maintenance.pct);
+    if (pct) rows.push(["Maintenance", `${pct}%, ${dest.maintenance.due}`, sum(pct)]);
+    if (pl.cash) rows.push(["Or pay in cash", `${pl.cash}% off the price`, sum(100 - pl.cash)]);
+    return rows;
+  }
+
+  function mountHomes(el, ctx, p, { full, picFor, place }) {
+    const types = homeTypes(ctx, p);
+    const groups = [...ORDER, null].map((id) => ({ label: id ? KINDS.find((k) => k.id === id).label : "Other homes", list: types.filter((t) => (t.kind || null) === id).sort((a, b) => (a.lo || 0) - (b.lo || 0)) })).filter((g) => g.list.length);
+    const flat = groups.flatMap((g) => g.list);
+    let cur = 0, opt = 0, sheet = 0, planIdx = 0;
+
+    el.innerHTML = `
+      <div class="homes homes--picker">
+        <div class="homes__pick">
+          <p class="homes__band"><strong>Choose a home</strong> to see its plan, price and payments</p>
+          <div class="homes__list homes__list--types" data-h-list>${groups.map((g) => `
+            <h4 class="homes__group">${esc(g.label)}</h4>
+            <ul>${g.list.map((t) => `<li><button type="button" aria-pressed="false" data-type="${flat.indexOf(t)}">
+              <span class="homes__code">${esc(t.name)}</span>
+              <span class="homes__count">${t.lo ? `from ${short(t.lo)}` : "on request"}</span>
+              <span class="homes__size">${esc([/bedroom/i.test(t.name) ? "" : t.beds, t.size].filter(Boolean).join(" · "))}</span>
+            </button></li>`).join("")}</ul>`).join("")}</div>
+        </div>
+        <div class="homes__plan" data-h-card aria-live="polite"></div>
+      </div>`;
+    const card = $("[data-h-card]", el);
+
+    function draw() {
+      const t = flat[cur], o = t.options[opt], x = o.x;
+      const ph = x.plan && ctx.planById[x.plan];
+      const pl = ph && ph.plans[planIdx];
+      const sh = o.sheets[sheet];
+      const pic = !sh && picFor && picFor(t.name);
+      const floor = floorName(x.floor);
+      const sizeText = x.bua ? `${nf.format(x.bua)} m²` : x.size || "";
+      const rowsOf = [...new Set(o.us.map((q) => Number((/^(\d+)(?:st|nd|rd|th) Row/i.exec(q.view || "") || [])[1])).filter(Boolean))];
+      const land = o.us.map((q) => q.land).filter(Boolean);
+      const open = o.us.filter((q) => q.status === "available" || q.status === "ready").length;
+      const facts = [
+        x.beds && ["Bedrooms", x.beds], sizeText && ["Built-up area", sizeText], land.length && ["Land", range(lowest(land), highest(land), (n) => nf.format(Math.round(n)), "m²")],
+        floor && ["Floor", floor], o.building && ["Building", o.building.replace("Building ", "")], o.mark && ["On the plan", o.mark],
+        rowsOf.length && ["Row", lowest(rowsOf) === highest(rowsOf) ? ordinal(rowsOf[0]) : `${ordinal(lowest(rowsOf))} to ${ordinal(highest(rowsOf))}`],
+        x.finishing && ["Finishing", x.finishing], pl && pl.delivery && ["Delivery", `${pl.delivery} months`],
+      ].filter(Boolean);
+      const stand = x.checked ? `${x.sheet && !open ? `On hold on our ${longDate(x.sheet)} sheet. ` : ""}Price listed on ${longDate(x.checked)}.`
+        : x.sheet ? `From our ${longDate(x.sheet)} sheet. Ask us if it is still available.` : "";
+      const optLabel = (q) => [q.x.code, q.x.bua ? `${nf.format(q.x.bua)} m²` : q.x.size, floorName(q.x.floor), new Set(t.options.map((z) => z.x.beds)).size > 1 && q.x.beds ? `${q.x.beds} bed` : ""].filter(Boolean).join(" · ");
+      const ask = `Hello Mahmoud, I'm looking at ${t.name} at ${full}${sizeText ? `, ${optLabel(o)}` : ""}. Please send me the available units and the final price.`;
+
+      card.innerHTML = `
+        <article class="plan-card">
+          <div class="plan-card__head">
+            <h3 class="plan-card__title">${esc(t.name)}</h3>
+            <p class="plan-card__meta">${esc(place || full)}</p>
+          </div>
+          ${t.options.length > 1 ? `<div class="home-opts" role="group" aria-label="Size and floor">${t.options.map((q, i) => `<button type="button" aria-pressed="${i === opt}" data-opt="${i}">${esc(optLabel(q))}</button>`).join("")}</div>` : ""}
+          <p class="home-price">${o.lo ? `<b>${x.from ? "From " : ""}${range(o.lo, o.hi, egp, "")}</b> EGP` : "<b>Price on request</b>"}${stand ? `<small>${esc(stand)}</small>` : ""}</p>
+          <div class="plan-card__body">
+            <div class="home-plan">
+              ${o.sheets.length > 1 ? `<div class="home-tabs" role="group" aria-label="Floor plan">${o.sheets.map((q, i) => `<button type="button" aria-pressed="${i === sheet}" data-sheet="${i}">${esc(q.label)}</button>`).join("")}</div>` : ""}
+              ${sh ? `<button class="plan-card__img" type="button" data-zoom="${esc(u(sh.src))}" data-caption="${esc(`${t.name}, ${sh.label.toLowerCase()}`)}" aria-label="Enlarge the floor plan"><img src="${esc(u(sh.src))}" alt="Floor plan: ${esc(t.name)}, ${esc(sh.label.toLowerCase())}"${sh.w ? ` width="${sh.w}" height="${sh.h}"` : ""}></button>
+                <p class="home-note">${esc(sh.label)}. Tap to enlarge.</p>`
+              : pic ? `<button class="plan-card__img plan-card__img--photo" type="button" data-zoom="${esc(u(pic.src))}.jpg" data-caption="${esc(pic.caption || full)}" aria-label="View a larger picture: ${esc(pic.caption || full)}">${picture(pic.src, pic.caption || full, "(min-width: 960px) 30vw, 100vw")}${p.illustrative ? "<span>Illustrative image</span>" : pic.caption ? `<span>${esc(pic.caption)}</span>` : ""}</button>` : ""}
+              ${sh ? "" : `<p class="home-note">We send the floor plan for this home on WhatsApp.</p>`}
+            </div>
+            <div>
+              ${facts.length ? `<dl class="home-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+              ${sh && sh.rooms ? sh.rooms.map(([floorLabel, rs]) => `<details class="home-rooms"${sh.rooms.length === 1 ? " open" : ""}><summary>${esc(floorLabel)} <span>room sizes in metres</span></summary><ul>${rs.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul></details>`).join("") : ""}
+            </div>
+          </div>
+          ${pl && o.lo ? `<section class="home-pay" aria-label="Payment plan">
+            <h4>Payment plan <span>${esc(planLabel(pl))}</span></h4>
+            ${ph.plans.length > 1 ? `<div class="home-tabs" role="group" aria-label="Payment plan">${ph.plans.map((q, i) => `<button type="button" aria-pressed="${i === planIdx}" data-payplan="${i}">${esc(planLabel(q))}</button>`).join("")}</div>` : ""}
+            <table><tbody>${paymentRows(ctx, o, pl, ph.destination).map(([a, b, c, key]) => `<tr${key ? ' class="is-key"' : ""}><th scope="row">${esc(a)}<small>${esc(b)}</small></th><td>${esc(c)}</td></tr>`).join("")}</tbody></table>
+            <p class="home-note">A guide, not an offer. The final price and payments depend on the exact unit and are confirmed when you reserve. Drawings are not to scale.</p>
+          </section>` : ""}
+          <div class="plan-card__actions">
+            <a class="btn btn--red btn--small" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
+            <a class="btn btn--dark btn--small" href="${wa(ask)}" target="_blank" rel="noopener">${WA_ICON} Ask about this home</a>
+          </div>
+        </article>`;
+    }
+    function pick(i, byUser) {
+      cur = i; opt = 0; sheet = 0; planIdx = 0;
+      $$("[data-type]", el).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.type) === i)));
+      draw();
+      if (!byUser) return;
+      track("Home type viewed", { project: p.id, home: flat[i].name });
+      if (window.matchMedia("(max-width: 960px)").matches) window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - masthead.offsetHeight - 8, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const d = b.dataset;
+      const redraw = (sel) => { draw(); const n = $(sel, card); if (n) n.focus({ preventScroll: true }); };
+      if (d.type !== undefined) pick(Number(d.type), true);
+      else if (d.opt !== undefined) { opt = Number(d.opt); sheet = 0; redraw(`[data-opt="${opt}"]`); }
+      else if (d.sheet !== undefined) { sheet = Number(d.sheet); redraw(`[data-sheet="${sheet}"]`); }
+      else if (d.payplan !== undefined) { planIdx = Number(d.payplan); redraw(`[data-payplan="${planIdx}"]`); }
+      else if (d.zoom) openLightbox([{ src: d.zoom, caption: `${d.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
+    });
+    if (flat.length) pick(0);
+    return flat.length;
+  }
+
   function renderProject(ctx) {
     const p = ctx.portfolio.projects.find((x) => x.id === document.body.dataset.project);
     if (!p) return;
@@ -1173,22 +1307,25 @@
         </article>`;
     }
 
-    homesEl.innerHTML = `
-      <div class="homes">
-        <div class="homes__pick">
-          ${rows.length > 1 ? `<div class="seg-scroll"><div class="seg" role="radiogroup" aria-label="Home type" data-ph-switch>${rows.map((r, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-home="${i}">${esc(r.name)}</button>`).join("")}</div></div>` : ""}
-          <p class="homes__band" data-ph-band></p>
-          <ul class="homes__list homes__list--info" data-ph-list></ul>
-        </div>
-        <div class="homes__plan" data-ph-plan aria-live="polite"></div>
-      </div>`;
-    const phSwitch = $("[data-ph-switch]", homesEl);
-    if (phSwitch) initSeg(phSwitch, (b) => showHome(Number(b.dataset.home)));
-    $("[data-ph-plan]", homesEl).addEventListener("click", (e) => {
-      const z = e.target.closest("[data-zoom]");
-      if (z) openLightbox([{ src: z.dataset.zoom, caption: `${z.dataset.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
-    });
-    showHome(0);
+    if (fromPrice(ctx, p)) mountHomes(homesEl, ctx, p, { full, picFor, place: p.place });
+    else {
+      homesEl.innerHTML = `
+        <div class="homes">
+          <div class="homes__pick">
+            ${rows.length > 1 ? `<div class="seg-scroll"><div class="seg" role="radiogroup" aria-label="Home type" data-ph-switch>${rows.map((r, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-home="${i}">${esc(r.name)}</button>`).join("")}</div></div>` : ""}
+            <p class="homes__band" data-ph-band></p>
+            <ul class="homes__list homes__list--info" data-ph-list></ul>
+          </div>
+          <div class="homes__plan" data-ph-plan aria-live="polite"></div>
+        </div>`;
+      const phSwitch = $("[data-ph-switch]", homesEl);
+      if (phSwitch) initSeg(phSwitch, (b) => showHome(Number(b.dataset.home)));
+      $("[data-ph-plan]", homesEl).addEventListener("click", (e) => {
+        const z = e.target.closest("[data-zoom]");
+        if (z) openLightbox([{ src: z.dataset.zoom, caption: `${z.dataset.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
+      });
+      showHome(0);
+    }
 
     // Payment, scoped to this project's phases
     const payRoot = $("#project [data-pay-root]");
@@ -1241,7 +1378,7 @@
       icon: '<path d="M12 3.5 4 15.5h16z"/><path d="M10 15.5v-4h4v4"/>' + waves(20) },
     { id: "loft", label: "Duplexes & lofts", one: "duplex or loft", test: /duplex|loft/i,
       icon: '<rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M6.5 17h3.5v-3.5h3.5V10h3.5V6.5"/>' },
-    { id: "villa", label: "Villas", one: "villa", test: /villa|stand ?alone|twin ?house|fairscape|single storey|attached/i,
+    { id: "villa", label: "Villas", one: "villa", test: /villa|stand ?alone|twin ?house|fairscape|estate|mansion|single storey|attached/i,
       icon: '<path d="M2.5 11 9 5.5l6.5 5.5"/><path d="M4.5 9.5V20h9V9.5M8 20v-4h2.5v4"/><path d="M18.5 20v-4.5"/><circle cx="18.5" cy="12" r="3"/><path d="M1.5 20h21"/>' },
     { id: "apartment", label: "Apartments", one: "apartment", test: /apartment/i,
       icon: '<path d="M5 21V4.5h10V21M15 9.5h4V21M3 21h18M8.5 8h3M8.5 11.5h3M8.5 15h3"/>' },

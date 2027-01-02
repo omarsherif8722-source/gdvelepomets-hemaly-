@@ -25,22 +25,22 @@
    "beds": 1,
    "label": "One bedroom",
    "sqm": "75 – 87",
-   "min": 7875000,
-   "max": 9171750
+   "min": 8025000,
+   "max": 9309000
   },
   {
    "beds": 2,
    "label": "Two bedrooms",
    "sqm": "108 – 131",
-   "min": 11287500,
-   "max": 13702500
+   "min": 11556000,
+   "max": 14017000
   },
   {
    "beds": 3,
    "label": "Three bedrooms",
    "sqm": "141 – 194",
-   "min": 14810000,
-   "max": 20354250
+   "min": 15087000,
+   "max": 20758000
   }
  ],
  "payment": {
