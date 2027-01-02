@@ -28,7 +28,7 @@
    "name": "Krypton",
    "parent": "NEWKAIRO",
    "place": "The Boulevard, NEWKAIRO",
-   "status": "New launch",
+   "status": "Blocks 1 and 2 sold out, Block 3 soon",
    "image": "assets/img/krypton/kr-dusk",
    "gallery": [
     "assets/img/krypton/kr-canopy",
@@ -36,11 +36,11 @@
     "assets/img/krypton/kr-balcony",
     "assets/img/krypton/kr-tram"
    ],
-   "intro": "Serviced apartments set above an active retail street, with concierge, housekeeping and The Boulevard at the front door. Every home is delivered fully finished with air conditioning.",
+   "intro": "Serviced apartments set above an active retail street, with concierge, housekeeping and The Boulevard at the front door. Every home is delivered fully finished with air conditioning. Blocks 1 and 2 are sold out, and Block 3 is launching soon.",
    "facts": [
     [
-     "From",
-     "8.03M EGP"
+     "Blocks 1–2",
+     "Sold out"
     ],
     [
      "Plan",
@@ -147,7 +147,11 @@
      "ac",
      "Air conditioning installed"
     ]
-   ]
+   ],
+   "soldOut": {
+    "short": "Block 3 soon",
+    "note": "Blocks 1 and 2 are sold out. This is their price on 9 December 2026, as a guide while you wait for Block 3."
+   }
   },
   {
    "id": "golf-views",

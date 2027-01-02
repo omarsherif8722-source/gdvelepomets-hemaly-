@@ -1,0 +1,59 @@
+{
+ "note": "Launches still to come. Edit here: date (YYYY-MM-DD or null), homes [name, from size in m², from price in EGP or null], payment line.",
+ "launches": [
+  {
+   "id": "ivy-lakes",
+   "project": "ivy",
+   "name": "IVY Lakes",
+   "place": "IVY, New Zayed, West Cairo",
+   "date": "2027-01-20",
+   "line": "A new phase of IVY: twin houses and stand-alone villas.",
+   "terms": "The balance over 8 years. Down payment and delivery are announced at launch.",
+   "homes": [
+    [
+     "Twin house",
+     197,
+     19700000
+    ],
+    [
+     "Twin house with penthouse",
+     237,
+     23700000
+    ],
+    [
+     "Stand-alone villa with penthouse",
+     260,
+     33000000
+    ]
+   ],
+   "image": "assets/img/ivy/ivy-lake-onsite"
+  },
+  {
+   "id": "krypton-3",
+   "project": "krypton",
+   "name": "Krypton Block 3",
+   "place": "The Boulevard, NEWKAIRO",
+   "date": null,
+   "line": "Blocks 1 and 2 are sold out. Block 3 brings the same kind of fully finished, serviced apartments.",
+   "terms": "Prices and payment terms are announced at launch.",
+   "homes": [
+    [
+     "One bedroom",
+     null,
+     null
+    ],
+    [
+     "Two bedrooms",
+     null,
+     null
+    ],
+    [
+     "Three bedrooms",
+     null,
+     null
+    ]
+   ],
+   "image": "assets/img/krypton/kr-dusk"
+  }
+ ]
+}

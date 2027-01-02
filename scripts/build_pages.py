@@ -574,12 +574,12 @@ def project_page(p):
 def krypton_page(p):
     t = p["theme"]
     src = (ROOT / "scripts/krypton_section.html").read_text().replace("<!-- AMENITIES -->", amenities_html(p).strip())
-    return f'''{head("Krypton, NEWKAIRO | G Developments", "Krypton at NEWKAIRO: fully finished serviced residences above The Boulevard, from 8.03M EGP with 5% down and 8 years to pay. Floor plans, released units and payment plans.", "assets/img/krypton/kr-dusk.jpg", t, p["video"]["poster"])}
+    return f'''{head("Krypton, NEWKAIRO | G Developments", "Krypton at NEWKAIRO: fully finished serviced residences above The Boulevard, Blocks 1 and 2 sold out, Block 3 launching soon. Floor plans, guide prices and how to register first.", "assets/img/krypton/kr-dusk.jpg", t, p["video"]["poster"])}
 <body data-page="krypton" data-project="krypton">
 {masthead("krypton")}
 
   <main id="main">
-{hero("krypton", "NEWKAIRO<span>/</span>Krypton", p["heroTitle"], "Fully finished one to three bedroom serviced homes from 8.03M EGP, with 5% down and 8 years to pay. Call us for the exact amount to reserve.", "Hello, I'd like to hear about Krypton at NEWKAIRO.", p["video"], None, False, "Krypton", ("Krypton", "#krypton"))}
+{hero("krypton", "NEWKAIRO<span>/</span>Krypton", p["heroTitle"], "Fully finished serviced homes with one to three bedrooms. Blocks 1 and 2 are sold out. Block 3 is launching soon, so register now to hear first.", "Hello, I'd like to hear about Krypton at NEWKAIRO.", p["video"], None, False, "Krypton", ("Krypton", "#krypton"))}
 
 {src}
 
