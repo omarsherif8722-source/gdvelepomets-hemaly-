@@ -1,16 +1,67 @@
     <!-- Home sections between the NEWKAIRO hero and Contact. Included by scripts/build_pages.py -->
 
+    <!-- Your future home: find the homes that suit you -->
+    <section class="atelier" id="payments">
+      <div class="wrap">
+        <div class="sec-head sec-head--split">
+          <div>
+            <p class="brandline brandline--light">Your future home<span>/</span>Bedrooms and budget</p>
+            <h2 class="sec-title">Choose your future home.</h2>
+            <p class="sec-lede">Begin with what suits you: the number of bedrooms, or the kind of home you have in mind. We show every G Developments address that offers it and where it starts.</p>
+          </div>
+          <ul class="terms-strip" aria-label="Payment terms">
+            <li><b>5%</b><span>down at signing</span></li>
+            <li><b>8</b><span>years, at most, to pay</span></li>
+            <li><b>35%</b><span>off, at most, for cash</span></li>
+          </ul>
+        </div>
+
+        <div class="finder" data-finder>
+          <div class="finder__ask">
+            <p class="finder__step">What suits you</p>
+            <div class="seg" role="radiogroup" aria-label="Choose by" data-finder-mode>
+              <button type="button" role="radio" aria-checked="true" data-mode="beds">Bedrooms</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="kind">Home type</button>
+            </div>
+          </div>
+          <div class="finder__budget" data-finder-budget></div>
+          <div class="finder__picks" role="radiogroup" data-finder-picks></div>
+          <div class="finder__head">
+            <div class="finder__summary" data-finder-summary aria-live="polite"></div>
+            <div class="finder__nav" data-finder-nav hidden>
+              <button type="button" aria-label="Previous homes" data-finder-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" aria-label="More homes" data-finder-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="finder__rail" data-finder-rail></div>
+          <div class="finder__bespoke" data-finder-bespoke></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launching soon, from data/launches.json -->
+    <section class="launches" id="launches" aria-labelledby="launches-title" hidden>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="brandline">Coming next<span>/</span>Register early</p>
+          <h2 class="sec-title" id="launches-title">Be first in line.</h2>
+          <p class="sec-lede">Leave your name and we tell you how to register for the next homes, before they open to everyone.</p>
+        </div>
+        <div class="launches__grid" data-launches></div>
+      </div>
+    </section>
+
     <!-- NEWKAIRO and its parcels -->
     <section class="showcase" id="newkairo">
       <div class="wrap">
         <div class="sec-head">
           <p class="brandline brandline--light">G Developments<span>/</span>NEWKAIRO</p>
           <h2 class="sec-title">One city, four ways to live in it.</h2>
-          <p class="sec-lede">NEWKAIRO sits on the Cairo–Suez Road in New Heliopolis, opposite Madinaty. Only 13% of the land is built; the rest is golf, parks, schools and The Boulevard. Choose a parcel to step inside.</p>
+          <p class="sec-lede">NEWKAIRO sits on the Cairo–Suez Road in New Heliopolis, opposite Madinaty. Only 13% of the land is built; the rest is golf, parks, schools and The Boulevard. Choose a phase to step inside.</p>
         </div>
 
         <div class="tabs tabs--light" role="tablist" aria-label="NEWKAIRO">
-          <button role="tab" id="nt-parcels" aria-controls="np-parcels" aria-selected="true">The parcels</button>
+          <button role="tab" id="nt-parcels" aria-controls="np-parcels" aria-selected="true">The phases</button>
           <button role="tab" id="nt-city" aria-controls="np-city" aria-selected="false" tabindex="-1">The city</button>
           <button role="tab" id="nt-gallery" aria-controls="np-gallery" aria-selected="false" tabindex="-1">Gallery</button>
         </div>
@@ -32,6 +83,7 @@
                 <p>NEWKAIRO brings the NEWGIZA model to East Cairo: a whole town around a championship golf course, with schools, sports, work and hospitality within walking distance or a tram ride.</p>
                 <ul class="place__list">
                   <li><strong>Golf</strong> An 18-hole championship course with a golf hotel, clubhouse and lake.</li>
+                  <li><strong>Close by</strong> 5 minutes from Madinaty, 10 from the New Administrative Capital and 15 from Cairo Airport.</li>
                   <li><strong>Schools</strong> Three international schools and a university campus.</li>
                   <li><strong>The Boulevard</strong> Downtown retail, dining and offices along an electric tram line.</li>
                   <li><strong>Sports and health</strong> Two sports clubs and a medical hub.</li>
@@ -57,6 +109,22 @@
       </div>
     </section>
 
+    <!-- Portfolio projects -->
+    <section class="atlas" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="brandline">G Developments<span>/</span>Portfolio</p>
+          <h2 class="sec-title">Beyond NEWKAIRO.</h2>
+          <p class="sec-lede" data-region-line></p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Destinations" data-region-tabs></div>
+        <div class="atlas__grid">
+          <ul class="atlas__list" data-atlas-list aria-label="Projects"></ul>
+          <article class="atlas__view" data-atlas-view aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
     <!-- Portfolio: the G Developments timeline, then the projects -->
     <section class="developer" id="portfolio" aria-labelledby="history-title">
       <div class="wrap">
@@ -65,13 +133,13 @@
           <ol class="timeline">
             <li tabindex="0">
               <span class="timeline__year">Before 2006</span>
-              <p>The first hillside and Red Sea communities.</p>
-              <div class="timeline__projects"><span>City View</span><a href="/ein-bay/">Ein Bay</a></div>
+              <p>Mahmoud El Gammal's first communities, from City View to the Red Sea.</p>
+              <div class="timeline__projects"><span>City View</span><a href="/ein-bay/">Ein Bay</a><a href="/ein-resort/">Ein Resort</a></div>
             </li>
             <li tabindex="0">
               <span class="timeline__year">2006</span>
-              <p>NEWGIZA launches on 1,550 acres above the Giza plateau.</p>
-              <div class="timeline__projects"><a href="/newgiza/">NEWGIZA</a></div>
+              <p>He launches NEWGIZA on 1,550 acres above the Giza plateau. Hacienda Red follows on the coast.</p>
+              <div class="timeline__projects"><a href="/newgiza/">NEWGIZA</a><a href="/hacienda-red/">Hacienda Red</a></div>
             </li>
             <li tabindex="0">
               <span class="timeline__year">2010s</span>
@@ -80,7 +148,7 @@
             </li>
             <li tabindex="0">
               <span class="timeline__year">2020 – 2024</span>
-              <p>The company becomes G Developments and opens Ras El Hekma and New Zayed.</p>
+              <p>After City View, NEWGIZA and Hacienda Red, he sets up G Developments and opens Ras El Hekma and New Zayed.</p>
               <div class="timeline__projects"><a href="/seashell-ras-el-hekma/">Seashell Ras El Hekma</a><a href="/playa-ras-el-hekma/">Playa Ras El Hekma</a><a href="/ivy/">IVY</a></div>
             </li>
             <li tabindex="0">
@@ -93,56 +161,16 @@
       </div>
     </section>
 
-    <!-- Portfolio projects -->
-    <section class="atlas" id="projects">
+    <!-- Guides, from scripts/guides.py -->
+    <section class="guides" id="guides">
       <div class="wrap">
         <div class="sec-head">
-          <p class="brandline">G Developments<span>/</span>Portfolio</p>
-          <h2 class="sec-title">Thirteen addresses, four directions.</h2>
-          <p class="sec-lede" data-region-line></p>
+          <p class="brandline">Guides<span>/</span>The places and the people</p>
+          <h2 class="sec-title">Know the place before you buy.</h2>
+          <p class="sec-lede">Who built it, where it is and what is inside.</p>
         </div>
-        <div class="tabs" role="tablist" aria-label="Destinations" data-region-tabs></div>
-        <div class="atlas__grid">
-          <ul class="atlas__list" data-atlas-list aria-label="Projects"></ul>
-          <article class="atlas__view" data-atlas-view aria-live="polite"></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Your future home: find the homes that suit you -->
-    <section class="atelier" id="payments">
-      <div class="wrap">
-        <div class="sec-head sec-head--split">
-          <div>
-            <p class="brandline brandline--light">Your future home<span>/</span>Private advisory</p>
-            <h2 class="sec-title">Choose your future home.</h2>
-            <p class="sec-lede">Begin with what suits you: the number of bedrooms, or the kind of home you have in mind. We show every G Developments address that offers it and where it starts.</p>
-          </div>
-          <ul class="terms-strip" aria-label="Payment terms">
-            <li><b>5%</b><span>down at signing</span></li>
-            <li><b>8</b><span>years, at most, to pay</span></li>
-            <li><b>35%</b><span>off, at most, for cash</span></li>
-          </ul>
-        </div>
-
-        <div class="finder" data-finder>
-          <div class="finder__ask">
-            <p class="finder__step">What suits you</p>
-            <div class="seg" role="radiogroup" aria-label="Choose by" data-finder-mode>
-              <button type="button" role="radio" aria-checked="true" data-mode="beds">Bedrooms</button>
-              <button type="button" role="radio" aria-checked="false" data-mode="kind">Home type</button>
-            </div>
-          </div>
-          <div class="finder__picks" role="radiogroup" data-finder-picks></div>
-          <div class="finder__head">
-            <div class="finder__summary" data-finder-summary aria-live="polite"></div>
-            <div class="finder__nav" data-finder-nav hidden>
-              <button type="button" aria-label="Previous homes" data-finder-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <button type="button" aria-label="More homes" data-finder-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-          </div>
-          <div class="finder__rail" data-finder-rail></div>
-          <div class="finder__bespoke" data-finder-bespoke></div>
+        <div class="guides__rail">
+{{GUIDES}}
         </div>
       </div>
     </section>
@@ -153,9 +181,9 @@
         <div class="sec-head sec-head--split">
           <div>
             <p class="brandline brandline--light">Library<span>/</span>Official releases</p>
-            <h2 class="sec-title">Brochures &amp; floor plans, sent with a tailored shortlist.</h2>
+            <h2 class="sec-title">Brochures and floor plans.</h2>
           </div>
-          <p class="sec-lede">Request any brochure below on WhatsApp or call our desk—we send the full PDF together with the best currently available units and upgrade options in your budget.</p>
+          <p class="sec-lede">Tap one and we send the full PDF on WhatsApp.</p>
         </div>
         <div class="tabs tabs--light" role="tablist" aria-label="Brochures by destination" data-library-tabs>
           <button role="tab" aria-selected="true" data-lib-region="east">NEWKAIRO</button>
@@ -163,7 +191,7 @@
           <button role="tab" aria-selected="false" tabindex="-1" data-lib-region="coast">North Coast</button>
           <button role="tab" aria-selected="false" tabindex="-1" data-lib-region="all">All releases</button>
         </div>
-        <div class="library__grid" data-library></div>
+        <div class="book-rows" data-library></div>
       </div>
     </section>
 

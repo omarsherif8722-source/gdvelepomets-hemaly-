@@ -1,4 +1,4 @@
-# Mahmoud Elhemaly · Private advisory for G Developments
+# G Developments homes
 
 A static, no-build website for Krypton at NEWKAIRO and the wider G Developments portfolio.
 Plain HTML, CSS and JavaScript, so any static host serves it as-is (Render, GitHub Pages, Netlify).
@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript, so any static host serves it as-is (Render, GitH
 
 - `/` NEWKAIRO home: the NEWKAIRO film through the wordmark, the four NEWKAIRO parcels, the portfolio, payment plans, brochures and contact.
 - `/krypton/` Krypton, a NEWKAIRO parcel: floor plans, floor by floor, payments, gallery and brochures.
-- One themed page per project: `/golf-views/`, `/neon-views/`, `/urban-living/`, `/newgiza/`, `/artlife/`, `/meditown/`, `/ivy/`, `/seashell-ras-el-hekma/`, `/playa-ras-el-hekma/`, `/playa-ghazala/`, `/seashell/`, `/ein-bay/`.
+- One themed page per project: `/golf-views/`, `/neon-views/`, `/urban-living/`, `/newgiza/`, `/artlife/`, `/meditown/`, `/ivy/`, `/seashell-ras-el-hekma/`, `/playa-ras-el-hekma/`, `/playa-ghazala/`, `/seashell/`, `/hacienda-red/`, `/ein-bay/`, `/ein-resort/`.
 
 All pages are generated from shared parts by `python3 scripts/build_pages.py`. Each project's text, colours (`theme`), wordmark, images and video live in `data/portfolio.json`.
 
@@ -27,7 +27,7 @@ then run `python3 scripts/build_pages.py` and push. The page switches from the s
 | --- | --- | --- |
 | Hero | The Krypton film plays through the "krypton" wordmark, then opens full screen on scroll | `assets/video/` |
 | Krypton | Tabs for the place, 25 floor plans with room sizes, floor-by-floor released units (Blocks 1–2), payment steps and a gallery | `data/krypton.json`, `assets/img/plans/` |
-| Portfolio | Destination tabs (East Cairo, West Cairo, North Coast, Ain Sokhna), 13 projects, a details panel with homes, payment terms and brochures | `data/portfolio.json` |
+| Portfolio | Destination tabs (East Cairo, West Cairo, North Coast, Ain Sokhna), 15 projects, a details panel with homes, payment terms and brochures | `data/portfolio.json` |
 | Payment plans | Every destination and phase from the Standard Payment Plans of October 18, 2026, with a price input, schedule, maintenance and cash price | `data/payment_terms.json` |
 | Brochures | Krypton Blocks 1 and 2, Golf Views and Neon Views PDFs, compressed for the web | `assets/brochures/` |
 | Contact | WhatsApp and "Call a salesperson" on +20 122 727 5122, and a brief form that opens WhatsApp pre-filled | `data/site_config.json` |
@@ -59,6 +59,14 @@ The newest "As of" date wins when two files cover the same report. Unknown phase
 
 **New payment sheet.** Edit `data/payment_terms.json`. Each phase has `down` (payments at contracting, e.g. `[5, 5]`), `installments`, `delivery` months and `cash` discount.
 
+**Guides (articles).** `scripts/guides.py` holds every page under `/guides/`, each text as an (English, Arabic) pair: facts, sections, an optional comparison table, questions and sources. `{playa}`, `{seashell-rah}` and the like become that project's lowest price from the site's own data. Use only facts you can source, and list the source.
+
+**Arabic.** The `/ar/` pages are made from the English ones with `data/ar.json`. After any change, run the build below; it lists every text that has no Arabic yet.
+
+**Launches.** `data/launches.json` lists coming releases and their dates.
+
+**Build.** After editing data, scripts, CSS or guides, run `python3 scripts/build_pages.py`. It rewrites every page in both languages and `sitemap.xml`.
+
 **Contact details.** `data/site_config.json`. Paste a Formspree or Google Apps Script URL into `leadCapture.webhookUrl` to receive a copy of every form brief by email or in a sheet.
 
 ## Run locally
@@ -72,4 +80,4 @@ Then open http://localhost:4174. Opening `index.html` directly from disk won't l
 ## Notes
 
 - Krypton, Golf Views, Neon Views and NEWKAIRO images are extracted from the developer brochures. Images for NEWGIZA, IVY, the North Coast and Ain Sokhna are illustrative and labelled as such.
-- The site states it is independent advisory and not the official G Developments website.
+- The footer says a salesperson from G Developments runs the site and links the name of the corporate website. Never describe it as official or unofficial anywhere else, and do not show a person's name.

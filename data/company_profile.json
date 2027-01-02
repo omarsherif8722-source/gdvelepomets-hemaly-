@@ -67,7 +67,7 @@
   "newkairoVsNewgiza": [
     { "factor": "Location Corridor", "newgiza": "West Cairo · KM 23 Cairo–Alex Desert Road", "newkairo": "East Cairo · New Heliopolis · Cairo–Suez Road" },
     { "factor": "Community Maturity", "newgiza": "Fully operational flagship city (1,550+ acres)", "newkairo": "High-growth master-planned city (early phases)" },
-    { "factor": "Starting Entry Price", "newgiza": "From 14.4M EGP (Meditown) · 14.7M (Cypher)", "newkairo": "From 7.9M EGP (Krypton) · 12.7M (Urban Living)" },
+    { "factor": "Starting Entry Price", "newgiza": "From 14.4M EGP (Meditown) · 14.7M (Cypher)", "newkairo": "From 12.7M EGP (Urban Living) · Krypton Blocks 3 and 4, EOIs open" },
     { "factor": "Villa Starting Price", "newgiza": "Resale & select phases on request", "newkairo": "From 19.2M EGP (Neon Views) · 37.8M (Golf Views)" },
     { "factor": "Standard Payment Plan", "newgiza": "10% down · up to 6 years (Cypher / Meditown)", "newkairo": "5% down + 5% after 3 months · up to 8 years" },
     { "factor": "Signature Anchor", "newgiza": "Active 18-hole Golf, NGU, NGSC, Health Park", "newkairo": "18-hole Golf, Grand Boulevard, 3 Schools & University" },

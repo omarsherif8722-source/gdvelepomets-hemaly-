@@ -13,12 +13,12 @@
   {
    "id": "coast",
    "name": "North Coast",
-   "line": "Ras El Hekma and Ghazala Bay, on the Mediterranean."
+   "line": "Ras El Hekma, Ghazala Bay and Sidi Abdelrahman, on the Mediterranean."
   },
   {
    "id": "sokhna",
    "name": "Ain Sokhna",
-   "line": "Ein Bay, ninety minutes from New Cairo on the Red Sea."
+   "line": "Ein Bay and Ein Resort, ninety minutes from New Cairo on the Red Sea."
   }
  ],
  "projects": [
@@ -28,7 +28,7 @@
    "name": "Krypton",
    "parent": "NEWKAIRO",
    "place": "The Boulevard, NEWKAIRO",
-   "status": "New launch",
+   "status": "EOIs open, Blocks 3 and 4",
    "image": "assets/img/krypton/kr-dusk",
    "gallery": [
     "assets/img/krypton/kr-canopy",
@@ -36,11 +36,11 @@
     "assets/img/krypton/kr-balcony",
     "assets/img/krypton/kr-tram"
    ],
-   "intro": "Serviced apartments set above an active retail street, with concierge, housekeeping and The Boulevard at the front door. Every home is delivered fully finished with air conditioning.",
+   "intro": "Serviced apartments set above an active retail street, with concierge, housekeeping and The Boulevard at the front door. Every home is delivered fully finished with air conditioning. EOIs are open now for Blocks 3 and 4.",
    "facts": [
     [
-     "From",
-     "7.88M EGP"
+     "EOIs open",
+     "Blocks 3 and 4"
     ],
     [
      "Plan",
@@ -59,20 +59,20 @@
     {
      "name": "One bedroom",
      "size": "75 – 87 m²",
-     "from": 7875000,
-     "to": 9171750
+     "from": 8025000,
+     "to": 9309000
     },
     {
      "name": "Two bedrooms",
      "size": "108 – 131 m²",
-     "from": 11287500,
-     "to": 13702500
+     "from": 11556000,
+     "to": 14017000
     },
     {
      "name": "Three bedrooms",
      "size": "141 – 194 m²",
-     "from": 14810000,
-     "to": 20354250
+     "from": 15087000,
+     "to": 20758000
     }
    ],
    "highlights": [
@@ -147,7 +147,11 @@
      "ac",
      "Air conditioning installed"
     ]
-   ]
+   ],
+   "eoi": {
+    "short": "EOIs open",
+    "note": "The Blocks 1 and 2 price on 9 December 2026, as a guide. EOIs are open now for Blocks 3 and 4."
+   }
   },
   {
    "id": "golf-views",
@@ -443,7 +447,7 @@
     "assets/img/newgiza/ng-hog-lounge",
     "assets/img/newgiza/ng-aerial"
    ],
-   "intro": "The founding city of G Developments: 1,550 acres on the Giza plateau with an 18-hole golf course, New Giza University, the sporting club and Health Park. Today's releases are cash sales close to handover.",
+   "intro": "The city Mahmoud El Gammal launched before G Developments: 1,550 acres on the Giza plateau with an 18-hole golf course, New Giza University, the sporting club and Health Park. Today's releases are cash sales close to handover.",
    "facts": [
     [
      "Area",
@@ -489,7 +493,7 @@
    ],
    "slug": "newgiza",
    "wordmark": "NEWGIZA",
-   "heroTitle": "The original G Developments city, ready now.",
+   "heroTitle": "A finished city beside the Pyramids.",
    "theme": {
     "dark": "#1e3328",
     "dark2": "#2c4a3a",
@@ -1227,41 +1231,31 @@
    "region": "coast",
    "name": "Seashell",
    "place": "KM 135, Sidi Abdelrahman",
-   "status": "Delivered",
+   "status": "Sold out, resale",
    "illustrative": false,
    "image": null,
    "gallery": [],
-   "intro": "The original Seashell on Sidi Abdelrahman bay. Remaining developer units sell for cash with handover in three months, alongside a resale desk.",
+   "intro": "The original Seashell on Sidi Abdelrahman bay. It is sold out, lived in and open every summer. Homes come up for resale directly through the company.",
    "facts": [
     [
-     "Terms",
-     "Cash"
-    ],
-    [
-     "Handover",
-     "3 months"
-    ],
-    [
      "Status",
-     "Delivered"
+     "Sold out"
     ],
     [
      "Resale",
-     "On request"
+     "Direct from the company"
+    ],
+    [
+     "Delivery",
+     "Delivered"
     ]
    ],
    "highlights": [
     "Seashell Walk dining and retail",
     "Delivered and operating",
-    "Resale chalets and villas",
-    "Maintenance 8%"
+    "Resale direct from the company",
+    "Chalets and villas"
    ],
-   "payment": {
-    "destination": "seashell",
-    "phases": [
-     "ss-cash"
-    ]
-   },
    "brochures": [],
    "slug": "seashell",
    "wordmark": "seashell",
@@ -1291,6 +1285,85 @@
    "homesFallback": null
   },
   {
+   "id": "hacienda-red",
+   "region": "coast",
+   "name": "Hacienda Red",
+   "place": "KM 139, Sidi Abdelrahman",
+   "status": "Delivered, resale",
+   "illustrative": false,
+   "image": null,
+   "gallery": [],
+   "intro": "A delivered 141-acre resort with 600 metres of beachfront and signature terracotta architecture. Buildings cover only 9% of the land, leaving the rest open around chalets, villas, twin houses and cabanas.",
+   "facts": [
+    [
+     "Beach",
+     "600 m"
+    ],
+    [
+     "Land",
+     "141 acres"
+    ],
+    [
+     "Built",
+     "9% of the land"
+    ],
+    [
+     "Status",
+     "Delivered"
+    ]
+   ],
+   "highlights": [
+    "600 metres of beachfront",
+    "Signature terracotta architecture",
+    "Beachfront restaurants and a commercial strip",
+    "Fully finished homes, resale on request"
+   ],
+   "homes": [
+    {
+     "name": "Chalets"
+    },
+    {
+     "name": "Standalone villas"
+    },
+    {
+     "name": "Twin houses"
+    },
+    {
+     "name": "Cabanas"
+    }
+   ],
+   "brochures": [],
+   "slug": "hacienda-red",
+   "wordmark": "hacienda red",
+   "heroTitle": "600 metres of beach, built in terracotta.",
+   "theme": {
+    "dark": "#4a2118",
+    "dark2": "#6d3324",
+    "dark3": "#2c120c",
+    "accent": "#e9a27c"
+   },
+   "heroImage": null,
+   "video": null,
+   "amenities": [
+    [
+     "beach",
+     "600 m beachfront"
+    ],
+    [
+     "dining",
+     "Beachfront restaurants"
+    ],
+    [
+     "retail",
+     "Commercial strip"
+    ],
+    [
+     "pool",
+     "Swimming pools"
+    ]
+   ]
+  },
+  {
    "id": "ein-bay",
    "region": "sokhna",
    "name": "Ein Bay",
@@ -1299,7 +1372,92 @@
    "illustrative": true,
    "image": "assets/images/ein-bay-sokhna",
    "gallery": [],
-   "intro": "A year-round Red Sea address stepped into the hillside around The G Einbay Golf Resort, ninety minutes from New Cairo.",
+   "homes": [
+    {
+     "name": "Chalets"
+    },
+    {
+     "name": "Townhouses"
+    },
+    {
+     "name": "Twin houses"
+    },
+    {
+     "name": "Villas"
+    }
+   ],
+   "intro": "A year-round Red Sea address stepped into the hillside around The G Einbay Golf Resort, ninety minutes from New Cairo. The U-shaped plan turns chalets, townhouses, twin houses and villas towards the sea, pools and gardens.",
+   "facts": [
+    [
+     "Drive",
+     "90 min from New Cairo"
+    ],
+    [
+     "Season",
+     "Year-round"
+    ],
+    [
+     "Golf",
+     "27 holes"
+    ],
+    [
+     "Units",
+     "On request"
+    ]
+   ],
+   "highlights": [
+    "Part of the 27-hole Sokhna Golf Club",
+    "U-shaped plan stepped down the hillside",
+    "Warm winters on the Red Sea",
+    "Chalets, townhouses, twin houses and villas",
+    "Releases and resale on request"
+   ],
+   "brochures": [],
+   "slug": "ein-bay",
+   "wordmark": "ein bay",
+   "heroTitle": "Golf and the Red Sea, ninety minutes from New Cairo.",
+   "theme": {
+    "dark": "#33241e",
+    "dark2": "#4a352c",
+    "dark3": "#211712",
+    "accent": "#4fa3c7"
+   },
+   "heroImage": "assets/images/ein-bay-sokhna",
+   "video": null,
+   "amenities": [
+    [
+     "golf",
+     "27-hole golf club"
+    ],
+    [
+     "sea",
+     "Red Sea, warm all winter"
+    ],
+    [
+     "beach",
+     "Sandy beach"
+    ],
+    [
+     "pool",
+     "Swimming pools"
+    ],
+    "gardens",
+    [
+     "security",
+     "24/7 security"
+    ]
+   ]
+  },
+  {
+   "id": "ein-resort",
+   "region": "sokhna",
+   "name": "Ein Resort",
+   "place": "KM 34, Suez–Sokhna Road",
+   "status": "Details on request",
+   "illustrative": false,
+   "image": null,
+   "gallery": [],
+   "intro": "A year-round Red Sea retreat at KM 34 on the Suez–Sokhna Road, ninety minutes from New Cairo. The stepped, U-shaped masterplan is anchored by The G Einbay Golf Resort.",
    "facts": [
     [
      "Drive",
@@ -1319,22 +1477,22 @@
     ]
    ],
    "highlights": [
-    "Golf and sea views",
-    "Warm winters on the Red Sea",
-    "Chalets, townhouses and villas",
-    "Releases and resale on request"
+    "On the Red Sea at KM 34",
+    "Stepped, U-shaped masterplan",
+    "Anchored by The G Einbay Golf Resort",
+    "Homes and prices on request"
    ],
    "brochures": [],
-   "slug": "ein-bay",
-   "wordmark": "ein bay",
-   "heroTitle": "Golf and the Red Sea, ninety minutes from New Cairo.",
+   "slug": "ein-resort",
+   "wordmark": "ein resort",
+   "heroTitle": "A Red Sea resort for every season.",
    "theme": {
-    "dark": "#33241e",
-    "dark2": "#4a352c",
-    "dark3": "#211712",
-    "accent": "#4fa3c7"
+    "dark": "#26303f",
+    "dark2": "#38465a",
+    "dark3": "#171e29",
+    "accent": "#e39b6b"
    },
-   "heroImage": "assets/images/ein-bay-sokhna",
+   "heroImage": null,
    "video": null,
    "amenities": [
     [
@@ -1418,6 +1576,32 @@
     [
      "medical",
      "New Giza Health Park"
+    ]
+   ]
+  }
+ },
+ "cities": {
+  "NEWKAIRO": {
+   "id": "newkairo",
+   "region": "east",
+   "name": "NEWKAIRO",
+   "place": "New Heliopolis, Cairo–Suez Road",
+   "status": "Four phases",
+   "image": "assets/img/newkairo/nk-aerial",
+   "href": "/#newkairo",
+   "intro": "One city built around an 18-hole golf course, with schools, two sports clubs and The Boulevard. Only 13% of the land is built. It is released in phases, and each has its own kind of home.",
+   "facts": [
+    [
+     "Golf",
+     "18 holes"
+    ],
+    [
+     "Built",
+     "13% of the land"
+    ],
+    [
+     "Plan",
+     "5% + 5%, 8 years"
     ]
    ]
   }

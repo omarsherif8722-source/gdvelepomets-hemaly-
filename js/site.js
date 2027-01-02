@@ -1,4 +1,4 @@
-/* Mahmoud Elhemaly · Private advisory for G Developments
+/* G Developments homes
    One script, no dependencies. Data lives in /data/*.json. */
 (() => {
   "use strict";
@@ -65,7 +65,7 @@
     const saved = store.get("gme.attr");
     attr = saved && Date.now() - saved.at < 30 * 864e5 ? saved : {};
   }
-  // The code every WhatsApp message carries back to the sales team: a Tracked
+  // The code every WhatsApp message carries back to the sales desk: a Tracked
   // link's ref as it is, W- and the ad id in base 36 after an ad, WEB otherwise.
   // The dashboard turns it back into the campaign, ad set and ad.
   function refCode() {
@@ -268,16 +268,15 @@
   }
   function fillPrivacy(dlg) {
     const phone = (siteCfg.contact && siteCfg.contact.phoneDisplay) || "+20 122 727 5122";
-    const who = (siteCfg.advisor && siteCfg.advisor.name) || "Mahmoud Elhemaly";
     const copyKept = Boolean(siteCfg.leadCapture && siteCfg.leadCapture.webhookUrl);
     dlg.innerHTML = `<div class="privacy-dlg__body">
       <button class="privacy-dlg__close" type="button" data-privacy-close>Close</button>
       <h2>Privacy and ad measurement</h2>
-      <p><strong>Who.</strong> ${esc(who)}, an independent advisor for G Developments projects. Questions: WhatsApp or call <span class="nowrap">${esc(phone)}</span>.</p>
+      <p><strong>Who.</strong> A salesperson from G Developments runs this site. Questions: WhatsApp or call <span class="nowrap">${esc(phone)}</span>.</p>
       <p><strong>What is measured.</strong> The pages you open and the buttons you tap: WhatsApp, call, payment plans, floor plans, the film and the brief. With each: your browser type, your IP address, and a random number kept in your browser to recognise a return visit.</p>
       <p><strong>Who receives it.</strong> Meta, to measure and improve this site's ads on Facebook and Instagram, under <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta's privacy policy</a>. It passes through the advisor's own ads dashboard on the way.</p>
-      <p><strong>Cookies and storage.</strong> Meta's <code>_fbp</code> and <code>_fbc</code> cookies (90 days), and the ad that brought you here (30 days), kept in your browser. Messages you start on WhatsApp from this site end with a short code, such as <code>(Ref WEB)</code>, that says which ad you came from. You can delete it before sending.</p>
-      <p><strong>Never sent to Meta.</strong> Your name, your phone number, or anything you write. The brief opens in your own WhatsApp${copyKept ? ", and its answers are also saved for the advisor when you tap Send brief." : ", and nothing reaches the advisor until you press send there."}</p>
+      <p><strong>Cookies and storage.</strong> Meta's <code>_fbp</code> and <code>_fbc</code> cookies (90 days), and the ad that brought you here (30 days), kept in your browser. Homes you save to compare stay in your browser too. Messages you start on WhatsApp from this site end with a short code, such as <code>(Ref WEB)</code>, that says which ad you came from. You can delete it before sending.</p>
+      <p><strong>Never sent to Meta.</strong> Your name, your phone number, or anything you write. The brief opens in your own WhatsApp${copyKept ? ", and its answers are also saved for us when you tap Send brief." : ", and nothing reaches the advisor until you press send there."}</p>
       <p class="privacy-dlg__state">Measuring is <strong>${measure ? "on" : "off"}</strong> in this browser.</p>
       <div class="privacy-dlg__actions">${measure ? '<button type="button" class="btn btn--small btn--line" data-privacy-set="off">Turn it off</button>' : '<button type="button" class="btn btn--small btn--dark" data-privacy-set="ok">Turn it on</button>'}<button type="button" class="btn btn--small btn--line" data-privacy-close>Close</button></div>
     </div>`;
@@ -311,6 +310,8 @@
 
   const u = (path) => (!path ? "" : /^(\/|https?:)/.test(path) ? path : `/${path}`);
   const PAGE = document.body.dataset.page || "home";
+  const RTL = document.documentElement.dir === "rtl"; // the Arabic pages, under /ar/
+  const BASE = RTL ? "/ar" : "";
   const picture = (base, alt, sizes = "100vw", eager = false) => {
     if (!base) return "";
     base = u(base);
@@ -352,8 +353,8 @@
       const i = all.indexOf(document.activeElement);
       if (i < 0) return;
       let next = null;
-      if (e.key === "ArrowRight") next = all[(i + 1) % all.length];
-      if (e.key === "ArrowLeft") next = all[(i - 1 + all.length) % all.length];
+      if (e.key === (RTL ? "ArrowLeft" : "ArrowRight")) next = all[(i + 1) % all.length];
+      if (e.key === (RTL ? "ArrowRight" : "ArrowLeft")) next = all[(i - 1 + all.length) % all.length];
       if (e.key === "Home") next = all[0];
       if (e.key === "End") next = all[all.length - 1];
       if (next) { e.preventDefault(); select(next, true); }
@@ -420,7 +421,7 @@
     group.addEventListener("keydown", (e) => {
       const all = btns(); const i = all.indexOf(document.activeElement);
       if (i < 0) return;
-      const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      const d = e.key === (RTL ? "ArrowLeft" : "ArrowRight") || e.key === "ArrowDown" ? 1 : e.key === (RTL ? "ArrowRight" : "ArrowLeft") || e.key === "ArrowUp" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
       const n = all[(i + d + all.length) % all.length]; n.focus(); set(n);
@@ -560,7 +561,7 @@
         navLinks.forEach((a) => a.classList.toggle("is-current", a.hash === `#${id}`));
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    if (PAGE === "home") ["newkairo", "portfolio", "projects", "payments", "brochures", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    if (PAGE === "home") ["payments", "launches", "newkairo", "projects", "portfolio", "brochures", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
   }
 
   /* ------------------------------------------------------------------ */
@@ -612,9 +613,9 @@
     // Put the point (and the red line behind it) at p
     function place(p) {
       const a = centre(steps[0]);
-      fill.style.left = `${a.x}px`;
+      fill.style.left = `${Math.min(a.x, p.x)}px`;
       fill.style.top = `${a.y}px`;
-      fill.style.width = `${Math.max(0, p.x - a.x)}px`;
+      fill.style.width = `${Math.abs(p.x - a.x)}px`;
       fill.style.height = `${Math.max(0, p.y - a.y)}px`;
       marker.style.transform = `translate(${p.x}px, ${p.y}px)`;
     }
@@ -645,7 +646,7 @@
       li.addEventListener("click", (e) => { if (!e.target.closest("a")) choose(i); });
       li.addEventListener("focus", () => { stopSweep(); chosen = i; show(i); });
       li.addEventListener("keydown", (e) => {
-        const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: last }[e.key];
+        const to = { ArrowRight: i + (RTL ? -1 : 1), ArrowDown: i + 1, ArrowLeft: i - (RTL ? -1 : 1), ArrowUp: i - 1, Home: 0, End: last }[e.key];
         if (to === undefined || to < 0 || to > last) return;
         e.preventDefault();
         steps[to].focus();
@@ -680,7 +681,7 @@
       const ax = wide.matches ? "x" : "y";
       const a = centre(steps[0]);
       const b = centre(steps[last]);
-      const pos = Math.min(b[ax], Math.max(a[ax], ax === "x" ? e.clientX - box.left : e.clientY - box.top));
+      const pos = Math.min(Math.max(a[ax], b[ax]), Math.max(Math.min(a[ax], b[ax]), ax === "x" ? e.clientX - box.left : e.clientY - box.top));
       drag.near = nearest(pos, ax);
       mark(drag.near);
       place(ax === "x" ? { x: pos, y: a.y } : { x: a.x, y: pos });
@@ -779,22 +780,25 @@
     root.style.scrollBehavior = "";
   }
 
-  Promise.all([load("krypton"), load("portfolio"), load("payment_terms"), load("inventory"), load("site_config")])
-    .then(([krypton, portfolio, terms, inv, config]) => {
+  Promise.all([load("krypton"), load("portfolio"), load("payment_terms"), load("inventory"), load("homes"), load("site_config"), load("launches")])
+    .then(([krypton, portfolio, terms, inv, homes, config, launches]) => {
       const units = inv.units.map((u) => Object.fromEntries(inv.fields.map((f, i) => [f, u[i]])));
-      const ctx = { krypton, portfolio, terms, inv, units, config };
+      const ctx = { krypton, portfolio, terms, inv, units, homes, config, launches: launches.launches };
       ctx.planById = {};
       terms.destinations.forEach((d) => d.phases.forEach((ph) => { ctx.planById[ph.id] = { ...ph, destination: d }; }));
       ctx.planForUnit = (x) => { const ph = ctx.planById[x.plan]; return ph ? ph.plans[0] : null; };
+      applyPriceCheck(ctx);
       initPrivacy(config);
       renderStats(ctx);
       renderParcelPrices(ctx);
+      initShelf(ctx);
       if ($("[data-kr-tabs]")) renderKrypton(ctx);
       if ($("[data-nk-gallery]")) renderNewkairo(ctx);
       if ($("[data-region-tabs]")) renderAtlas(ctx);
       if ($("[data-pay-tabs]")) renderAtelier(ctx);
       if ($("[data-finder]")) renderFinder(ctx);
       if (PAGE === "project") renderProject(ctx);
+      renderLaunches(ctx);
       renderBooks();
       renderContact(ctx);
       initAnalytics(config);
@@ -840,9 +844,9 @@
   /* ------------------------------------------------------------------ */
   /* Stats                                                               */
   /* ------------------------------------------------------------------ */
-  function renderStats({ units, inv }) {
+  function renderStats({ inv }) {
     const el = $('[data-stat="units"]');
-    if (el) el.textContent = nf.format(units.length);
+    if (el) el.textContent = nf.format(inv.units.length);
     const note = $('[data-stat="units-note"]');
     const dates = Object.values(inv.projects).map((p) => p.asOf).sort();
     const last = dates[dates.length - 1];
@@ -850,83 +854,12 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Krypton (Focused Call-Now & Upsell Mode)                            */
+  /* Krypton                                                             */
   /* ------------------------------------------------------------------ */
-  function renderKrypton({ krypton }) {
+  function renderKrypton(ctx) {
     autoRotate($("[data-kr-tabs]"), initTabs($("[data-kr-tabs]")));
 
-    const band = $("[data-kr-band]");
-    const list = $("[data-kr-list]");
-    const planEl = $("[data-kr-plan]");
-
-    const UPSELL_COPY = {
-      1: {
-        scarcity: "High demand · Limited Block 1 & Block 2 park-view quotas",
-        upsell: "Advisory upgrade note: For a modest step-up in quarterly payment, compare our 2-bedroom corner layouts with double the rental yield and wider park frontage.",
-      },
-      2: {
-        scarcity: "Most requested tier · Released holds update daily",
-        upsell: "Advisory upgrade note: At a 2-bedroom budget, ask us on your call to compare a 3-bedroom terrace home or an Urban Living ground-garden apartment at nearly the same entry.",
-      },
-      3: {
-        scarcity: "Corner & terrace allocations · Priority call list",
-        upsell: "Advisory upgrade note: Qualifying for a 3-bedroom apartment means you can also step into a Fully Finished Private-Garden Townhouse in Neon Views with 5% down. Ask Mahmoud to compare both live.",
-      },
-    };
-
-    function showBeds(b) {
-      const pb = krypton.priceBands.find((p) => p.beds === b) || krypton.priceBands[0];
-      const ls = krypton.layouts.filter((l) => l.beds === b);
-      const sample = ls[0];
-      const uInfo = UPSELL_COPY[b] || UPSELL_COPY[1];
-      const bedWord = ["", "One bedroom", "Two bedrooms", "Three bedrooms"][b];
-
-      band.innerHTML = `<strong>${pb.label}</strong> · From <strong>${egp(pb.min)} EGP</strong>`;
-
-      const keyFigures = [
-        { label: "Starting price", num: short(pb.min), unit: "EGP", note: pb.label },
-        { label: "Down payment", num: "5%", note: "at signing, then 5% three months later. Call us for the exact amount" },
-        { label: "Pay over", num: "8", unit: "years", note: "equal quarterly instalments" },
-        { label: "Paying in cash", text: "Terms on request", note: "no published discount yet: ask a salesperson" },
-      ];
-      list.innerHTML = `
-        <li class="homes__figures"><dl class="facts facts--dark facts--key">${keyFigures.map(factHtml).join("")}</dl></li>
-        <li class="homes__info"><strong>Unlisted Holds &amp; Cash Rate</strong>
-          Exact released unit codes, floor levels, and today's private cash discount are shared directly by phone or WhatsApp.</li>
-        <li class="homes__info homes__info--accent"><strong>Smart Upgrade Comparison</strong>${esc(uInfo.upsell)}</li>`;
-
-      planEl.innerHTML = `
-        <article class="plan-card">
-          <div class="plan-card__head">
-            <h3 class="plan-card__title">${bedWord} Collection</h3>
-            <p class="plan-card__meta">${esc(uInfo.scarcity)}</p>
-          </div>
-          <div class="plan-card__body">
-            <button class="plan-card__img" type="button" data-zoom="${esc(u(sample.plan))}" aria-label="Preview representative ${bedWord} floor plan">
-              <img src="${esc(u(sample.plan))}" alt="Representative floor plan of Krypton ${bedWord}" loading="lazy">
-            </button>
-            <div>
-              <p style="font-family:var(--display);font-size:24px;line-height:1.2;margin-bottom:12px;">From ${egp(pb.min)} EGP, with 5% down and up to 8 years to pay. Call us for the exact amount to reserve.</p>
-              <p class="plan-card__variants" style="margin-top:0;">We hold the complete ${ls.length}-layout floor-plan book, sun orientations, and live Block 1 &amp; Block 2 availability sheet at our advisory desk.</p>
-              <p class="plan-card__variants"><strong>Call or message now</strong> to receive the exact available unit numbers, net cash price, and a side-by-side upgrade comparison.</p>
-            </div>
-          </div>
-          <div class="plan-card__actions">
-            <a class="btn btn--red btn--small" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-            <a class="btn btn--dark btn--small" href="${wa(`Hello Mahmoud, I'm looking at a Krypton ${bedWord.toLowerCase()}. Please send me the available unit numbers, cash price, and upgrade options.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
-          </div>
-        </article>`;
-    }
-
-    initSeg($("[data-kr-beds]"), (btn) => {
-      showBeds(Number(btn.dataset.beds));
-      track("Krypton layout viewed", { beds: btn.dataset.beds });
-    });
-    planEl.addEventListener("click", (e) => {
-      const z = e.target.closest("[data-zoom]");
-      if (z) openLightbox([{ src: z.dataset.zoom, caption: "Representative Krypton residence layout — call for full layout book" }]);
-    });
-    showBeds(1);
+    mountHomes($("[data-kr-homes]"), ctx, ctx.portfolio.projects.find((x) => x.id === "krypton"), { full: "Krypton, NEWKAIRO", place: "The Boulevard, NEWKAIRO" });
 
     // Gallery
     const gal = [
@@ -989,8 +922,13 @@
     const listEl = $("[data-atlas-list]");
     const view = $("[data-atlas-view]");
     const line = $("[data-region-line]");
-    tabList.innerHTML = portfolio.regions.map((r, i) => {
-      const n = portfolio.projects.filter((p) => p.region === r.id).length;
+    // A city sold in phases (NEWKAIRO) is one entry, and its phases are listed inside it
+    const cities = portfolio.cities || {};
+    const entries = (region) => [...new Set(portfolio.projects.filter((p) => p.region === region).map((p) => cities[p.parent] || p))];
+    const phasesOf = (c) => portfolio.projects.filter((p) => cities[p.parent] === c);
+    const regions = portfolio.regions.filter((r) => r.id !== "east"); // NEWKAIRO has its own section above
+    tabList.innerHTML = regions.map((r, i) => {
+      const n = entries(r.id).length;
       return `<button role="tab" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ""} data-region="${r.id}">${esc(r.name)}<small>${n}</small></button>`;
     }).join("");
     let current = null;
@@ -998,7 +936,7 @@
     function showRegion(id) {
       const r = portfolio.regions.find((x) => x.id === id);
       line.textContent = r.line;
-      const ps = portfolio.projects.filter((p) => p.region === id);
+      const ps = entries(id);
       listEl.innerHTML = ps.map((p) => `
         <li><button type="button" aria-pressed="false" data-project="${p.id}">
           <span class="atlas__name">${esc(p.name)}</span>
@@ -1008,15 +946,16 @@
       showProject(ps[0].id);
     }
     function showProject(id) {
-      const p = portfolio.projects.find((x) => x.id === id);
+      const p = [...Object.values(cities), ...portfolio.projects].find((x) => x.id === id);
+      const phases = phasesOf(p);
       current = p;
       $$("button", listEl).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.project === id)));
       const us = unitsFor(ctx, p);
-      const min = fromPrice(ctx, p);
+      const min = phases.length ? Math.min(...phases.map((x) => fromPrice(ctx, x)).filter(Boolean)) : fromPrice(ctx, p);
       const pay = p.payment ? ctx.planById[p.payment.phases[0]] : null;
       view.innerHTML = `
         <figure class="atlas__figure">
-          ${p.image ? picture(p.image, `${p.name}, ${p.place}`, "(min-width: 960px) 55vw, 100vw") : `<div class="typo-panel"><span>${esc(p.name)}</span></div>`}
+          ${p.image ? picture(p.image, p.illustrative ? `Illustrative image for ${p.name}` : `${p.name}, ${p.place}`, "(min-width: 960px) 55vw, 100vw") : `<div class="typo-panel" style="--c:${p.theme.dark2};--d:${p.theme.dark3};--a:${p.theme.accent}"><span>${esc(p.name)}</span></div>`}
           ${p.illustrative && p.image ? "<figcaption>Illustrative image</figcaption>" : ""}
         </figure>
         <p class="atlas__place">${esc(p.place)}</p>
@@ -1028,11 +967,12 @@
             : { label: "Starting price", text: "On request", note: "ask a salesperson" },
           ...p.facts.filter(([k]) => k.toLowerCase() !== "from").flatMap(([k, v]) => factItems(k, v)),
         ].map(factHtml).join("")}</dl>
+        ${phases.length ? `<ul class="atlas__phases" aria-label="Phases">${phases.map((x) => `<li><a href="/${x.slug}/"><b>${esc(x.name)}</b><span>${esc(x.status)}</span></a></li>`).join("")}</ul>` : ""}
         <p class="muted">Call a salesperson for the exact amount to reserve and today's available units.</p>
         <div class="atlas__actions">
           <a class="btn btn--red" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-          <a class="btn btn--dark" href="${wa(`Hello Mahmoud, which ${p.parent ? `${p.parent} ${p.name}` : p.name} units and released holds are available right now?`)}" target="_blank" rel="noopener">${WA_ICON} Ask what's available</a>
-          <a class="btn btn--line" href="/${p.slug}/">Explore ${esc(p.name)}</a>
+          <a class="btn btn--dark" href="${wa(`Hello, which ${p.parent ? `${p.parent} ${p.name}` : p.name} units and released holds are available right now?`)}" target="_blank" rel="noopener">${WA_ICON} Ask what's available</a>
+          <a class="btn btn--line" href="${p.href || `/${p.slug}/`}">Explore ${esc(p.name)}</a>
         </div>`;
     }
     initTabs(tabList, (tab) => showRegion(tab.dataset.region));
@@ -1046,7 +986,7 @@
       const pl = e.target.closest("[data-see-plan]");
       if (pl) ctx.showPlan && ctx.showPlan(portfolio.projects.find((x) => x.id === pl.dataset.seePlan));
     });
-    showRegion(portfolio.regions[0].id);
+    showRegion(regions[0].id);
   }
 
   // The residence type a buyer would choose by: bedrooms for apartments, otherwise the kind of home
@@ -1085,7 +1025,10 @@
     $$("[data-from]").forEach((el) => {
       const p = ctx.portfolio.projects.find((x) => x.id === el.dataset.from);
       const min = p && fromPrice(ctx, p);
-      el.textContent = min ? `From ${short(min)} EGP · 5% down` : p ? p.status : "";
+      const unit = min && unitsFor(ctx, p).find((x) => x.price === min);
+      const plan = min && p.payment && ctx.planById[(unit && unit.plan) || p.payment.phases[0]];
+      const down = plan && !plan.plans[0].cashOnly && plan.plans[0].down[0];
+      el.textContent = p && p.eoi ? p.status : min ? `From ${short(min)} EGP${down ? ` · ${down}% down` : ""}` : p ? p.status : "";
     });
   }
 
@@ -1104,6 +1047,581 @@
     if (!el) return;
     el.innerHTML = gal.map((g, i) => `<button type="button" data-i="${i}" aria-label="Open image: ${esc(g.caption)}">${picture(g.base, g.caption, "(min-width: 900px) 33vw, 100vw")}</button>`).join("");
     el.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) openLightbox(gal.map((g) => ({ src: `${u(g.base)}.jpg`, caption: g.caption })), Number(b.dataset.i)); });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Homes: choose a home type, then a size, and see everything about it  */
+  /* ------------------------------------------------------------------ */
+  const longDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  // Bring the sheet's units up to the latest price check in data/homes.json: units still listed carry
+  // its date, units whose price is no longer listed give way to the ones that are, new ones are added.
+  function applyPriceCheck(ctx) {
+    const hm = ctx.homes;
+    const near = 0.06e6;
+    ctx.units.forEach((x) => {
+      x.sheet = ctx.inv.projects[x.project].asOf;
+      const seen = hm.seen[x.project] || {};
+      const r = seen[`${x.type}|${x.plan}`] || seen[x.type];
+      if (r && x.price >= r[0] * 1e6 - near && x.price <= r[1] * 1e6 + near) x.checked = hm.checkedOn;
+      if (hm.phasePlans[x.phase]) x.plan = hm.phasePlans[x.phase];
+    });
+    const key = (x) => [x.project, x.plan, homeTitle(x)].join("|");
+    const current = new Set(ctx.units.filter((x) => x.checked).map(key));
+    ctx.units = ctx.units.filter((x) => x.checked || !current.has(key(x)));
+    hm.added.forEach((x) => ctx.units.push({ ...x, checked: hm.checkedOn }));
+  }
+
+  // A home's name as a buyer would say it, from the price list's type
+  function homeTitle(x) {
+    const t = (x.type || "").replace(/^Fully Finished\s+/i, "").replace(/^Dwellings\s+\d+\s+/i, "");
+    if (/^apartment$/i.test(t)) return x.beds ? `${x.beds}-bedroom apartment` : "Apartment";
+    return t.replace(/\s+-\s+[GU]$/, "").replace(/-[a-z]$/i, "")
+      .replace(/^Semi Finished Stand Alone$/i, "Stand-alone villa, semi-finished").replace(/^Stand ?alone\b(?!\s+chalet)/i, "Stand-alone villa")
+      .replace(/^Single Storey Attached/i, "Single-storey attached villa").replace(/^Fairscapes$/i, "Fairscapes villa")
+      .replace(/Stand Alone Chalet/i, "stand-alone chalet").replace(/^Twinchalet$/i, "Twin chalet").replace(/^Lakeside$/i, "Lakeside home")
+      .replace(/\bWith Penthouse/i, "with penthouse").replace(/\+ Penthouse/i, "with penthouse").trim();
+  }
+  const range = (lo, hi, f, unit) => `${f(lo)}${hi > lo ? ` – ${f(hi)}` : ""} ${unit}`;
+  const lowest = (xs) => Math.min(...xs);
+  const highest = (xs) => Math.max(...xs);
+
+  // Home types for a project, each with the sizes and floors it comes in
+  function homeTypes(ctx, p) {
+    const types = new Map();
+    const kr = p.id === "krypton";
+    const list = kr
+      ? ctx.krypton.layouts.flatMap((l) => [...new Set([l.sqm, l.sqmMax || l.sqm])].map((m) => ({
+        type: "Apartment", beds: l.beds, bua: m, price: m * ctx.homes.kryptonPerSqm, plan: "nk-krypton", finishing: "Fully finished, with air conditioning", status: "sold", checked: ctx.homes.checkedOn, code: l.code,
+        sheets: [{ src: l.plan, label: `Layout ${l.code}`, rooms: [["Rooms", l.rooms.map((r) => [r.room, r.dims])]] }],
+      })))
+      : unitsFor(ctx, p).filter((x) => x.price);
+    const plans = new Map();
+    list.forEach((x) => { const t = homeTitle(x); plans.set(t, (plans.get(t) || new Set()).add(x.plan)); });
+    list.forEach((x) => {
+      const t = homeTitle(x);
+      const ph = ctx.planById[x.plan];
+      const name = plans.get(t).size > 1 && ph ? `${t}, ${ph.name}` : t;
+      if (!types.has(name)) types.set(name, { name, kind: kindOf(name.replace(/\s+with penthouse/i, "")), options: new Map() });
+      const o = types.get(name).options;
+      const k = [x.code || x.type, x.bua, x.floor, x.beds].join("|");
+      if (!o.has(k)) o.set(k, []);
+      o.get(k).push(x);
+    });
+    // Published "from" prices fill in where there is no unit sheet
+    if (!list.length || p.id === "artlife") (p.homes || []).forEach((h) => {
+      const phases = (p.payment && p.payment.phases) || [];
+      const plan = phases.find((id) => ctx.planById[id] && h.name.toLowerCase().startsWith(ctx.planById[id].name.toLowerCase())) || phases[0];
+      types.set(h.name, { name: h.name, kind: kindOf(h.name) || (/cypher/i.test(h.name) ? "apartment" : null), options: new Map([["0", [{ type: h.name, beds: NUM_WORDS[(/\b(one|two|three|four|five|six) bedrooms?\b/i.exec(h.name) || [])[1]] || null, size: h.size, price: h.from, plan, from: true }]]]) });
+    });
+    return [...types.values()].map((t) => {
+      const options = [...t.options.entries()].map(([key, us]) => {
+        const prices = us.filter((x) => x.price).flatMap((x) => [x.price, x.priceMax || x.price]);
+        const x = us[0];
+        const layout = ctx.homes.layouts.find((l) => l.project === (x.project || p.id) && l.type === x.type && (!l.phase || l.phase === x.phase) && (!l.bua || l.bua.includes(x.bua)) && (!l.floor || l.floor === x.floor));
+        return { key, x, us, lo: prices.length ? lowest(prices) : null, hi: prices.length ? highest(prices) : null, sheets: x.sheets || (layout && layout.sheets) || [], photo: layout && layout.photo, building: layout && layout.building, mark: layout && layout.marks && layout.marks[x.bua] };
+      }).sort((a, b) => (a.x.bua || 0) - (b.x.bua || 0) || a.lo - b.lo);
+      return { ...t, options, lo: summaryOf(options).lo };
+    });
+  }
+  // Starting price, sizes and bedrooms across some of a home type's options
+  function summaryOf(options) {
+    const ps = options.map((o) => o.lo).filter(Boolean);
+    const sizes = options.map((o) => o.x.bua).filter(Boolean);
+    const beds = options.map((o) => o.x.beds).filter(Boolean);
+    return { lo: ps.length ? lowest(ps) : null,
+      size: sizes.length ? range(lowest(sizes), highest(sizes), (n) => nf.format(Math.round(n)), "m²") : options[0].x.size || "",
+      beds: beds.length ? `${lowest(beds)}${highest(beds) > lowest(beds) ? `–${highest(beds)}` : ""} bed` : "" };
+  }
+
+  // Budget control, shared by the project pages and the home page finder: a slider over the total price
+  // or over one quarterly payment. The last stop is "any budget".
+  const BUDGETS = {
+    price: [8.5, 10, 12, 15, 18, 20, 22, 25, 30, 35, 40, 50, 60, 75, 100, 125, 150, 200].map((n) => n * 1e6),
+    quarter: [200, 250, 300, 350, 400, 500, 600, 750, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000, 7500].map((n) => n * 1e3),
+  };
+  const BASES = [["price", "Total price"], ["quarter", "Every 3 months"]];
+  const budgetWords = (f) => (!f.max ? "" : f.basis === "quarter" ? `up to ${short(f.max)} EGP every 3 months` : `up to ${short(f.max)} EGP`);
+  const budgetQuery = (f) => (!f.max ? "" : f.basis === "quarter" ? `&quarter=${f.max / 1e3}` : `&max=${f.max / 1e6}`);
+  const fitsBudget = (x, f) => !f.max || (f.basis === "quarter" ? x.q && x.q.each <= f.max : x.lo && x.lo <= f.max);
+
+  // The smallest quarterly instalment a price can have, and the plan that gives it. Cash and yearly plans have none.
+  function quarterOf(ctx, price, planId) {
+    const ph = ctx.planById[planId];
+    let best = null;
+    if (price && ph) ph.plans.forEach((pl, i) => {
+      if (pl.cashOnly || pl.annual || !pl.installments) return;
+      const { each } = schedule(price, pl);
+      if (!best || each < best.each) best = { each, i };
+    });
+    return best;
+  }
+
+  // list: [{ lo, q }]; f: { basis, max }, changed in place
+  function mountBudget(el, list, f, onInput, onDone) {
+    const values = { price: list.map((x) => x.lo).filter(Boolean), quarter: list.map((x) => x.q && x.q.each).filter(Boolean) };
+    const steps = Object.fromEntries(BASES.map(([b]) => [b, values[b].length ? BUDGETS[b].filter((n) => n >= lowest(values[b]) && n < highest(values[b])) : []]));
+    const bases = BASES.filter(([b]) => steps[b].length > 1);
+    if (!bases.some(([b]) => b === f.basis)) f.basis = bases.length ? bases[0][0] : "price";
+    if (!steps[f.basis].includes(f.max)) f.max = null;
+    if (!bases.length) { el.hidden = true; return { reset() {} }; }
+    const text = (i) => { const s = steps[f.basis]; return i >= s.length ? "Any budget" : `Up to ${short(s[i])} EGP`; };
+    el.innerHTML = `<div class="hfilter__set hfilter__set--budget">
+      <p><span>Budget</span> <output data-budget-out></output></p>
+      ${bases.length > 1 ? `<div class="basis" role="group" aria-label="Budget by">${bases.map(([b, label]) => `<button type="button" data-basis="${b}">${label}</button>`).join("")}</div>` : ""}
+      <input type="range" min="0" step="1" aria-label="Highest amount" data-budget></div>`;
+    const r = $("[data-budget]", el);
+    const paint = () => {
+      const s = steps[f.basis];
+      const i = Number(r.value);
+      $("[data-budget-out]", el).textContent = text(i);
+      r.setAttribute("aria-valuetext", text(i));
+      r.style.setProperty("--at", `${(i / s.length) * 100}%`);
+    };
+    const show = () => {
+      const s = steps[f.basis];
+      r.max = s.length;
+      r.value = f.max ? s.indexOf(f.max) : s.length;
+      $$("[data-basis]", el).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.basis === f.basis)));
+      paint();
+    };
+    r.addEventListener("input", () => { const s = steps[f.basis]; f.max = s[Number(r.value)] || null; paint(); onInput(); });
+    r.addEventListener("change", onDone);
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-basis]");
+      if (!b || b.dataset.basis === f.basis) return;
+      f.basis = b.dataset.basis; f.max = null;
+      show(); onInput(); onDone();
+    });
+    show();
+    return { reset() { f.max = null; show(); } };
+  }
+
+  const ordinal = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+  const floorName = (f) => (!f ? "" : /^(ground|first|second|third|fourth|fifth|loft)$/i.test(f) ? `${f} floor` : f.replace(/^Ground\/first$/i, "Ground and first floor").replace(/^Second\/third$/i, "Second and third floor"));
+
+  function paymentRows(ctx, o, pl, dest) {
+    const sum = (pct) => range((o.lo * pct) / 100, (o.hi * pct) / 100, egp, "EGP");
+    const rows = [];
+    if (pl.cashOnly) rows.push(["Paid in full", "cash contract", sum(100)]);
+    else {
+      const s = schedule(100, pl);
+      if (pl.down[0]) rows.push(["Down payment", `${pl.down[0]}%, at signing`, sum(pl.down[0])]);
+      if (pl.down[1]) rows.push(["Second payment", `${pl.down[1]}%, after 3 months`, sum(pl.down[1])]);
+      if (pl.installments) {
+        const first = pl.down[1] && ctx.homes.firstInstallmentMonths[o.x.project || "newkairo"];
+        rows.push([`${pl.installments} ${pl.annual ? "yearly" : "quarterly"} instalments`, `over ${pl.years} years${first ? `, the first ${first} months after contract` : ""}`, `${sum(s.each)} each`, true]);
+      }
+      if (pl.atDelivery) rows.push(["On delivery", `${pl.atDelivery}%`, sum(pl.atDelivery)]);
+    }
+    const pct = ctx.homes.phaseMaintenance[o.x.phase] || (dest && dest.maintenance && dest.maintenance.pct);
+    if (pct) rows.push(["Maintenance", `${pct}%, ${dest.maintenance.due}`, sum(pct)]);
+    if (pl.cash) rows.push(["Or pay in cash", `${pl.cash}% off the price`, sum(100 - pl.cash)]);
+    return rows;
+  }
+
+  function mountHomes(el, ctx, p, { full, picFor, place }) {
+    const types = homeTypes(ctx, p).sort((a, b) => (a.lo || 0) - (b.lo || 0));
+    const every = types.flatMap((t) => t.options.map((o) => ({ t, o, beds: o.x.beds || null, kind: t.kind || null, lo: o.lo, q: quarterOf(ctx, o.lo, o.x.plan) })));
+    const f = { beds: null, kind: null, basis: "price", max: null };
+    const bedsOk = (x, n) => !n || (n === 5 ? x.beds >= 5 : x.beds === n);
+    const match = (x, g) => bedsOk(x, g.beds) && (!g.kind || x.kind === g.kind) && fitsBudget(x, g);
+    const bedList = BEDS.filter((q) => every.some((x) => bedsOk(x, q.n)));
+    const kindList = ORDER.map((id) => KINDS.find((k) => k.id === id)).filter((k) => every.some((x) => x.kind === k.id));
+    let shown = types, cur = types[0], opts = cur ? cur.options : [], opt = 0, sheet = 0, planIdx = 0;
+
+    // A shortlist carried over from the home page: /ivy/?beds=3&max=25
+    const q = new URLSearchParams(location.search);
+    if (bedList.some((x) => x.n === Number(q.get("beds")))) f.beds = Number(q.get("beds"));
+    if (kindList.some((k) => k.id === q.get("kind"))) f.kind = q.get("kind");
+    if (q.get("quarter")) { f.basis = "quarter"; f.max = Number(q.get("quarter")) * 1e3; } else if (q.get("max")) f.max = Number(q.get("max")) * 1e6;
+
+    el.innerHTML = `
+      ${every.length > 1 ? `<div class="hfilter" role="group" aria-label="Find your home">
+        ${bedList.length > 1 ? `<div class="hfilter__set"><p>Bedrooms</p><div class="hfilter__chips">${bedList.map((x) => `<button type="button" class="hchip hchip--num" aria-pressed="false" data-f-beds="${x.n}" aria-label="${esc(x.label)}">${x.n === 5 ? "5+" : x.n}</button>`).join("")}</div></div>` : ""}
+        ${kindList.length > 1 ? `<div class="hfilter__set"><p>Home type</p><div class="hfilter__chips">${kindList.map((k) => `<button type="button" class="hchip" aria-pressed="false" data-f-kind="${k.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${k.icon}</svg>${esc(k.label)}</button>`).join("")}</div></div>` : ""}
+        <div class="hfilter__budget" data-h-budget></div>
+        <div class="hfilter__foot"><p data-h-count aria-live="polite"></p><button type="button" class="hfilter__clear" data-f-clear hidden>Clear filters</button></div>
+      </div>` : ""}
+      <div class="homes homes--picker">
+        <div class="homes__pick">
+          <p class="homes__band"><strong>Choose a home</strong> to see its plan, price and payments</p>
+          <div class="homes__list homes__list--types" data-h-list></div>
+        </div>
+        <div class="homes__plan" data-h-card aria-live="polite"></div>
+      </div>`;
+    const card = $("[data-h-card]", el);
+    const budgetEl = $("[data-h-budget]", el);
+    const budget = budgetEl ? mountBudget(budgetEl, every, f, () => filter(), () => track("Homes filtered", { project: p.id, by: f.basis === "quarter" ? "quarterly payment" : "budget" })) : { reset() {} };
+    const keyOf = (o) => homeKey(p, cur, o);
+
+    function draw() {
+      const t = cur, o = opts[opt], x = o.x;
+      const ph = x.plan && ctx.planById[x.plan];
+      const pl = ph && ph.plans[planIdx];
+      const sh = o.sheets[sheet];
+      const pic = !sh && picFor && picFor(t.name);
+      const floor = floorName(x.floor);
+      const sizeText = x.bua ? `${nf.format(x.bua)} m²` : x.size || "";
+      const rowsOf = [...new Set(o.us.map((q) => Number((/^(\d+)(?:st|nd|rd|th) Row/i.exec(q.view || "") || [])[1])).filter(Boolean))];
+      const land = o.us.map((q) => q.land).filter(Boolean);
+      const open = o.us.filter((q) => q.status === "available" || q.status === "ready").length;
+      const facts = [
+        x.beds && ["Bedrooms", x.beds], sizeText && ["Built-up area", sizeText], land.length && ["Land", range(lowest(land), highest(land), (n) => nf.format(Math.round(n)), "m²")],
+        floor && ["Floor", floor], o.building && ["Building", o.building.replace("Building ", "")], o.mark && ["On the plan", o.mark],
+        rowsOf.length && ["Row", lowest(rowsOf) === highest(rowsOf) ? ordinal(rowsOf[0]) : `${ordinal(lowest(rowsOf))} to ${ordinal(highest(rowsOf))}`],
+        x.finishing && ["Finishing", x.finishing], pl && pl.delivery && ["Delivery", `${pl.delivery} months`],
+      ].filter(Boolean);
+      const stand = p.eoi ? p.eoi.note : x.checked ? `${x.sheet && !open ? `On hold on our ${longDate(x.sheet)} sheet. ` : ""}Price listed on ${longDate(x.checked)}.`
+        : x.sheet ? `From our ${longDate(x.sheet)} sheet. Ask us if it is still available.` : "";
+      const optLabel = (q) => [q.x.code, q.x.bua ? `${nf.format(q.x.bua)} m²` : q.x.size, floorName(q.x.floor), new Set(t.options.map((z) => z.x.beds)).size > 1 && q.x.beds ? `${q.x.beds} bed` : ""].filter(Boolean).join(" · ");
+      const ask = `Hello, I'm looking at ${t.name} at ${full}${sizeText ? `, ${optLabel(o)}` : ""}. ${p.eoi ? "Please tell me how to place an EOI for Block 3 or 4." : "Please send me the available units and the final price."}`;
+
+      card.innerHTML = `
+        <article class="plan-card">
+          <div class="plan-card__head">
+            <h3 class="plan-card__title">${esc(t.name)}</h3>
+            <p class="plan-card__meta">${esc(place || full)}</p>
+          </div>
+          ${opts.length > 1 ? `<div class="home-opts" role="group" aria-label="Size and floor">${opts.map((q, i) => `<button type="button" aria-pressed="${i === opt}" data-opt="${i}">${esc(optLabel(q))}</button>`).join("")}</div>` : ""}
+          ${o.photo ? `<button class="home-photo" type="button" data-zoom="${esc(u(o.photo.src))}" data-caption="${esc(o.photo.caption || t.name)}" aria-label="View a larger picture: ${esc(o.photo.caption || t.name)}"><img src="${esc(u(o.photo.src))}" alt="${esc(o.photo.caption || t.name)}, project render" width="${o.photo.w}" height="${o.photo.h}"></button>` : ""}
+          <p class="home-price">${o.lo ? `<b>${p.eoi ? "Guide price " : x.from ? "From " : ""}${range(o.lo, o.hi, egp, "")}</b> EGP` : "<b>Price on request</b>"}${stand ? `<small>${esc(stand)}</small>` : ""}</p>
+          <div class="home-keep">
+            <button type="button" data-keep aria-pressed="false"></button>
+            <button type="button" data-share>${SHARE_ICON} Share</button>
+          </div>
+          <div class="plan-card__body">
+            <div class="home-plan">
+              ${o.sheets.length > 1 ? `<div class="home-tabs" role="group" aria-label="Floor plan">${o.sheets.map((q, i) => `<button type="button" aria-pressed="${i === sheet}" data-sheet="${i}">${esc(q.label)}</button>`).join("")}</div>` : ""}
+              ${sh ? `<button class="plan-card__img" type="button" data-zoom="${esc(u(sh.src))}" data-caption="${esc(`${t.name}, ${sh.label.toLowerCase()}`)}" aria-label="Enlarge the floor plan"><img src="${esc(u(sh.src))}" alt="Floor plan: ${esc(t.name)}, ${esc(sh.label.toLowerCase())}"${sh.w ? ` width="${sh.w}" height="${sh.h}"` : ""}></button>
+                <p class="home-note">${esc(sh.label)}. Tap to enlarge.</p>`
+              : pic ? `<button class="plan-card__img plan-card__img--photo" type="button" data-zoom="${esc(u(pic.src))}.jpg" data-caption="${esc(pic.caption || full)}" aria-label="View a larger picture: ${esc(pic.caption || full)}">${picture(pic.src, pic.caption || full, "(min-width: 960px) 30vw, 100vw")}${p.illustrative ? "<span>Illustrative image</span>" : pic.caption ? `<span>${esc(pic.caption)}</span>` : ""}</button>` : ""}
+              ${sh ? "" : `<p class="home-note">We send the floor plan for this home on WhatsApp.</p>`}
+            </div>
+            <div>
+              ${facts.length ? `<dl class="home-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+              ${sh && sh.rooms ? sh.rooms.map(([floorLabel, rs]) => `<details class="home-rooms"${sh.rooms.length === 1 ? " open" : ""}><summary>${esc(floorLabel)} <span>room sizes in metres</span></summary><ul>${rs.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join("")}</ul></details>`).join("") : ""}
+            </div>
+          </div>
+          ${pl && o.lo ? `<section class="home-pay" aria-label="Payment plan">
+            <h4>Payment plan <span>${esc(planLabel(pl))}</span></h4>
+            ${ph.plans.length > 1 ? `<div class="home-tabs" role="group" aria-label="Payment plan">${ph.plans.map((q, i) => `<button type="button" aria-pressed="${i === planIdx}" data-payplan="${i}">${esc(planLabel(q))}</button>`).join("")}</div>` : ""}
+            <table><tbody>${paymentRows(ctx, o, pl, ph.destination).map(([a, b, c, key]) => `<tr${key ? ' class="is-key"' : ""}><th scope="row">${esc(a)}<small>${esc(b)}</small></th><td>${esc(c)}</td></tr>`).join("")}</tbody></table>
+            <p class="home-note">A guide, not an offer. The final price and payments depend on the exact unit and are confirmed when you reserve. Drawings are not to scale.</p>
+          </section>` : ""}
+          <div class="plan-card__actions">
+            <a class="btn btn--red btn--small" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
+            <a class="btn btn--dark btn--small" href="${wa(ask)}" target="_blank" rel="noopener">${WA_ICON} Ask about this home</a>
+          </div>
+        </article>`;
+      paintKeep();
+    }
+    function paintKeep() {
+      const b = $("[data-keep]", card);
+      if (!b) return;
+      const on = ctx.shelf.has(keyOf(opts[opt]));
+      b.setAttribute("aria-pressed", String(on));
+      b.innerHTML = `${HEART_ICON} ${on ? "Saved to compare" : "Save and compare"}`;
+    }
+    ctx.shelf.onChange(paintKeep);
+    // Redraw the list for the chosen bedrooms, kind and budget, keeping the open home when it still fits
+    function filter() {
+      const fits = every.filter((x) => match(x, f));
+      const keep = (t) => fits.filter((x) => x.t === t).map((x) => x.o);
+      shown = types.filter((t) => keep(t).length);
+      const groups = [...ORDER, null].map((id) => ({ label: id ? KINDS.find((k) => k.id === id).label : "Other homes", list: shown.filter((t) => (t.kind || null) === id) })).filter((g) => g.list.length);
+      // With a quarterly budget the list shows the instalment instead of the price
+      const quarterly = f.basis === "quarter" && ((t) => { const qs = fits.filter((x) => x.t === t && x.q).map((x) => x.q.each); return qs.length ? lowest(qs) : null; });
+      $("[data-h-list]", el).innerHTML = groups.map((g) => `
+        <h4 class="homes__group">${esc(g.label)}</h4>
+        <ul>${g.list.map((t) => {
+          const s = summaryOf(keep(t));
+          return `<li><button type="button" aria-pressed="false" data-type="${types.indexOf(t)}">
+            <span class="homes__code">${esc(t.name)}</span>
+            <span class="homes__count">${quarterly && quarterly(t) ? `<b>${short(quarterly(t))}</b> / 3 months` : s.lo ? `from ${short(s.lo)}` : "on request"}</span>
+            <span class="homes__size">${esc([/bedroom/i.test(t.name) ? "" : s.beds, s.size].filter(Boolean).join(" · "))}</span>
+          </button></li>`;
+        }).join("")}</ul>`).join("");
+      $$("[data-f-beds]", el).forEach((b) => { const n = Number(b.dataset.fBeds); b.setAttribute("aria-pressed", String(f.beds === n)); b.disabled = f.beds !== n && !every.some((x) => match(x, { ...f, beds: n })); });
+      $$("[data-f-kind]", el).forEach((b) => { const k = b.dataset.fKind; b.setAttribute("aria-pressed", String(f.kind === k)); b.disabled = f.kind !== k && !every.some((x) => match(x, { ...f, kind: k })); });
+      const any = f.beds || f.kind || f.max;
+      const count = $("[data-h-count]", el);
+      if (count) {
+        count.textContent = fits.length ? `${fits.length} ${fits.length === 1 ? "home" : "homes"} to compare${any ? "" : ", by size and floor"}` : "No home here matches all three choices";
+        $("[data-f-clear]", el).hidden = !any;
+      }
+      if (!shown.length) {
+        const others = every.filter((x) => x.lo && match(x, { ...f, max: null }));
+        const by = f.basis === "quarter" ? others.filter((x) => x.q).map((x) => x.q.each) : others.map((x) => x.lo);
+        const near = by.length ? lowest(by) : null;
+        card.innerHTML = `<div class="home-none"><h3>Nothing within this budget here</h3><p>${near ? `The closest match at ${esc(full)} starts from ${egp(near)} EGP${f.basis === "quarter" ? " every 3 months" : ""}.` : `Try fewer choices, or ask us to look across every project.`}</p>
+          <a class="btn btn--red btn--small" href="${wa(`Hello, I'm looking for a home at ${full}${f.beds ? ` with ${f.beds}${f.beds === 5 ? " or more" : ""} bedrooms` : ""}${f.max ? `, ${budgetWords(f)}` : ""}. What do you suggest?`)}" target="_blank" rel="noopener">${WA_ICON} Ask for a match</a></div>`;
+        return;
+      }
+      pick(shown.includes(cur) ? cur : groups[0].list[0]);
+    }
+    function pick(t, byUser) {
+      const was = cur === t && opts[opt];
+      cur = t;
+      opts = every.filter((x) => x.t === t && match(x, f)).map((x) => x.o);
+      opt = Math.max(0, opts.indexOf(was)); sheet = 0;
+      const best = f.basis === "quarter" && every.find((x) => x.o === opts[opt]).q;
+      planIdx = best ? best.i : 0;
+      $$("[data-type]", el).forEach((b) => b.setAttribute("aria-pressed", String(types[b.dataset.type] === t)));
+      draw();
+      if (!byUser) return;
+      track("Home type viewed", { project: p.id, home: t.name });
+      if (window.matchMedia("(max-width: 960px)").matches) window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - masthead.offsetHeight - 8, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const d = b.dataset;
+      const redraw = (sel) => { draw(); const n = $(sel, card); if (n) n.focus({ preventScroll: true }); };
+      if (d.fBeds !== undefined) { f.beds = f.beds === Number(d.fBeds) ? null : Number(d.fBeds); filter(); track("Homes filtered", { project: p.id, by: "bedrooms" }); }
+      else if (d.fKind !== undefined) { f.kind = f.kind === d.fKind ? null : d.fKind; filter(); track("Homes filtered", { project: p.id, by: "type" }); }
+      else if (d.fClear !== undefined) { f.beds = f.kind = null; budget.reset(); filter(); }
+      else if (d.type !== undefined) pick(types[Number(d.type)], true);
+      else if (d.opt !== undefined) { opt = Number(d.opt); sheet = 0; redraw(`[data-opt="${opt}"]`); }
+      else if (d.sheet !== undefined) { sheet = Number(d.sheet); redraw(`[data-sheet="${sheet}"]`); }
+      else if (d.payplan !== undefined) { planIdx = Number(d.payplan); redraw(`[data-payplan="${planIdx}"]`); }
+      else if (d.keep !== undefined) { if (ctx.shelf.toggle(keyOf(opts[opt]), planIdx)) track("Home saved", { project: p.id, home: cur.name }); }
+      else if (d.share !== undefined) { const o = opts[opt]; shareLink(`${cur.name} at ${full}${o.lo ? `, ${o.x.from ? "from " : ""}${range(o.lo, o.hi, egp, "EGP")}` : ""}`, homeUrl(p, keyOf(o))); track("Home shared", { project: p.id, home: cur.name }); }
+      else if (d.zoom) openLightbox([{ src: d.zoom, caption: `${d.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
+    });
+    if (types.length) filter();
+    // A home opened from a shared link: /ivy/?home=...
+    const want = q.get("home") && every.find((x) => homeKey(p, x.t, x.o) === q.get("home"));
+    if (want) { f.beds = f.kind = null; budget.reset(); filter(); pick(want.t); opt = opts.indexOf(want.o); draw(); }
+    if (want || f.beds || f.kind || f.max) { const tab = $("#pt-homes") || $("#kt-homes"); if (tab) tab.click(); }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Saved homes: keep them, compare them side by side, send them on      */
+  /* ------------------------------------------------------------------ */
+  const HEART_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.4.5.4-.5a4.9 4.9 0 0 1 7 7z"/></svg>';
+  const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12.5V20h14v-7.5"/></svg>';
+  const MAX_SAVED = 6;
+  const homeKey = (p, t, o) => [p.id, t.name, o.key].join("~");
+  const homeUrl = (p, key) => `${location.origin}${BASE}/${p.slug}/?home=${encodeURIComponent(key)}#${p.id === "krypton" ? "krypton" : "project"}`;
+  function shareLink(text, url) {
+    if (navigator.share) navigator.share({ title: text, text, url }).catch(() => {});
+    else window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener");
+  }
+
+  function initShelf(ctx) {
+    const KEY = "gme.homes";
+    const typesById = new Map();
+    const find = (key) => {
+      const p = ctx.portfolio.projects.find((x) => x.id === key.split("~")[0]);
+      if (!p) return null;
+      if (!typesById.has(p.id)) typesById.set(p.id, homeTypes(ctx, p));
+      for (const t of typesById.get(p.id)) for (const o of t.options) if (homeKey(p, t, o) === key) return { p, t, o };
+      return null;
+    };
+    const resolve = (list) => list.filter((x) => x && typeof x.k === "string").map((x) => ({ ...x, home: find(x.k) })).filter((x) => x.home);
+    const strip = (list) => list.map(({ k, plan }) => ({ k, plan }));
+    const stored = store.get(KEY);
+    let mine = strip(resolve(Array.isArray(stored) ? stored : []));
+    const watchers = [];
+
+    const tray = document.createElement("button");
+    tray.type = "button";
+    tray.className = "shelf-tray";
+    tray.hidden = true;
+    const say = document.createElement("p");
+    say.className = "sr-only";
+    say.setAttribute("role", "status");
+    const dlg = document.createElement("dialog");
+    dlg.className = "shelf";
+    dlg.setAttribute("aria-label", "Your saved homes");
+    document.body.append(tray, say, dlg);
+
+    let shared = null; // homes from someone else's link, until the visitor keeps them
+    const save = () => { store.set(KEY, mine); changed(); };
+    function changed() {
+      tray.hidden = !mine.length;
+      tray.innerHTML = `${HEART_ICON}<span>${mine.length > 1 ? "Compare homes" : "Saved homes"}</span><b>${mine.length}</b>`;
+      watchers.forEach((w) => w());
+    }
+    ctx.shelf = {
+      has: (key) => mine.some((x) => x.k === key),
+      onChange: (w) => watchers.push(w),
+      toggle(key, plan) {
+        if (ctx.shelf.has(key)) { mine = mine.filter((x) => x.k !== key); say.textContent = "Home removed"; save(); return false; }
+        if (mine.length >= MAX_SAVED) { open(null, `You can save up to ${MAX_SAVED} homes. Remove one to add another.`); return false; }
+        mine.push({ k: key, plan: plan || 0 });
+        say.textContent = `Home saved. ${mine.length} of ${MAX_SAVED}`;
+        save();
+        return true;
+      },
+    };
+
+    // What one column shows, for the home and its chosen plan
+    function column(item) {
+      const { p, t, o } = item.home;
+      const x = o.x;
+      const ph = ctx.planById[x.plan];
+      const plans = (ph && ph.plans) || [];
+      const pl = plans[item.plan] || plans[0];
+      const bua = x.bua || parseFloat(String(x.size || "").replace(/,/g, "")) || null;
+      const pays = pl && o.lo ? paymentRows(ctx, o, pl, ph.destination) : [];
+      const pay = (test) => { const r = pays.find(([a]) => test.test(a)); return r ? { text: r[2].replace(/ each$/, ""), note: r[1] } : null; };
+      const land = o.us.map((q) => q.land).filter(Boolean);
+      const inst = pl && !pl.cashOnly && pl.installments && o.lo ? schedule(o.lo, pl).each : null;
+      return {
+        price: o.lo ? { text: `${x.from ? "From " : ""}${range(o.lo, o.hi, egp, "EGP")}`, note: p.eoi ? "Guide price. EOIs open for Blocks 3 and 4" : "", n: o.lo } : { text: "On request" },
+        beds: x.beds ? { text: String(x.beds) } : null,
+        size: bua ? { text: `${nf.format(bua)} m²` } : null,
+        perM: o.lo && bua ? { text: `${egp(o.lo / bua)} EGP`, n: o.lo / bua } : null,
+        land: land.length ? { text: range(lowest(land), highest(land), (n) => nf.format(Math.round(n)), "m²") } : null,
+        floor: x.floor ? { text: floorName(x.floor) } : null,
+        finish: x.finishing ? { text: x.finishing } : null,
+        delivery: pl && pl.delivery ? { text: `${pl.delivery} months`, n: pl.delivery } : null,
+        plan: pl ? { html: plans.length > 1 ? `<select data-plan="${esc(item.k)}" aria-label="Payment plan for ${esc(t.name)}">${plans.map((q, i) => `<option value="${i}"${q === pl ? " selected" : ""}>${esc(planLabel(q))}</option>`).join("")}</select>` : esc(planLabel(pl)) } : null,
+        down: pay(/^Down payment$|^Paid in full$/),
+        second: pay(/^Second payment$/),
+        quarter: inst ? { ...pay(/instalments$/), note: `${pl.installments} payments${pl.annual ? ", once a year" : ""}`, n: pl.annual ? null : inst } : null,
+        handover: pay(/^On delivery$/),
+        care: pay(/^Maintenance$/),
+        cash: pay(/^Or pay in cash$/),
+      };
+    }
+    const ROWS = [["price", "Price"], ["beds", "Bedrooms"], ["size", "Built-up area"], ["perM", "Price per m²"], ["land", "Land"], ["floor", "Floor"], ["finish", "Finishing"], ["delivery", "Delivery"], ["plan", "Payment plan"], ["down", "Down payment"], ["second", "Second payment"], ["quarter", "Every 3 months"], ["handover", "On delivery"], ["care", "Maintenance"], ["cash", "Cash price"]];
+
+    function draw(note) {
+      const list = resolve(shared || mine);
+      const cols = list.map(column);
+      const rows = ROWS.filter(([id]) => cols.some((c) => c[id]));
+      const best = (id) => {
+        if (!["price", "perM", "quarter", "delivery"].includes(id) || list.length < 2) return null;
+        const ns = cols.map((c) => c[id] && c[id].n).filter(Boolean);
+        return ns.length > 1 && lowest(ns) < highest(ns) ? lowest(ns) : null;
+      };
+      const label = (id) => (id === "delivery" ? "Soonest" : "Lowest");
+      const names = list.map(({ home: { p, t, o } }) => `${t.name}, ${p.name}${o.lo ? `, ${short(o.lo)} EGP` : ""}`);
+      dlg.innerHTML = `<div class="shelf__body">
+        <div class="shelf__head">
+          <div><h2>${shared ? "Homes shared with you" : list.length > 1 ? "Your homes, side by side" : "Your saved homes"}</h2>
+            <p>${note ? `<strong>${esc(note)}</strong>` : list.length > 1 ? "Prices and payments for each home, in the same order." : list.length ? "Save a second home to see the two side by side." : "Nothing saved yet. Open a project and tap Save and compare on the homes you like."}</p></div>
+          <button type="button" class="shelf__close" data-shelf-close>Close</button>
+        </div>
+        ${list.length ? `<div class="shelf__scroll" tabindex="0" role="region" aria-label="Comparison"><table style="--n:${list.length}">
+          <thead><tr><td></td>${list.map(({ k, home: { p, t, o } }) => {
+            const img = o.photo ? u(o.photo.src) : (p.image || p.heroImage) ? `${u(p.image || p.heroImage)}-sm.jpg` : "";
+            return `<th scope="col"><a class="shelf__img" href="${esc(homeUrl(p, k))}" tabindex="-1" aria-hidden="true" style="--c:${esc((p.theme && p.theme.dark) || "#421115")}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}</a>
+              <a class="shelf__name" href="${esc(homeUrl(p, k))}">${esc(t.name)}</a><span>${esc(p.parent ? `${p.name}, ${p.parent}` : p.name)}</span>
+              ${shared ? "" : `<button type="button" data-drop="${esc(k)}" aria-label="Remove ${esc(t.name)}, ${esc(p.name)}">Remove</button>`}</th>`;
+          }).join("")}</tr></thead>
+          <tbody>${rows.map(([id, name]) => { const b = best(id); return `<tr><th scope="row">${name}</th>${cols.map((c) => { const v = c[id]; return `<td>${v ? `${v.html || esc(v.text)}${v.note ? `<small>${esc(v.note)}</small>` : ""}${b && v.n === b ? `<em>${label(id)}</em>` : ""}` : `<span class="shelf__none">${id === "second" ? "None" : "Not listed"}</span>`}</td>`; }).join("")}</tr>`; }).join("")}</tbody>
+        </table></div>
+        <p class="home-note">A guide, not an offer. The final price and payments depend on the exact unit and are confirmed when you reserve.</p>` : ""}
+        <div class="shelf__actions">${list.length ? `
+          ${shared ? '<button type="button" class="btn btn--dark btn--small" data-shelf-keep>Save these homes</button>' : ""}
+          <a class="btn ${shared ? "btn--line" : "btn--dark"} btn--small" href="${wa(`Hello, I'm comparing these homes:\n${names.map((n) => `- ${n}`).join("\n")}\nWhich is available, and what do you recommend?`)}" target="_blank" rel="noopener">${WA_ICON} Ask about these homes</a>
+          ${shared ? "" : `<button type="button" class="btn btn--line btn--small" data-shelf-share>${SHARE_ICON} Send to family</button>
+          <button type="button" class="btn btn--line btn--small" data-shelf-copy>Copy link</button>`}` : ""}
+          <a class="shelf__more" href="/#payments" data-shelf-close>Find another home</a>
+        </div>
+      </div>`;
+    }
+    const linkTo = () => `${location.origin}${BASE}/?${mine.map((x) => `h=${encodeURIComponent(x.plan ? `${x.k}~~${x.plan}` : x.k)}`).join("&")}`;
+    function open(from, note) { shared = from; draw(note); if (!dlg.open) dlg.showModal(); }
+    tray.addEventListener("click", () => { open(null); track("Homes compared", { count: mine.length }); });
+    dlg.addEventListener("close", () => { shared = null; });
+    dlg.addEventListener("change", (e) => {
+      const s = e.target.closest("[data-plan]");
+      if (!s) return;
+      const key = s.dataset.plan;
+      (shared || mine).find((x) => x.k === key).plan = Number(s.value);
+      if (!shared) store.set(KEY, mine);
+      const left = $(".shelf__scroll", dlg).scrollLeft;
+      draw();
+      $(".shelf__scroll", dlg).scrollLeft = left;
+      $$("[data-plan]", dlg).find((x) => x.dataset.plan === key).focus({ preventScroll: true });
+    });
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg || e.target.closest("[data-shelf-close]")) return dlg.close();
+      const drop = e.target.closest("[data-drop]");
+      if (drop) { mine = mine.filter((x) => x.k !== drop.dataset.drop); save(); draw(); $("[data-shelf-close]", dlg).focus(); return; }
+      if (e.target.closest("[data-shelf-keep]")) {
+        const add = strip(shared).filter((x) => !ctx.shelf.has(x.k));
+        const room = MAX_SAVED - mine.length;
+        mine = [...mine, ...add.slice(0, room)];
+        shared = null; save();
+        draw(add.length > room ? `You can save up to ${MAX_SAVED} homes. Remove one to add another.` : "");
+        return;
+      }
+      if (e.target.closest("[data-shelf-share]")) { shareLink("Homes I'm comparing at G Developments", linkTo()); track("Comparison shared", { count: mine.length }); return; }
+      const copy = e.target.closest("[data-shelf-copy]");
+      if (copy) navigator.clipboard.writeText(linkTo()).then(() => { copy.textContent = "Link copied"; }, () => { copy.textContent = "Could not copy"; });
+    });
+    changed();
+    // A list someone sent: /?h=...&h=...
+    const sent = resolve(new URLSearchParams(location.search).getAll("h").slice(0, MAX_SAVED).map((v) => { const [k, plan] = v.split("~~"); return { k, plan: Number(plan) || 0 }; }));
+    if (sent.length) open(strip(sent));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Launching soon                                                      */
+  /* ------------------------------------------------------------------ */
+  function launchWhen(l) {
+    if (l.open) return { label: l.open, left: "" };
+    if (!l.date) return { label: "Date to be announced", past: false };
+    const cairo = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+    const days = Math.round((Date.parse(l.date) - Date.parse(cairo)) / 864e5);
+    if (days < 0) return { label: "Now released", past: true };
+    return { label: `Launching ${longDate(l.date)}`, left: days === 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`, past: false };
+  }
+  function renderLaunches(ctx) {
+    const askFor = (l) => `I'd like to hear first about ${l.name}. Please send me the prices, the payment plan and how to reserve.`;
+    const host = $("[data-launches]");
+    if (host && ctx.launches.length) {
+      host.closest("section").hidden = false;
+      host.innerHTML = ctx.launches.map((l) => {
+        const w = launchWhen(l);
+        return `<article class="launch">
+          <div class="launch__img">${picture(l.image, "", "(min-width: 960px) 45vw, 100vw")}${w.left ? `<b>${w.left}</b>` : ""}</div>
+          <div class="launch__body">
+            <p class="launch__when">${esc(w.label)}</p>
+            <h3>${esc(l.name)}</h3>
+            <p class="launch__place">${esc(l.place)}</p>
+            <p>${esc(l.line)}</p>
+            ${l.homes.some((h) => h[2]) ? `<dl class="home-facts">${l.homes.map(([n, m, price]) => `<div><dt>${esc(n)}<small>from ${m} m²</small></dt><dd>from ${egp(price)} EGP</dd></div>`).join("")}</dl>` : ""}
+            <p class="launch__terms">${esc(l.terms)}</p>
+            <details class="launch__ask"><summary class="btn btn--red btn--small">Register my interest</summary><form class="launch__form" data-launch="${esc(l.id)}" novalidate>
+              <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+              <label class="field"><span>Home you want</span><select name="home">${l.homes.map((h) => `<option>${esc(h[0])}</option>`).join("")}<option>Not sure yet</option></select></label>
+              <p class="enquiry__error" data-launch-error hidden>Add your name so we know who is writing.</p>
+              <button class="btn btn--red btn--small" type="submit">${WA_ICON} Open WhatsApp</button>
+              <p class="home-note">Opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+            </form></details>
+          </div>
+        </article>`;
+      }).join("");
+      host.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const l = ctx.launches.find((x) => x.id === form.dataset.launch);
+        const d = Object.fromEntries(new FormData(form));
+        const err = $("[data-launch-error]", form);
+        err.hidden = Boolean(d.name.trim());
+        if (!err.hidden) { form.elements.name.focus(); return; }
+        track("Launch interest", { launch: l.name, home: d.home });
+        window.open(wa(`Hello, this is ${d.name.trim()}. ${askFor(l)}\nHome: ${d.home}.`), "_blank", "noopener");
+      });
+    }
+    // On the launch's own project page: one line above the homes
+    const at = $("[data-p-homes]") || (PAGE !== "home" && $("[data-kr-homes]"));
+    const id = document.body.dataset.project || "krypton";
+    const l = at && ctx.launches.find((x) => x.project === id);
+    if (l) {
+      const w = launchWhen(l);
+      const strip = document.createElement("p");
+      strip.className = "launch-strip";
+      strip.innerHTML = `<span><strong>${esc(l.name)}</strong> ${esc(w.label)}</span><a href="${wa(`Hello, ${askFor(l)}`)}" target="_blank" rel="noopener">Hear about it first</a>`;
+      at.before(strip);
+    }
   }
 
   function renderProject(ctx) {
@@ -1138,7 +1656,7 @@
       const r = rows[i] || { name: full, from: null };
       $("[data-ph-band]", homesEl).innerHTML = r.from
         ? `<strong>${esc(r.name)}</strong> · From <strong>${egp(r.from)} EGP</strong>`
-        : `<strong>${esc(full)}</strong> · Units and prices on request`;
+        : `<strong>${esc(r.name)}</strong> · Units and prices on request`;
       $("[data-ph-list]", homesEl).innerHTML = `
         <li class="homes__figures"><dl class="facts facts--dark facts--key">${[
           r.from ? { label: "Starting price", num: short(r.from), unit: "EGP", note: r.name } : { label: "Starting price", text: "On request", note: "ask a salesperson" },
@@ -1147,7 +1665,7 @@
         <li class="homes__info"><strong>Released units &amp; holds</strong>
           Exact unit numbers, positions and today's released holds are shared directly by phone or WhatsApp.</li>
         <li class="homes__info homes__info--accent"><strong>Compare before you choose</strong>
-          Ask us to compare ${esc(r.name)} with the other homes at ${esc(full)} before you decide.</li>`;
+          ${rows.length ? `Ask us to compare ${esc(r.name)} with the other homes at ${esc(full)} before you decide.` : `Ask us to compare ${esc(full)} with the other G Developments projects before you decide.`}</li>`;
       const pic = picFor(r.name);
       const offer = r.from
         ? `From ${egp(r.from)} EGP${down ? `, with ${down} down` : ""}${years ? ` and up to ${years} years to pay` : ""}. Call us for the exact amount to reserve.`
@@ -1155,40 +1673,43 @@
       $("[data-ph-plan]", homesEl).innerHTML = `
         <article class="plan-card">
           <div class="plan-card__head">
-            <h3 class="plan-card__title">${esc(r.name)} <span>/</span> ${esc(p.name)}</h3>
+            <h3 class="plan-card__title">${rows.length ? `${esc(r.name)} <span>/</span> ` : ""}${esc(p.name)}</h3>
             <p class="plan-card__meta">${esc(p.place)}</p>
           </div>
           <div class="plan-card__body">
             ${pic ? `<button class="plan-card__img plan-card__img--photo" type="button" data-zoom="${esc(u(pic.src))}.jpg" data-caption="${esc(pic.caption || full)}" aria-label="View a larger picture: ${esc(pic.caption || full)}">${picture(pic.src, pic.caption || `${p.name}, ${p.place}`, "(min-width: 960px) 30vw, 100vw")}${p.illustrative ? "<span>Illustrative image</span>" : pic.caption ? `<span>${esc(pic.caption)}</span>` : ""}</button>` : ""}
             <div>
               <p class="plan-card__offer">${offer}</p>
-              <p class="plan-card__variants">We hold the full availability sheet for ${esc(full)}: exact units, positions and released holds.</p>
+              <p class="plan-card__variants">${rows.some((x) => x.from) ? `We hold the full availability sheet for ${esc(full)}: exact units, positions and released holds.` : `Homes at ${esc(full)} are offered on request. We will confirm what is available now.`}</p>
               <p class="plan-card__variants"><strong>Call or message now</strong> to receive the exact available unit numbers, the net cash price and the payment schedule.</p>
             </div>
           </div>
           <div class="plan-card__actions">
             <a class="btn btn--red btn--small" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-            <a class="btn btn--dark btn--small" href="${wa(`Hello Mahmoud, I'm looking at ${r.name} at ${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
+            <a class="btn btn--dark btn--small" href="${wa(`Hello, I'm looking at ${rows.length ? `${r.name} at ` : ""}${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener">${WA_ICON} Unlock Units on WhatsApp</a>
           </div>
         </article>`;
     }
 
-    homesEl.innerHTML = `
-      <div class="homes">
-        <div class="homes__pick">
-          ${rows.length > 1 ? `<div class="seg-scroll"><div class="seg" role="radiogroup" aria-label="Home type" data-ph-switch>${rows.map((r, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-home="${i}">${esc(r.name)}</button>`).join("")}</div></div>` : ""}
-          <p class="homes__band" data-ph-band></p>
-          <ul class="homes__list homes__list--info" data-ph-list></ul>
-        </div>
-        <div class="homes__plan" data-ph-plan aria-live="polite"></div>
-      </div>`;
-    const phSwitch = $("[data-ph-switch]", homesEl);
-    if (phSwitch) initSeg(phSwitch, (b) => showHome(Number(b.dataset.home)));
-    $("[data-ph-plan]", homesEl).addEventListener("click", (e) => {
-      const z = e.target.closest("[data-zoom]");
-      if (z) openLightbox([{ src: z.dataset.zoom, caption: `${z.dataset.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
-    });
-    showHome(0);
+    if (fromPrice(ctx, p)) mountHomes(homesEl, ctx, p, { full, picFor, place: p.place });
+    else {
+      homesEl.innerHTML = `
+        <div class="homes">
+          <div class="homes__pick">
+            ${rows.length > 1 ? `<div class="seg-scroll"><div class="seg" role="radiogroup" aria-label="Home type" data-ph-switch>${rows.map((r, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-home="${i}">${esc(r.name)}</button>`).join("")}</div></div>` : ""}
+            <p class="homes__band" data-ph-band></p>
+            <ul class="homes__list homes__list--info" data-ph-list></ul>
+          </div>
+          <div class="homes__plan" data-ph-plan aria-live="polite"></div>
+        </div>`;
+      const phSwitch = $("[data-ph-switch]", homesEl);
+      if (phSwitch) initSeg(phSwitch, (b) => showHome(Number(b.dataset.home)));
+      $("[data-ph-plan]", homesEl).addEventListener("click", (e) => {
+        const z = e.target.closest("[data-zoom]");
+        if (z) openLightbox([{ src: z.dataset.zoom, caption: `${z.dataset.caption || full}${p.illustrative ? " (illustrative image)" : ""}` }]);
+      });
+      showHome(0);
+    }
 
     // Payment, scoped to this project's phases
     const payRoot = $("#project [data-pay-root]");
@@ -1198,7 +1719,7 @@
     const galEl = $("[data-p-gallery]");
     if (galEl) {
       const items = gal.map((g) => ({ base: g.src, caption: g.caption ? `${g.caption}, ${p.name}` : p.name }));
-      if (p.heroImage && !gal.some((g) => g.src === p.heroImage)) items.unshift({ base: p.heroImage, caption: `${p.name}, ${p.place}` });
+      if (p.heroImage && !gal.some((g) => g.src === p.heroImage)) items.unshift({ base: p.heroImage, caption: p.illustrative ? `${p.name}, illustrative image` : `${p.name}, ${p.place}` });
       mountGallery(galEl, items);
     }
   }
@@ -1241,7 +1762,7 @@
       icon: '<path d="M12 3.5 4 15.5h16z"/><path d="M10 15.5v-4h4v4"/>' + waves(20) },
     { id: "loft", label: "Duplexes & lofts", one: "duplex or loft", test: /duplex|loft/i,
       icon: '<rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M6.5 17h3.5v-3.5h3.5V10h3.5V6.5"/>' },
-    { id: "villa", label: "Villas", one: "villa", test: /villa|stand ?alone|twin ?house|fairscape|single storey|attached/i,
+    { id: "villa", label: "Villas", one: "villa", test: /villa|stand ?alone|twin ?house|fairscape|estate|mansion|single storey|attached/i,
       icon: '<path d="M2.5 11 9 5.5l6.5 5.5"/><path d="M4.5 9.5V20h9V9.5M8 20v-4h2.5v4"/><path d="M18.5 20v-4.5"/><circle cx="18.5" cy="12" r="3"/><path d="M1.5 20h21"/>' },
     { id: "apartment", label: "Apartments", one: "apartment", test: /apartment/i,
       icon: '<path d="M5 21V4.5h10V21M15 9.5h4V21M3 21h18M8.5 8h3M8.5 11.5h3M8.5 15h3"/>' },
@@ -1295,26 +1816,32 @@
     const regionName = Object.fromEntries(ctx.portfolio.regions.map((r) => [r.id, r.name]));
     const all = ctx.portfolio.projects.map((p) => ({ p, homes: homesOf(ctx, p) })).filter((x) => x.homes.length);
 
+    all.forEach((x) => x.homes.forEach((y) => { y.lo = y.price; y.q = quarterOf(ctx, y.price, y.plan); }));
     const choices = {
       beds: BEDS.map((b) => ({ key: `b${b.n}`, label: b.label, one: b.one, many: b.many, num: b.n === 5 ? "5+" : String(b.n), match: (x) => (b.n === 5 ? x.beds >= 5 : x.beds === b.n) })),
       kind: ORDER.map((id) => KINDS.find((k) => k.id === id)).map((k) => ({ key: k.id, label: k.label, one: k.one, many: k.label.toLowerCase(), icon: k.icon, match: (x) => x.kind === k.id })),
     };
     // The projects offering a choice: their matching homes by name, cheapest first
+    const f = { basis: "price", max: null };
+    const costOf = (x) => (f.basis === "quarter" ? x.q && x.q.each : x.price);
     const resultsFor = (c) => all.map(({ p, homes }) => {
-      const hs = homes.filter(c.match);
+      const hs = homes.filter((x) => c.match(x) && costOf(x) && fitsBudget(x, f));
       if (!hs.length) return null;
       const by = new Map();
-      hs.forEach((x) => { if (!by.has(x.name) || by.get(x.name).price > x.price) by.set(x.name, x); });
-      const names = [...by.values()].sort((a, b) => a.price - b.price);
-      return { p, from: names[0].price, plan: names[0].plan, names: names.map((x) => x.name) };
+      hs.forEach((x) => { if (!by.has(x.name) || costOf(by.get(x.name)) > costOf(x)) by.set(x.name, x); });
+      const names = [...by.values()].sort((a, b) => costOf(a) - costOf(b));
+      return { p, from: costOf(names[0]), price: names[0].price, q: names[0].q, plan: names[0].plan, names: names.map((x) => x.name) };
     }).filter(Boolean).sort((a, b) => a.from - b.from);
+
+    // NEWKAIRO is one address, however many of its phases match
+    const addresses = (rs) => new Set(rs.map((r) => ((ctx.portfolio.cities || {})[r.p.parent] ? r.p.parent : r.p.id))).size;
 
     const termsOf = (r) => {
       const ph = ctx.planById[r.plan] || (r.p.payment && ctx.planById[r.p.payment.phases[0]]);
-      const pl = ph && ph.plans[0];
+      const pl = ph && ph.plans[f.basis === "quarter" && r.q ? r.q.i : 0];
       if (!pl) return [];
       if (pl.cashOnly) return ["Cash contract"];
-      return [`${pl.down[0]}% down`, `${pl.years} years`, pl.cash ? `${pl.cash}% off for cash` : null].filter(Boolean);
+      return [r.p.eoi && r.p.eoi.short, f.basis === "quarter" ? `${short(r.price)} EGP in total` : null, `${pl.down[0]}% down`, `${pl.years} years`, pl.cash ? `${pl.cash}% off for cash` : null].filter(Boolean);
     };
 
     let mode = "beds";
@@ -1330,7 +1857,7 @@
           <span class="pick__mark">${c.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true">${c.icon}</svg>` : `<span class="pick__num">${c.num}</span>`}</span>
           <span class="pick__text">
             <span class="pick__label">${esc(c.label)}</span>
-            <span class="pick__meta"><span>From ${short(rs[0].from)} EGP</span><span>${rs.length} ${rs.length === 1 ? "address" : "addresses"}</span></span>
+            <span class="pick__meta"><span>From ${short(rs[0].from)} EGP${f.basis === "quarter" ? " / 3 mo" : ""}</span><span>${addresses(rs)} ${addresses(rs) === 1 ? "address" : "addresses"}</span></span>
           </span>
         </button>`).join("");
       const keep = list.find((x) => x.c.key === (current && current.key));
@@ -1342,11 +1869,13 @@
     function choose(key, byUser) {
       const c = choices[mode].find((x) => x.key === key);
       current = c;
+      const into = `?${mode === "beds" ? "beds" : "kind"}=${mode === "beds" ? c.key.slice(1) : c.key}${budgetQuery(f)}`;
       const rs = resultsFor(c);
-      const count = COUNT_WORDS[rs.length] || String(rs.length);
+      const n = addresses(rs);
+      const count = COUNT_WORDS[n] || String(n);
       summary.innerHTML = `
-        <p class="finder__count">${count} ${rs.length === 1 ? "address offers" : "addresses offer"} ${esc(c.many)}</p>
-        <p class="finder__from">Starting from <b>${short(rs[0].from)}</b> EGP, the most accessible first</p>`;
+        <p class="finder__count">${count} ${n === 1 ? "address offers" : "addresses offer"} ${esc(c.many)}</p>
+        <p class="finder__from">Starting from <b>${short(rs[0].from)}</b> EGP${f.basis === "quarter" ? " every 3 months" : ""}, the most accessible first${f.max ? `, up to ${short(f.max)}` : ""}</p>`;
       rail.innerHTML = rs.map((r, i) => {
         const p = r.p;
         const full = p.parent ? `${p.parent} ${p.name}` : p.name;
@@ -1361,12 +1890,12 @@
             <p class="home-card__place">${esc(regionName[p.region] || "")}${p.parent ? ` · ${esc(p.parent)}` : ""}</p>
             <h3 class="home-card__name"><a href="/${p.slug}/">${esc(p.name)}</a></h3>
             <p class="home-card__types">${shown.map(esc).join('<span aria-hidden="true"> · </span>')}${more > 0 ? ` <em>+${more} more</em>` : ""}</p>
-            <p class="home-card__price"><span class="pre">From</span><b>${short(r.from)}</b><span class="u">EGP</span></p>
+            <p class="home-card__price"><span class="pre">${p.eoi ? "Guide price" : "From"}</span><b>${short(r.from)}</b><span class="u">EGP${f.basis === "quarter" ? " every 3 months" : ""}</span></p>
             <ul class="home-card__terms">${termsOf(r).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
           <div class="home-card__actions">
-            <a class="btn btn--light btn--small" href="/${p.slug}/">Explore ${esc(p.name)}</a>
-            <a class="home-card__wa" href="${wa(`Hello Mahmoud, I'm interested in a ${c.one} at ${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener" aria-label="Ask about ${esc(full)} on WhatsApp">${WA_ICON}</a>
+            <a class="btn btn--light btn--small" href="/${p.slug}/${into}#${p.id === "krypton" ? "krypton" : "project"}">See these homes</a>
+            <a class="home-card__wa" href="${wa(`Hello, I'm interested in a ${c.one} at ${full}. Please send me the available units, the price and the amount to reserve.`)}" target="_blank" rel="noopener" aria-label="Ask about ${esc(full)} on WhatsApp">${WA_ICON}</a>
           </div>
         </article>`;
       }).join("");
@@ -1374,7 +1903,7 @@
       bespoke.innerHTML = `
         <p><strong>Particular about the view, the floor or the handover date?</strong> Tell us what matters to you and we will prepare a private shortlist of ${esc(c.many)}, with today's released holds.</p>
         <div class="finder__bespoke-actions">
-          <a class="btn btn--red btn--small" href="${wa(`Hello Mahmoud, I'm looking for a ${c.one}. Could you prepare a private shortlist for me with prices, payment plans and released holds?`)}" target="_blank" rel="noopener">${WA_ICON} Request a private shortlist</a>
+          <a class="btn btn--red btn--small" href="${wa(`Hello, I'm looking for a ${c.one}. Could you prepare a private shortlist for me with prices, payment plans and released holds?`)}" target="_blank" rel="noopener">${WA_ICON} Request a private shortlist</a>
           <a class="btn btn--line-light btn--small" href="tel:+201227275122">${PHONE_ICON} Speak with an advisor</a>
         </div>`;
       requestAnimationFrame(updateNav);
@@ -1387,11 +1916,11 @@
       const over = rail.scrollWidth > rail.clientWidth + 4;
       nav.hidden = !over;
       if (!over) return;
-      $("[data-finder-prev]", nav).disabled = rail.scrollLeft <= 4;
-      $("[data-finder-next]", nav).disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      $("[data-finder-prev]", nav).disabled = Math.abs(rail.scrollLeft) <= 4;
+      $("[data-finder-next]", nav).disabled = Math.abs(rail.scrollLeft) + rail.clientWidth >= rail.scrollWidth - 4;
     }
-    $("[data-finder-prev]", nav).addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
-    $("[data-finder-next]", nav).addEventListener("click", () => rail.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    $("[data-finder-prev]", nav).addEventListener("click", () => rail.scrollBy({ left: RTL ? step() : -step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    $("[data-finder-next]", nav).addEventListener("click", () => rail.scrollBy({ left: RTL ? -step() : step(), behavior: reduceMotion ? "auto" : "smooth" }));
     rail.addEventListener("scroll", updateNav, { passive: true });
     new ResizeObserver(updateNav).observe(rail);
 
@@ -1400,6 +1929,7 @@
       if (!b || !ctx.showPlan) return;
       ctx.showPlan(ctx.portfolio.projects.find((x) => x.id === b.dataset.finderPlan), b.dataset.phase);
     });
+    mountBudget($("[data-finder-budget]", root), all.flatMap((x) => x.homes), f, () => drawPicks(), () => track("Home finder", { by: f.basis === "quarter" ? "Quarterly payment" : "Budget" }));
     initSeg($("[data-finder-mode]", root), (btn) => { mode = btn.dataset.mode; current = null; drawPicks(); track("Home finder", { by: btn.textContent.trim() }); });
     drawPicks();
   }
@@ -1476,7 +2006,7 @@
       const horizon = pl.cashOnly ? "Immediate cash contract" : `Up to ${pl.years} years`;
       const sp = startPrice(phase);
 
-      note.innerHTML = `Exact unit pricing and quarterly instalment schedules for <strong>${esc(dest.name)} (${esc(phase.name)})</strong> are calculated per unit. Speak directly with Mahmoud Elhemaly to unlock today's released holds and compare upgrade options.`;
+      note.innerHTML = `Exact unit pricing and quarterly instalment schedules for <strong>${esc(dest.name)} (${esc(phase.name)})</strong> are calculated per unit. Speak with a salesperson from G Developments to see today's released holds and compare upgrade options.`;
 
       result.innerHTML = `
         <dl class="result__lead">
@@ -1499,7 +2029,7 @@
         </div>
         <div class="result__actions">
           <a class="btn btn--red" href="tel:+201227275122">${PHONE_ICON} Contact a salesperson</a>
-          <a class="btn btn--light" href="${wa(`Hello Mahmoud, please send me the exact payment sheet, cash discount, and best available units for ${dest.name} (${phase.name}).`)}" target="_blank" rel="noopener">${WA_ICON} Get Custom Sheet on WhatsApp</a>
+          <a class="btn btn--light" href="${wa(`Hello, please send me the exact payment sheet, cash discount, and best available units for ${dest.name} (${phase.name}).`)}" target="_blank" rel="noopener">${WA_ICON} Get Custom Sheet on WhatsApp</a>
         </div>`;
     }
 
@@ -1512,7 +2042,7 @@
   /* ------------------------------------------------------------------ */
   const LIBRARY = [
     { id: "krypton-block-1", region: "east", title: "Krypton, Block 1", meta: "77 pages · NEWKAIRO. Story, Boulevard renders, floor plates and all 25 serviced residence layouts.", cover: "assets/img/krypton/kr-portrait" },
-    { id: "krypton-block-2", region: "east", title: "Krypton, Block 2", meta: "77 pages · NEWKAIRO. Block 2 floor plates, park & Boulevard orientations and released units.", cover: "assets/img/krypton/kr-lighter" },
+    { id: "krypton-block-2", region: "east", title: "Krypton, Block 2", meta: "77 pages · NEWKAIRO. Block 2 floor plates with park and Boulevard views.", cover: "assets/img/krypton/kr-lighter" },
     { id: "golf-views", region: "east", title: "NEWKAIRO Golf, Argon Views", meta: "71 pages · NEWKAIRO. Golf estates, Fairscapes, Tee View and twin villas overlooking the 18-hole course.", cover: "assets/img/golf/golf-clubhouse" },
     { id: "neon-views", region: "east", title: "Neon Views", meta: "83 pages · NEWKAIRO. Swimmable lakes, standalone villas, townhouses and floor plans.", cover: "assets/img/neon/neon-cover" },
     { id: "newgiza-hog", region: "west", title: "House of Giza, NEWGIZA", meta: "Conceptual e-brochure · NEWGIZA. Championship golf frontage, clubhouse pavilions and plateau views.", cover: "assets/img/newgiza/ng-hog" },
@@ -1541,7 +2071,7 @@
     if (lib) {
       const drawLib = (reg) => {
         const items = (!reg || reg === "all") ? LIBRARY : LIBRARY.filter((b) => b.region === reg);
-        lib.innerHTML = items.map(bookCard).join("");
+        lib.innerHTML = items.map(bookRow).join("");
       };
       if (libTabs) {
         initTabs(libTabs, (tab) => drawLib(tab.dataset.libRegion));
@@ -1555,6 +2085,9 @@
       el.innerHTML = LIBRARY.filter((b) => ids.includes(b.id)).map(bookCard).join("");
     });
   }
+  function bookRow(b) {
+    return `<a class="book-row" href="${wa(`Hello, please send me the ${b.title} brochure along with today's available units and cash discount.`)}" target="_blank" rel="noopener"><span>${esc(b.title)}</span>${WA_ICON}</a>`;
+  }
   function bookCard(b) {
     return `
       <article class="book">
@@ -1562,7 +2095,7 @@
         <h3>${esc(b.title)}</h3>
         <p>${esc(b.meta)}</p>
         <div class="book__actions">
-          <a class="btn btn--light" href="${wa(`Hello Mahmoud, please send me the ${b.title} brochure along with today's available units and cash discount.`)}" target="_blank" rel="noopener">${WA_ICON} Get Brochure &amp; Price List on WhatsApp</a>
+          <a class="btn btn--light" href="${wa(`Hello, please send me the ${b.title} brochure along with today's available units and cash discount.`)}" target="_blank" rel="noopener">${WA_ICON} Get Brochure &amp; Price List on WhatsApp</a>
           <a class="btn btn--ghost-light" href="tel:+201227275122">Call to Review Layouts</a>
         </div>
       </article>`;

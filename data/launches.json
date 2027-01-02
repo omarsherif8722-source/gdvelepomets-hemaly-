@@ -1,0 +1,60 @@
+{
+ "note": "Launches still to come. Edit here: date (YYYY-MM-DD or null), homes [name, from size in m², from price in EGP or null], payment line. \"open\": what is open today, shown in place of a date.",
+ "launches": [
+  {
+   "id": "ivy-lakes",
+   "project": "ivy",
+   "name": "IVY Lakes",
+   "place": "IVY, New Zayed, West Cairo",
+   "date": "2027-01-20",
+   "line": "A new phase of IVY: twin houses and stand-alone villas.",
+   "terms": "The balance over 8 years. Down payment and delivery are announced at launch.",
+   "homes": [
+    [
+     "Twin house",
+     197,
+     19700000
+    ],
+    [
+     "Twin house with penthouse",
+     237,
+     23700000
+    ],
+    [
+     "Stand-alone villa with penthouse",
+     260,
+     33000000
+    ]
+   ],
+   "image": "assets/img/ivy/ivy-lake-onsite"
+  },
+  {
+   "id": "krypton-3-4",
+   "project": "krypton",
+   "name": "Krypton Blocks 3 and 4",
+   "place": "The Boulevard, NEWKAIRO",
+   "date": null,
+   "line": "Place an expression of interest (EOI) by cheque now, and choose your home first when units open.",
+   "terms": "Final prices and payment terms are confirmed when units open.",
+   "homes": [
+    [
+     "One bedroom",
+     null,
+     null
+    ],
+    [
+     "Two bedrooms",
+     null,
+     null
+    ],
+    [
+     "Three bedrooms",
+     null,
+     null
+    ]
+   ],
+   "image": "assets/img/krypton/kr-dusk",
+   "open": "EOIs open now"
+  }
+ ]
+}

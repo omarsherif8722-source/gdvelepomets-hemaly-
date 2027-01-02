@@ -1,0 +1,3732 @@
+{
+ "checkedOn": "2026-12-09",
+ "note": "seen: lowest and highest price (million EGP) per home type on the price summary checked on that date. Official unit sheets stay in inventory.json.",
+ "kryptonPerSqm": 107000,
+ "phasePlans": {
+  "IVY Phase 2": "ivy-evergreen"
+ },
+ "phaseMaintenance": {
+  "Artlife · Pixel Labs": 10
+ },
+ "firstInstallmentMonths": {
+  "ivy": 6,
+  "newkairo": 6,
+  "seashell-rah": 6
+ },
+ "seen": {
+  "ivy": {
+   "Fully Finished Apartment": [
+    14.66,
+    22.94
+   ],
+   "Townhome Apartment": [
+    21.41,
+    21.41
+   ],
+   "Townhome": [
+    22.66,
+    23.38
+   ],
+   "Townhome + Penthouse": [
+    21.41,
+    23.32
+   ],
+   "Twin Villa + Penthouse": [
+    23.13,
+    23.54
+   ],
+   "Twin Villa": [
+    26.45,
+    26.91
+   ],
+   "Stand Alone": [
+    39.78,
+    41.88
+   ]
+  },
+  "newgiza": {
+   "Fully Finished Apartment": [
+    12,
+    12
+   ],
+   "Lakeside": [
+    35,
+    35
+   ],
+   "Office Space": [
+    45.2,
+    76
+   ]
+  },
+  "newkairo": {
+   "Fully Finished Apartment|nk-urban": [
+    12.74,
+    30.01
+   ],
+   "Townhouse Middle": [
+    19.23,
+    19.44
+   ],
+   "Townhouse Middle With Penthouse": [
+    22.97,
+    22.97
+   ],
+   "Semi Attached Villa": [
+    20.95,
+    23.27
+   ],
+   "Semi Attached Villa With Penthouse": [
+    25.09,
+    28.52
+   ],
+   "Standalone With Penthouse": [
+    33.44,
+    34.05
+   ],
+   "Twin Villa Option A": [
+    37.82,
+    44.03
+   ],
+   "Twin Villa Option B": [
+    47.65,
+    54.7
+   ],
+   "Tee View Villas": [
+    51.4,
+    66.85
+   ]
+  },
+  "playa": {
+   "Dwellings 02 Haze Chalet": [
+    21.39,
+    29.08
+   ],
+   "Dwellings 02 Shadow Chalet": [
+    21.39,
+    29.08
+   ],
+   "Dwellings 02 Shade Chalet": [
+    21.39,
+    29.08
+   ],
+   "Dwellings 03 Haze Chalet": [
+    21.39,
+    29.08
+   ],
+   "Dwellings 03 Shade Chalet": [
+    21.39,
+    29.08
+   ],
+   "Loft Apartment": [
+    22.35,
+    22.35
+   ],
+   "Duplex": [
+    36.53,
+    36.53
+   ],
+   "Cabin": [
+    19.5,
+    20
+   ],
+   "Stand Alone": [
+    72.95,
+    82.6
+   ],
+   "Semi Finished Stand Alone": [
+    123.5,
+    123.5
+   ],
+   "Single Storey Attached-g": [
+    43.26,
+    45.32
+   ],
+   "Single Storey Attached-l": [
+    43.26,
+    45.32
+   ],
+   "Townhome": [
+    41.6,
+    41.9
+   ],
+   "Twin Villa": [
+    31.46,
+    40.92
+   ]
+  },
+  "playa-rah": {
+   "Horizon Beach House - G": [
+    36,
+    36
+   ],
+   "Horizon Beach House - U": [
+    36,
+    36
+   ],
+   "Grand Beach House 02 - G": [
+    26,
+    28.5
+   ],
+   "Grand Beach House 02 - U": [
+    26,
+    28.5
+   ],
+   "Grand Beach House 03 - G": [
+    26,
+    28.5
+   ],
+   "Grand Beach House 03 - U": [
+    26,
+    28.5
+   ],
+   "Lagoon Chalet 01A": [
+    15.34,
+    28.34
+   ],
+   "Lagoon Chalet 01B": [
+    15.34,
+    28.34
+   ],
+   "Lagoon Chalet 02": [
+    15.34,
+    28.34
+   ],
+   "Lagoon Chalet 03": [
+    15.34,
+    28.34
+   ],
+   "G Residence Loft": [
+    35,
+    38
+   ],
+   "Cabin": [
+    17.5,
+    18.79
+   ],
+   "Deluxe Twin House": [
+    37,
+    40
+   ]
+  },
+  "seashell-rah": {
+   "Fully Finished Apartment|sr-gres": [
+    38.1,
+    38.1
+   ],
+   "Duplex|sr-gres": [
+    30.6,
+    45.9
+   ],
+   "Loft": [
+    58.1,
+    65.5
+   ],
+   "Floating Chalet 06": [
+    16.1,
+    18.9
+   ],
+   "Twinchalet": [
+    26,
+    27.3
+   ],
+   "Lagoon Chalet 01A": [
+    15.5,
+    32.7
+   ],
+   "Lagoon Chalet 01B": [
+    15.5,
+    32.7
+   ],
+   "Lagoon Chalet 02": [
+    15.5,
+    32.7
+   ],
+   "Lagoon Chalet 03": [
+    15.5,
+    32.7
+   ],
+   "Fully Finished Apartment|sr-lagoon": [
+    18,
+    21.1
+   ],
+   "Duplex|sr-lagoon2": [
+    20.5,
+    21
+   ],
+   "Quay House": [
+    20.4,
+    21.4
+   ],
+   "Grand Beach House 03 - G": [
+    26.5,
+    28.5
+   ],
+   "Grand Beach House 03 - U": [
+    26.5,
+    28.5
+   ],
+   "Grand Beach House 04 - G": [
+    26.5,
+    28.5
+   ],
+   "Grand Beach House 04 - U": [
+    26.5,
+    28.5
+   ],
+   "Horizon Stand Alone Chalet": [
+    30,
+    35
+   ],
+   "G Cabana": [
+    16.2,
+    17.3
+   ],
+   "Duplex|sr-gvillas": [
+    83.2,
+    106.3
+   ],
+   "Stand Alone": [
+    47.1,
+    96.6
+   ],
+   "Semi Attached Villa": [
+    47,
+    58
+   ],
+   "Beach House Grand Villa": [
+    50,
+    50
+   ],
+   "Beach House Deluxe Villa": [
+    48,
+    48
+   ],
+   "Grand Twinhouse": [
+    35,
+    40
+   ],
+   "Twin Villa": [
+    33.5,
+    35.2
+   ],
+   "Townhouse": [
+    28.3,
+    31.6
+   ]
+  }
+ },
+ "added": [
+  {
+   "project": "newkairo",
+   "phase": "Golf Views",
+   "plan": "nk-golf",
+   "type": "Golf Estate With Penthouse",
+   "beds": 5,
+   "bua": 654,
+   "price": 120000000,
+   "priceMax": 120000000,
+   "status": "available",
+   "view": "1st Row Newkairo"
+  },
+  {
+   "project": "newkairo",
+   "phase": "Neon Views 01",
+   "plan": "nk-neon",
+   "type": "Semi Attached Villa",
+   "beds": 4,
+   "bua": 197,
+   "price": 23266000,
+   "priceMax": 23266000,
+   "status": "available",
+   "finishing": "Fully Finished"
+  },
+  {
+   "project": "playa-rah",
+   "phase": "Beachfront",
+   "plan": "pr-all",
+   "type": "Beachfront Mansion",
+   "beds": 6,
+   "bua": 701,
+   "price": 250000000,
+   "priceMax": 250000000,
+   "status": "available"
+  },
+  {
+   "project": "playa-rah",
+   "phase": "Beachfront",
+   "plan": "pr-all",
+   "type": "Sea View Villa",
+   "beds": 5,
+   "bua": 330,
+   "price": 95000000,
+   "priceMax": 95000000,
+   "status": "available"
+  },
+  {
+   "project": "playa-rah",
+   "phase": "Playa Cabins",
+   "plan": "pr-all",
+   "type": "G Residence Loft",
+   "beds": 2,
+   "bua": 125,
+   "price": 35000000,
+   "priceMax": 38000000,
+   "status": "available"
+  }
+ ],
+ "layouts": [
+  {
+   "project": "newkairo",
+   "type": "Standalone With Penthouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/vp-ground.webp",
+     "label": "Ground floor",
+     "w": 612,
+     "h": 1115,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Living Room",
+         "7.50 × 4.30"
+        ],
+        [
+         "Dining Room",
+         "4.50 × 2.40"
+        ],
+        [
+         "Kitchen",
+         "3.20 × 3.00"
+        ],
+        [
+         "Powder Room",
+         "1.40 × 2.00"
+        ],
+        [
+         "Driver Bedroom",
+         "1.90 × 2.00"
+        ],
+        [
+         "Driver Restroom",
+         "1.20 × 1.50"
+        ],
+        [
+         "Hall",
+         "1.60 × 4.50"
+        ],
+        [
+         "Service Bathroom",
+         "2.30 × 1.00"
+        ],
+        [
+         "Service Bedroom",
+         "2.30 × 2.10"
+        ],
+        [
+         "Laundry Room",
+         "1.20 × 1.90"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/vp-upper.webp",
+     "label": "First floor and penthouse",
+     "w": 989,
+     "h": 1119,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "3.70 × 3.60"
+        ],
+        [
+         "Dressing",
+         "2.60 × 1.80"
+        ],
+        [
+         "Bathroom 01",
+         "2.50 × 1.70"
+        ],
+        [
+         "Kitchenette",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bathroom 02",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bedroom 02",
+         "3.60 × 3.00"
+        ],
+        [
+         "Bedroom 03",
+         "3.70 × 3.30"
+        ],
+        [
+         "Bathroom 03",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bathroom 04",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bedroom 04",
+         "3.60 × 3.00"
+        ]
+       ]
+      ],
+      [
+       "Penthouse",
+       [
+        [
+         "Bathroom 05",
+         "2.00 × 1.70"
+        ],
+        [
+         "Bedroom 05",
+         "3.50 × 3.30"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Semi Attached Villa",
+   "bua": [
+    197
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sav.webp",
+     "label": "Ground and first floor",
+     "w": 1097,
+     "h": 1119,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Living Room",
+         "7.30 × 4.00"
+        ],
+        [
+         "Dining Room",
+         "4.50 × 2.10"
+        ],
+        [
+         "Kitchen",
+         "3.20 × 3.00"
+        ],
+        [
+         "Service Bathroom",
+         "1.30 × 2.00"
+        ],
+        [
+         "Service Bedroom",
+         "1.90 × 2.00"
+        ],
+        [
+         "Hall",
+         "1.60 × 4.20"
+        ],
+        [
+         "Powder Room",
+         "2.00 × 1.20"
+        ]
+       ]
+      ],
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "3.60 × 3.60"
+        ],
+        [
+         "Dressing",
+         "1.80 × 2.60"
+        ],
+        [
+         "Bathroom 01",
+         "2.50 × 1.60"
+        ],
+        [
+         "Bathroom 02",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bathroom 03",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bedroom 02",
+         "3.60 × 3.00"
+        ],
+        [
+         "Bedroom 03",
+         "3.50 × 3.30"
+        ],
+        [
+         "Hall 2",
+         "2.40 × 2.90"
+        ],
+        [
+         "Bedroom 04",
+         "3.60 × 3.00"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Semi Attached Villa",
+   "bua": [
+    192
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/savtc.webp",
+     "label": "Ground and first floor",
+     "w": 1095,
+     "h": 1120,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Living Room",
+         "3.60 × 5.70"
+        ],
+        [
+         "Kitchen",
+         "3.30 × 3.10"
+        ],
+        [
+         "Service Bathroom",
+         "1.40 × 2.00"
+        ],
+        [
+         "Service Bedroom",
+         "1.90 × 2.00"
+        ],
+        [
+         "Hall",
+         "3.90 × 1.90"
+        ],
+        [
+         "Powder Room",
+         "2.00 × 1.20"
+        ],
+        [
+         "Dining Room",
+         "3.60 × 3.60"
+        ]
+       ]
+      ],
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "3.60 × 3.60"
+        ],
+        [
+         "Dressing",
+         "1.80 × 2.60"
+        ],
+        [
+         "Bathroom 01",
+         "2.50 × 1.60"
+        ],
+        [
+         "Bathroom 02",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bathroom 03",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bedroom 02",
+         "3.60 × 3.00"
+        ],
+        [
+         "Bedroom 03",
+         "3.50 × 3.30"
+        ],
+        [
+         "Hall 2",
+         "2.40 × 2.90"
+        ],
+        [
+         "Bedroom 04",
+         "3.60 × 3.00"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Semi Attached Villa With Penthouse",
+   "bua": [
+    237
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/savp.webp",
+     "label": "Ground floor, first floor and penthouse",
+     "w": 1427,
+     "h": 1120,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Living Room",
+         "7.30 × 4.00"
+        ],
+        [
+         "Dining Room",
+         "4.50 × 2.10"
+        ],
+        [
+         "Kitchen",
+         "3.20 × 3.00"
+        ],
+        [
+         "Service Bathroom",
+         "1.30 × 2.00"
+        ],
+        [
+         "Service Bedroom",
+         "1.90 × 2.00"
+        ],
+        [
+         "Hall",
+         "1.60 × 4.20"
+        ],
+        [
+         "Powder Room",
+         "2.00 × 1.20"
+        ]
+       ]
+      ],
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "3.60 × 3.60"
+        ],
+        [
+         "Dressing",
+         "1.80 × 2.60"
+        ],
+        [
+         "Bathroom 01",
+         "2.50 × 1.60"
+        ],
+        [
+         "Bathroom 02",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bathroom 03",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bedroom 02",
+         "3.60 × 3.00"
+        ],
+        [
+         "Bedroom 03",
+         "3.50 × 3.30"
+        ],
+        [
+         "Hall 2",
+         "2.40 × 2.90"
+        ],
+        [
+         "Bedroom 04",
+         "3.60 × 3.00"
+        ]
+       ]
+      ],
+      [
+       "Penthouse",
+       [
+        [
+         "Bathroom 04",
+         "2.00 × 1.70"
+        ],
+        [
+         "Bedroom 05",
+         "3.50 × 3.00"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Semi Attached Villa With Penthouse",
+   "bua": [
+    230
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/savtcp.webp",
+     "label": "Ground floor, first floor and penthouse",
+     "w": 1425,
+     "h": 1120,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Living Room",
+         "3.60 × 5.70"
+        ],
+        [
+         "Kitchen",
+         "3.30 × 3.10"
+        ],
+        [
+         "Service Bathroom",
+         "1.40 × 2.00"
+        ],
+        [
+         "Service Bedroom",
+         "1.90 × 2.00"
+        ],
+        [
+         "Hall",
+         "3.90 × 1.90"
+        ],
+        [
+         "Powder Room",
+         "2.00 × 1.20"
+        ],
+        [
+         "Dining Room",
+         "3.60 × 3.60"
+        ]
+       ]
+      ],
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "3.60 × 3.60"
+        ],
+        [
+         "Dressing",
+         "1.80 × 2.60"
+        ],
+        [
+         "Bathroom 01",
+         "2.50 × 1.60"
+        ],
+        [
+         "Bathroom 02",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bathroom 03",
+         "2.50 × 1.40"
+        ],
+        [
+         "Bedroom 02",
+         "3.60 × 3.00"
+        ],
+        [
+         "Bedroom 03",
+         "3.50 × 3.30"
+        ],
+        [
+         "Hall 2",
+         "2.40 × 2.90"
+        ],
+        [
+         "Bedroom 04",
+         "3.60 × 3.00"
+        ]
+       ]
+      ],
+      [
+       "Penthouse",
+       [
+        [
+         "Bathroom 04",
+         "2.00 × 1.70"
+        ],
+        [
+         "Bedroom 05",
+         "3.50 × 3.00"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Townhouse Middle",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/thm.webp",
+     "label": "Ground and first floor",
+     "w": 904,
+     "h": 1119,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Living Room",
+         "7.30 × 3.70"
+        ],
+        [
+         "Dining Room",
+         "3.40 × 3.10"
+        ],
+        [
+         "Powder Room",
+         "1.50 × 1.70"
+        ],
+        [
+         "Kitchen",
+         "3.10 × 2.40"
+        ],
+        [
+         "Hall",
+         "3.30 × 1.90"
+        ],
+        [
+         "Service Bathroom",
+         "2.20 × 1.30"
+        ],
+        [
+         "Service Bedroom",
+         "2.20 × 1.90"
+        ]
+       ]
+      ],
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "4.50 × 3.70"
+        ],
+        [
+         "Bathroom 01",
+         "2.70 × 1.80"
+        ],
+        [
+         "Hall 2",
+         "2.60 × 2.90"
+        ],
+        [
+         "Bathroom 02",
+         "2.50 × 1.70"
+        ],
+        [
+         "Bedroom 02",
+         "3.00 × 3.60"
+        ],
+        [
+         "Bedroom 03",
+         "3.00 × 3.50"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Townhouse Middle With Penthouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/thmp.webp",
+     "label": "Ground floor, first floor and penthouse",
+     "w": 1213,
+     "h": 1120,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Living Room",
+         "7.30 × 3.70"
+        ],
+        [
+         "Dining Room",
+         "3.40 × 3.10"
+        ],
+        [
+         "Powder Room",
+         "1.50 × 1.70"
+        ],
+        [
+         "Kitchen",
+         "3.10 × 2.40"
+        ],
+        [
+         "Hall",
+         "3.30 × 1.90"
+        ],
+        [
+         "Service Bathroom",
+         "2.20 × 1.30"
+        ],
+        [
+         "Service Bedroom",
+         "2.20 × 1.90"
+        ]
+       ]
+      ],
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "4.50 × 3.70"
+        ],
+        [
+         "Bathroom 01",
+         "2.70 × 1.80"
+        ],
+        [
+         "Hall 2",
+         "2.60 × 2.90"
+        ],
+        [
+         "Bathroom 02",
+         "2.50 × 1.70"
+        ],
+        [
+         "Bedroom 02",
+         "3.00 × 3.60"
+        ],
+        [
+         "Bedroom 03",
+         "3.00 × 3.50"
+        ]
+       ]
+      ],
+      [
+       "Penthouse",
+       [
+        [
+         "Bathroom 03",
+         "2.00 × 1.60"
+        ],
+        [
+         "Bedroom 04",
+         "3.60 × 3.00"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Golf Estate With Penthouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/estate-ground.webp",
+     "label": "Ground floor",
+     "w": 738,
+     "h": 1104,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Hallway",
+         "3.75 × 2.80"
+        ],
+        [
+         "Circulation 01",
+         "11.50 × 1.50"
+        ],
+        [
+         "Circulation 02",
+         "2.50 × 3.90"
+        ],
+        [
+         "Living Room",
+         "7.15 × 6.40"
+        ],
+        [
+         "Kitchen and Dining Room",
+         "9.15 × 5.35"
+        ],
+        [
+         "Bedroom 01",
+         "5.50 × 3.50"
+        ],
+        [
+         "Dressing 01",
+         "3.90 × 1.70"
+        ],
+        [
+         "Bathroom 01",
+         "4.80 × 1.65"
+        ],
+        [
+         "Bedroom 02",
+         "4.85 × 3.50"
+        ],
+        [
+         "Dressing 02",
+         "2.25 × 1.55"
+        ],
+        [
+         "Bathroom 02",
+         "3.55 × 1.65"
+        ],
+        [
+         "Bedroom 03",
+         "4.45 × 3.50"
+        ],
+        [
+         "Bathroom 03",
+         "1.60 × 2.40"
+        ],
+        [
+         "Bedroom 04",
+         "4.25 × 3.50"
+        ],
+        [
+         "Dressing 04",
+         "1.50 × 1.60"
+        ],
+        [
+         "Bathroom 04",
+         "1.60 × 2.50"
+        ],
+        [
+         "Guest Bathroom",
+         "1.50 × 2.50"
+        ],
+        [
+         "Stairs",
+         "7.00 × 1.20"
+        ],
+        [
+         "Guard Room",
+         "3.50 × 2.20"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/estate-first.webp",
+     "label": "First floor",
+     "w": 712,
+     "h": 1103,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Circulation",
+         "2.40 × 4.10"
+        ],
+        [
+         "Bedroom 01",
+         "3.90 × 5.90"
+        ],
+        [
+         "Dressing 01",
+         "2.40 × 4.80"
+        ],
+        [
+         "Bathroom 01",
+         "3.90 × 2.35"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/estate-basement.webp",
+     "label": "Basement",
+     "w": 439,
+     "h": 1096,
+     "rooms": [
+      [
+       "Basement",
+       [
+        [
+         "Circulation",
+         "2.40 × 3.75"
+        ],
+        [
+         "Living Room",
+         "4.45 × 5.90"
+        ],
+        [
+         "Dining Room",
+         "4.15 × 5.90"
+        ],
+        [
+         "Nanny's Room",
+         "3.90 × 1.95"
+        ],
+        [
+         "Driver's Room",
+         "3.90 × 2.40"
+        ],
+        [
+         "Hard Kitchen",
+         "6.10 × 2.50"
+        ],
+        [
+         "Laundry Room",
+         "3.15 × 1.40"
+        ],
+        [
+         "Storage",
+         "2.95 × 1.90"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Fairscapes",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/fairscape-ground.webp",
+     "label": "Ground floor",
+     "w": 634,
+     "h": 1114,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Hallway",
+         "4.20 × 3.85"
+        ],
+        [
+         "Circulation 01",
+         "1.00 × 1.65"
+        ],
+        [
+         "Circulation 02",
+         "1.00 × 5.80"
+        ],
+        [
+         "Living Room",
+         "5.25 × 10.55"
+        ],
+        [
+         "Kitchen and Dining Room",
+         "6.05 × 6.80"
+        ],
+        [
+         "Living Room 02",
+         "6.00 × 3.80"
+        ],
+        [
+         "Hard Kitchen",
+         "3.60 × 2.40"
+        ],
+        [
+         "Nanny's Room",
+         "3.60 × 1.80"
+        ],
+        [
+         "Driver's Room",
+         "3.40 × 1.80"
+        ],
+        [
+         "Guest Bathroom",
+         "2.00 × 1.65"
+        ],
+        [
+         "Stairs",
+         "4.20 × 2.50"
+        ],
+        [
+         "Closet",
+         "2.00 × 1.65"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/fairscape-first.webp",
+     "label": "First floor",
+     "w": 590,
+     "h": 1103,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Circulation",
+         "9.00 × 2.00"
+        ],
+        [
+         "Bedroom 01",
+         "5.20 × 4.60"
+        ],
+        [
+         "Dressing 01",
+         "3.75 × 2.30"
+        ],
+        [
+         "Bathroom 01",
+         "3.75 × 1.80"
+        ],
+        [
+         "Bedroom 02",
+         "6.00 × 3.50"
+        ],
+        [
+         "Dressing 02",
+         "1.80 × 1.50"
+        ],
+        [
+         "Bathroom 02",
+         "2.80 × 1.50"
+        ],
+        [
+         "Bedroom 03",
+         "4.70 × 3.50"
+        ],
+        [
+         "Dressing 03",
+         "1.80 × 1.50"
+        ],
+        [
+         "Bathroom 03",
+         "2.80 × 1.50"
+        ],
+        [
+         "Bedroom 04",
+         "6.10 × 3.80"
+        ],
+        [
+         "Bathroom 04",
+         "3.60 × 1.65"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Tee View Villas",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/tee-a-ground.webp",
+     "label": "Option A, ground floor",
+     "w": 630,
+     "h": 1009,
+     "rooms": [
+      [
+       "Option A, ground floor",
+       [
+        [
+         "Hallway",
+         "3.30 × 2.40"
+        ],
+        [
+         "Living Room",
+         "6.60 × 5.00"
+        ],
+        [
+         "Kitchen and Dining Room",
+         "6.50 × 6.15"
+        ],
+        [
+         "Bedroom 01",
+         "3.55 × 4.05"
+        ],
+        [
+         "Bathroom 01",
+         "2.55 × 1.50"
+        ],
+        [
+         "Hard Kitchen",
+         "3.60 × 2.40"
+        ],
+        [
+         "Nanny's Room",
+         "2.00 × 4.50"
+        ],
+        [
+         "Driver's Room",
+         "2.00 × 3.90"
+        ],
+        [
+         "Guest Bathroom",
+         "2.55 × 1.40"
+        ],
+        [
+         "Stairs",
+         "3.40 × 2.40"
+        ],
+        [
+         "Closet",
+         "1.00 × 1.90"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/tee-a-first.webp",
+     "label": "Option A, first floor",
+     "w": 594,
+     "h": 1003,
+     "rooms": [
+      [
+       "Option A, first floor",
+       [
+        [
+         "Circulation",
+         "2.00 × 8.00"
+        ],
+        [
+         "Bedroom 01",
+         "4.00 × 3.90"
+        ],
+        [
+         "Dressing 01",
+         "3.80 × 2.20"
+        ],
+        [
+         "Bathroom 01",
+         "2.40 × 4.50"
+        ],
+        [
+         "Bedroom 02",
+         "3.40 × 3.90"
+        ],
+        [
+         "Dressing 02",
+         "2.50 × 2.30"
+        ],
+        [
+         "Bathroom 02",
+         "1.60 × 2.30"
+        ],
+        [
+         "Bedroom 03",
+         "3.55 × 4.20"
+        ],
+        [
+         "Bathroom 03",
+         "2.55 × 1.50"
+        ],
+        [
+         "Living Room 02",
+         "4.50 × 4.90"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/tee-b-ground.webp",
+     "label": "Option B, ground floor",
+     "w": 688,
+     "h": 1105,
+     "rooms": [
+      [
+       "Option B, ground floor",
+       [
+        [
+         "Hallway",
+         "3.10 × 2.40"
+        ],
+        [
+         "Living Room",
+         "6.60 × 5.00"
+        ],
+        [
+         "Kitchen and Dining Room",
+         "6.50 × 6.15"
+        ],
+        [
+         "Family Room",
+         "3.55 × 4.05"
+        ],
+        [
+         "Hard Kitchen",
+         "3.00 × 2.40"
+        ],
+        [
+         "Nanny's Room",
+         "2.00 × 3.90"
+        ],
+        [
+         "Driver's Room",
+         "2.00 × 3.90"
+        ],
+        [
+         "Guest Bathroom",
+         "1.90 × 1.60"
+        ],
+        [
+         "Stairs",
+         "3.40 × 2.40"
+        ],
+        [
+         "Closet",
+         "1.00 × 1.60"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/tee-b-first.webp",
+     "label": "Option B, first floor",
+     "w": 650,
+     "h": 1102,
+     "rooms": [
+      [
+       "Option B, first floor",
+       [
+        [
+         "Circulation",
+         "2.00 × 8.00"
+        ],
+        [
+         "Bedroom 01",
+         "4.00 × 3.90"
+        ],
+        [
+         "Dressing 01",
+         "3.80 × 2.20"
+        ],
+        [
+         "Bathroom 01",
+         "2.40 × 4.50"
+        ],
+        [
+         "Bedroom 02",
+         "3.40 × 3.90"
+        ],
+        [
+         "Dressing 02",
+         "2.50 × 2.30"
+        ],
+        [
+         "Bathroom 02",
+         "1.60 × 2.30"
+        ],
+        [
+         "Bedroom 03",
+         "3.55 × 4.20"
+        ],
+        [
+         "Bathroom 03",
+         "2.55 × 1.50"
+        ],
+        [
+         "Bedroom 04",
+         "4.40 × 3.30"
+        ],
+        [
+         "Bathroom 04",
+         "2.60 × 1.50"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Twin Villa Option A",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/twin-a-ground.webp",
+     "label": "Ground floor",
+     "w": 523,
+     "h": 1146,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Hallway",
+         "2.00 × 2.65"
+        ],
+        [
+         "Living Room",
+         "4.25 × 5.30"
+        ],
+        [
+         "Kitchen and Dining Room",
+         "4.15 × 8.00"
+        ],
+        [
+         "Nanny's Room",
+         "2.35 × 3.90"
+        ],
+        [
+         "Driver's Room",
+         "2.35 × 3.90"
+        ],
+        [
+         "Guest Bathroom",
+         "1.20 × 2.95"
+        ],
+        [
+         "Stairs",
+         "3.70 × 2.10"
+        ],
+        [
+         "Guard Room",
+         "1.45 × 1.80"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/twin-a-first.webp",
+     "label": "First floor",
+     "w": 501,
+     "h": 1118,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Circulation",
+         "1.10 × 6.70"
+        ],
+        [
+         "Bedroom 01",
+         "3.30 × 4.40"
+        ],
+        [
+         "Dressing 01",
+         "3.70 × 1.80"
+        ],
+        [
+         "Bathroom 01",
+         "1.40 × 4.40"
+        ],
+        [
+         "Bedroom 02",
+         "3.30 × 4.20"
+        ],
+        [
+         "Dressing 02",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bathroom 02",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bedroom 03",
+         "3.30 × 3.95"
+        ],
+        [
+         "Dressing 03",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bathroom 03",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bedroom 04",
+         "3.30 × 3.90"
+        ],
+        [
+         "Dressing 04",
+         "1.40 × 1.60"
+        ],
+        [
+         "Bathroom 04",
+         "1.40 × 2.20"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "newkairo",
+   "type": "Twin Villa Option B",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/twin-b-ground.webp",
+     "label": "Ground floor",
+     "w": 533,
+     "h": 1130,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Hallway",
+         "2.00 × 3.25"
+        ],
+        [
+         "Living Room",
+         "8.40 × 5.20"
+        ],
+        [
+         "Dining Room",
+         "5.30 × 3.50"
+        ],
+        [
+         "Closed Kitchen",
+         "3.00 × 2.40"
+        ],
+        [
+         "Nanny's Room",
+         "2.35 × 3.90"
+        ],
+        [
+         "Driver's Room",
+         "2.35 × 3.90"
+        ],
+        [
+         "Guest Bathroom",
+         "1.20 × 2.95"
+        ],
+        [
+         "Laundry",
+         "1.45 × 1.80"
+        ],
+        [
+         "Stairs",
+         "3.70 × 2.10"
+        ],
+        [
+         "Closet",
+         "2.50 × 1.95"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/twin-b-first.webp",
+     "label": "First floor",
+     "w": 501,
+     "h": 1117,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Circulation",
+         "1.10 × 6.70"
+        ],
+        [
+         "Bedroom 01",
+         "3.30 × 4.40"
+        ],
+        [
+         "Dressing 01",
+         "3.70 × 1.80"
+        ],
+        [
+         "Bathroom 01",
+         "1.40 × 4.40"
+        ],
+        [
+         "Bedroom 02",
+         "3.30 × 4.20"
+        ],
+        [
+         "Dressing 02",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bathroom 02",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bedroom 03",
+         "3.30 × 3.95"
+        ],
+        [
+         "Dressing 03",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bathroom 03",
+         "1.60 × 2.20"
+        ],
+        [
+         "Bedroom 04",
+         "3.30 × 3.90"
+        ],
+        [
+         "Dressing 04",
+         "1.40 × 1.60"
+        ],
+        [
+         "Bathroom 04",
+         "1.40 × 2.20"
+        ],
+        [
+         "Family Room",
+         "3.80 × 3.35"
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "project": "ivy",
+   "type": "Fully Finished Apartment",
+   "bua": [
+    218
+   ],
+   "floor": "Ground",
+   "building": "Building 01",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivy-b1-ground.webp",
+     "label": "Ground floor",
+     "w": 1192,
+     "h": 1024
+    }
+   ]
+  },
+  {
+   "project": "ivy",
+   "type": "Fully Finished Apartment",
+   "bua": [
+    140,
+    153,
+    230
+   ],
+   "floor": "Ground",
+   "building": "Building 02",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivy-b2-ground.webp",
+     "label": "Ground floor",
+     "w": 983,
+     "h": 948
+    }
+   ],
+   "marks": {
+    "140": "Apartment 2",
+    "153": "Apartment 1",
+    "230": "Apartment 3"
+   }
+  },
+  {
+   "project": "ivy",
+   "type": "Fully Finished Apartment",
+   "bua": [
+    214
+   ],
+   "floor": "First",
+   "building": "Building 01",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivy-b1-first.webp",
+     "label": "First floor",
+     "w": 1262,
+     "h": 861
+    }
+   ]
+  },
+  {
+   "project": "ivy",
+   "type": "Fully Finished Apartment",
+   "bua": [
+    147,
+    157,
+    235
+   ],
+   "floor": "First",
+   "building": "Building 02",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivy-b2-first.webp",
+     "label": "First floor",
+     "w": 1078,
+     "h": 879
+    }
+   ],
+   "marks": {
+    "147": "Apartment 2",
+    "157": "Apartment 1",
+    "235": "Apartment 3"
+   }
+  },
+  {
+   "project": "ivy",
+   "type": "Fully Finished Apartment",
+   "bua": [
+    204
+   ],
+   "floor": "Second",
+   "building": "Building 01",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivy-b1-second.webp",
+     "label": "Second floor",
+     "w": 1245,
+     "h": 768
+    }
+   ]
+  },
+  {
+   "project": "ivy",
+   "type": "Fully Finished Apartment",
+   "bua": [
+    147,
+    157,
+    235
+   ],
+   "floor": "Second",
+   "building": "Building 02",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivy-b2-second.webp",
+     "label": "Second floor",
+     "w": 1094,
+     "h": 908
+    }
+   ],
+   "marks": {
+    "147": "Apartment 2",
+    "157": "Apartment 1",
+    "235": "Apartment 3"
+   }
+  },
+  {
+   "project": "ivy",
+   "type": "Stand Alone",
+   "bua": [
+    352
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivsa-ground.webp",
+     "label": "Ground floor",
+     "w": 750,
+     "h": 1558
+    },
+    {
+     "src": "assets/img/layouts/ivsa-first.webp",
+     "label": "First floor",
+     "w": 672,
+     "h": 1470
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-ivsa.webp",
+    "w": 1700,
+    "h": 1071
+   },
+   "b2": 1
+  },
+  {
+   "project": "ivy",
+   "type": "Townhome",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivth-ground.webp",
+     "label": "Ground floor",
+     "w": 1403,
+     "h": 1281
+    },
+    {
+     "src": "assets/img/layouts/ivth-first.webp",
+     "label": "First floor",
+     "w": 1436,
+     "h": 1093
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-ivth.webp",
+    "w": 1700,
+    "h": 860
+   },
+   "b2": 1
+  },
+  {
+   "project": "ivy",
+   "type": "Townhome + Penthouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivthp-ground.webp",
+     "label": "Ground floor",
+     "w": 1504,
+     "h": 1390
+    },
+    {
+     "src": "assets/img/layouts/ivthp-first.webp",
+     "label": "First floor",
+     "w": 1462,
+     "h": 1208
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-ivthp.webp",
+    "w": 1700,
+    "h": 860
+   },
+   "b2": 1
+  },
+  {
+   "project": "ivy",
+   "type": "Townhome Apartment",
+   "bua": [
+    220
+   ],
+   "marks": {
+    "220": "The home on the right"
+   },
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivtha.webp",
+     "label": "Second floor",
+     "w": 1630,
+     "h": 1270
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-ivthp.webp",
+    "w": 1700,
+    "h": 860
+   },
+   "b2": 1
+  },
+  {
+   "project": "ivy",
+   "type": "Twin Villa",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivtw-ground.webp",
+     "label": "Ground and first floor",
+     "w": 1633,
+     "h": 1255
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-ivtw.webp",
+    "w": 1700,
+    "h": 860
+   },
+   "b2": 1
+  },
+  {
+   "project": "ivy",
+   "type": "Twin Villa + Penthouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ivtwp-ground.webp",
+     "label": "Ground and first floor",
+     "w": 1665,
+     "h": 1311
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-ivtwp.webp",
+    "w": 1700,
+    "h": 860
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Stand Alone",
+   "bua": [
+    340
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sv340.webp",
+     "label": "Ground floor",
+     "w": 806,
+     "h": 1174
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sv340.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Stand Alone",
+   "bua": [
+    300
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sv300.webp",
+     "label": "Ground floor",
+     "w": 653,
+     "h": 1057
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sv300.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Stand Alone",
+   "bua": [
+    240
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sv240.webp",
+     "label": "Ground floor",
+     "w": 602,
+     "h": 1098
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sv240.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Stand Alone",
+   "bua": [
+    267
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sv267.webp",
+     "label": "Ground and first floor",
+     "w": 1150,
+     "h": 1014
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sv267.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Semi Attached Villa",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sat.webp",
+     "label": "Ground floor, two homes side by side",
+     "w": 914,
+     "h": 1063
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sat.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Twin Villa",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/stw-ground.webp",
+     "label": "Ground floor",
+     "w": 1114,
+     "h": 1242
+    },
+    {
+     "src": "assets/img/layouts/stw-first.webp",
+     "label": "First floor",
+     "w": 989,
+     "h": 1156
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-stw.webp",
+    "w": 1700,
+    "h": 774
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Townhouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sth-ground.webp",
+     "label": "Ground floor",
+     "w": 1436,
+     "h": 1039
+    },
+    {
+     "src": "assets/img/layouts/sth-first.webp",
+     "label": "First floor",
+     "w": 1345,
+     "h": 916
+    }
+   ],
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Quay House",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/squ-ground.webp",
+     "label": "Ground floor",
+     "w": 1428,
+     "h": 793
+    },
+    {
+     "src": "assets/img/layouts/squ-first.webp",
+     "label": "First floor",
+     "w": 1323,
+     "h": 591
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-squ.webp",
+    "w": 1700,
+    "h": 774
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Twinchalet",
+   "bua": [
+    193.53
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/stc-a.webp",
+     "label": "Ground floor",
+     "w": 1074,
+     "h": 1116
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-stc.webp",
+    "w": 1700,
+    "h": 774
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Twinchalet",
+   "bua": [
+    235.8
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/stc-b.webp",
+     "label": "First floor",
+     "w": 915,
+     "h": 973
+    },
+    {
+     "src": "assets/img/layouts/stc-roof.webp",
+     "label": "Roof",
+     "w": 913,
+     "h": 966
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-stc.webp",
+    "w": 1700,
+    "h": 774
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Floating Chalet 06",
+   "bua": [
+    134.07,
+    135.13
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sfl-ground.webp",
+     "label": "Ground floor",
+     "w": 1670,
+     "h": 917
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sfl.webp",
+    "w": 1700,
+    "h": 746
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Floating Chalet 06",
+   "bua": [
+    140.11,
+    141.17
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sfl-first.webp",
+     "label": "First floor",
+     "w": 1515,
+     "h": 799
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sfl.webp",
+    "w": 1700,
+    "h": 746
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Duplex",
+   "bua": [
+    140
+   ],
+   "marks": {
+    "140": "Homes 01 and 04"
+   },
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sdx.webp",
+     "label": "Ground and first floor",
+     "w": 1559,
+     "h": 884
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sdx.webp",
+    "w": 1700,
+    "h": 774
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Beach House Deluxe Villa",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sdv.webp",
+     "label": "Ground and first floor",
+     "w": 1287,
+     "h": 1474
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sdv.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Beach House Grand Villa",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sgv.webp",
+     "label": "Ground and first floor",
+     "w": 1280,
+     "h": 1488
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sgv.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Grand Twinhouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/sgt-ground.webp",
+     "label": "Ground floor",
+     "w": 1055,
+     "h": 1377
+    },
+    {
+     "src": "assets/img/layouts/sgt-first.webp",
+     "label": "First floor",
+     "w": 819,
+     "h": 1092
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sgt.webp",
+    "w": 1700,
+    "h": 889
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Grand Beach House 03 - G",
+   "bua": [
+    176
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg3-ground.webp",
+     "label": "Ground floor",
+     "w": 1533,
+     "h": 1363
+    }
+   ],
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Grand Beach House 03 - U",
+   "bua": [
+    238,
+    242
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg3-upper.webp",
+     "label": "First floor",
+     "w": 1317,
+     "h": 1171
+    },
+    {
+     "src": "assets/img/layouts/pg3-roof.webp",
+     "label": "Roof",
+     "w": 1278,
+     "h": 1016
+    }
+   ],
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Grand Beach House 03 - G",
+   "bua": [
+    176
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg3-ground.webp",
+     "label": "Ground floor",
+     "w": 1533,
+     "h": 1363
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-pg3.webp",
+    "w": 1700,
+    "h": 903
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Grand Beach House 03 - U",
+   "bua": [
+    238,
+    242
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg3-upper.webp",
+     "label": "First floor",
+     "w": 1317,
+     "h": 1171
+    },
+    {
+     "src": "assets/img/layouts/pg3-roof.webp",
+     "label": "Roof",
+     "w": 1278,
+     "h": 1016
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-pg3.webp",
+    "w": 1700,
+    "h": 903
+   },
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Grand Beach House 04 - G",
+   "bua": [
+    217
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg4-ground.webp",
+     "label": "Ground floor",
+     "w": 1509,
+     "h": 1402
+    }
+   ],
+   "b2": 1
+  },
+  {
+   "project": "seashell-rah",
+   "type": "Grand Beach House 04 - U",
+   "bua": [
+    234
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg4-upper.webp",
+     "label": "First floor",
+     "w": 1489,
+     "h": 1263
+    },
+    {
+     "src": "assets/img/layouts/pg4-roof.webp",
+     "label": "Roof",
+     "w": 1442,
+     "h": 1247
+    }
+   ],
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Grand Beach House 02 - G",
+   "bua": [
+    176
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg2-ground.webp",
+     "label": "Ground floor",
+     "w": 1448,
+     "h": 1290
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-pg2.webp",
+    "w": 1700,
+    "h": 1023
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Grand Beach House 02 - U",
+   "bua": [
+    190
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pg2-upper.webp",
+     "label": "First floor",
+     "w": 1299,
+     "h": 1181
+    },
+    {
+     "src": "assets/img/layouts/pg2-roof.webp",
+     "label": "Roof",
+     "w": 1244,
+     "h": 1100
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-pg2.webp",
+    "w": 1700,
+    "h": 1023
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Horizon Beach House - G",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/phz-ground.webp",
+     "label": "Ground floor and basement",
+     "w": 1241,
+     "h": 1526
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-phz.webp",
+    "w": 1700,
+    "h": 1023
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Horizon Beach House - U",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/phz-upper.webp",
+     "label": "First floor",
+     "w": 803,
+     "h": 1464
+    },
+    {
+     "src": "assets/img/layouts/phz-roof.webp",
+     "label": "Roof and basement",
+     "w": 1694,
+     "h": 1297
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-phz.webp",
+    "w": 1700,
+    "h": 1023
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Deluxe Twin House",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/ptw-ground.webp",
+     "label": "Ground floor",
+     "w": 989,
+     "h": 1464
+    },
+    {
+     "src": "assets/img/layouts/ptw-first.webp",
+     "label": "First floor",
+     "w": 1080,
+     "h": 1292
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-ptw.webp",
+    "w": 1700,
+    "h": 1023
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Beachfront Mansion",
+   "bua": [
+    701
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/pm-ground.webp",
+     "label": "Ground floor",
+     "w": 863,
+     "h": 1602
+    },
+    {
+     "src": "assets/img/layouts/pm-base.webp",
+     "label": "Basement",
+     "w": 586,
+     "h": 825
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-pm.webp",
+    "w": 1700,
+    "h": 1023
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa-rah",
+   "type": "Sea View Villa",
+   "bua": [
+    330
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/psv-grand.webp",
+     "label": "Grand layout",
+     "w": 1081,
+     "h": 1495
+    },
+    {
+     "src": "assets/img/layouts/psv-deluxe.webp",
+     "label": "Deluxe layout",
+     "w": 1088,
+     "h": 1504
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-psv.webp",
+    "w": 1700,
+    "h": 1023
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa",
+   "type": "Stand Alone",
+   "bua": [
+    336
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/g336-ground.webp",
+     "label": "Ground floor",
+     "w": 925,
+     "h": 1700,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Entrance Lobby",
+         "6.80 × 4.30"
+        ],
+        [
+         "Reception & Dining",
+         "7.90 × 5.15"
+        ],
+        [
+         "Guest Toilet",
+         "2.10 × 1.80"
+        ],
+        [
+         "Terrace",
+         "8.40 × 5.05"
+        ],
+        [
+         "Kitchen",
+         "3.90 × 2.95"
+        ],
+        [
+         "Maid's Room",
+         "2.95 × 1.80"
+        ],
+        [
+         "Maid's Bathroom",
+         "2.80 × 1.15"
+        ],
+        [
+         "Driver's Room",
+         "2.80 × 1.80"
+        ],
+        [
+         "Bedroom",
+         "4.10 × 3.90"
+        ],
+        [
+         "Bathroom",
+         "3.05 × 1.50"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/g336-first.webp",
+     "label": "First floor",
+     "w": 641,
+     "h": 1700,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Lobby",
+         "6.80 × 4.30"
+        ],
+        [
+         "Master Bedroom",
+         "3.90 × 3.70"
+        ],
+        [
+         "Bedroom (1)",
+         "4.60 × 3.70"
+        ],
+        [
+         "Bathroom",
+         "3.05 × 3.00"
+        ],
+        [
+         "Terrace",
+         "4.05 × 1.05"
+        ],
+        [
+         "Bedroom (2)",
+         "4.60 × 4.35"
+        ],
+        [
+         "Bathroom (2)",
+         "3.05 × 1.50"
+        ],
+        [
+         "Bedroom (3)",
+         "4.05 × 3.90"
+        ],
+        [
+         "Bathroom (3)",
+         "3.50 × 1.50"
+        ],
+        [
+         "Terrace",
+         "9.40 × 3.10"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-g336.webp",
+    "w": 1700,
+    "h": 978
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa",
+   "type": "Stand Alone",
+   "bua": [
+    353
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/g353-ground.webp",
+     "label": "Ground floor",
+     "w": 887,
+     "h": 1700,
+     "rooms": [
+      [
+       "Ground floor",
+       [
+        [
+         "Entrance Lobby",
+         "5.90 × 2.20"
+        ],
+        [
+         "Reception",
+         "9.15 × 6.40"
+        ],
+        [
+         "Guest Toilet",
+         "2.20 × 1.65"
+        ],
+        [
+         "Maid's Bedroom",
+         "3.70 × 2.95"
+        ],
+        [
+         "Maid's Bathroom",
+         "1.95 × 1.35"
+        ],
+        [
+         "Kitchen",
+         "4.10 × 2.60"
+        ],
+        [
+         "Laundry & Storage",
+         "2.85 × 1.50"
+        ],
+        [
+         "Bedroom (1)",
+         "4.10 × 3.60"
+        ],
+        [
+         "Bathroom (1)",
+         "2.85 × 1.50"
+        ],
+        [
+         "Terrace",
+         "6.40 × 3.50"
+        ],
+        [
+         "Driver's Bedroom",
+         "3.10 × 2.15"
+        ],
+        [
+         "Driver's Bathroom",
+         "3.10 × 1.50"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/g353-first.webp",
+     "label": "First floor",
+     "w": 698,
+     "h": 1700,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom (1)",
+         "4.05 × 3.70"
+        ],
+        [
+         "Dressing Room (1)",
+         "4.10 × 1.80"
+        ],
+        [
+         "Master Bathroom (1)",
+         "2.85 × 1.65"
+        ],
+        [
+         "Terrace",
+         "6.40 × 3.95"
+        ],
+        [
+         "Lobby",
+         "2.45 × 1.65"
+        ],
+        [
+         "Master Bedroom (2)",
+         "4.10 × 3.60"
+        ],
+        [
+         "Dressing Room (2)",
+         "2.95 × 1.80"
+        ],
+        [
+         "Master Bathroom (2)",
+         "2.85 × 1.50"
+        ],
+        [
+         "Terrace",
+         "4.05 × 1.65"
+        ],
+        [
+         "Bedroom (1)",
+         "4.30 × 3.95"
+        ],
+        [
+         "Bathroom (1)",
+         "2.65 × 1.85"
+        ],
+        [
+         "Terrace",
+         "5.25 × 3.65"
+        ],
+        [
+         "Bedroom (2)",
+         "4.10 × 3.60"
+        ],
+        [
+         "Bathroom (2)",
+         "3.60 × 1.60"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-g353.webp",
+    "w": 1700,
+    "h": 978
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa",
+   "type": "Stand Alone",
+   "bua": [
+    403
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/g403-ground.webp",
+     "label": "Ground floor and basement",
+     "w": 1096,
+     "h": 1700,
+     "rooms": [
+      [
+       "Ground floor and basement",
+       [
+        [
+         "Entrance Lobby",
+         "4.00 × 3.50"
+        ],
+        [
+         "Living and Dining",
+         "6.50 × 5.10"
+        ],
+        [
+         "Terrace",
+         "6.30 × 4.30"
+        ],
+        [
+         "Guest Toilet",
+         "2.90 × 1.50"
+        ],
+        [
+         "Laundry",
+         "2.90 × 1.00"
+        ],
+        [
+         "Kitchen",
+         "2.95 × 2.90"
+        ],
+        [
+         "Bedroom (3)",
+         "3.60 × 3.60"
+        ],
+        [
+         "Bathroom (3)",
+         "2.30 × 1.75"
+        ],
+        [
+         "Master Bedroom",
+         "4.20 × 4.20"
+        ],
+        [
+         "Master Bathroom",
+         "2.90 × 1.50"
+        ],
+        [
+         "Bedroom (1)",
+         "3.60 × 3.60"
+        ],
+        [
+         "Bathroom (1)",
+         "3.60 × 1.50"
+        ],
+        [
+         "Bedroom (2)",
+         "3.60 × 3.60"
+        ],
+        [
+         "Bathroom (2)",
+         "2.30 × 1.75"
+        ],
+        [
+         "Corridor",
+         "8.40 × 1.20"
+        ],
+        [
+         "Corridor",
+         "4.70 × 1.15"
+        ],
+        [
+         "Maid's Room",
+         "4.20 × 2.75"
+        ],
+        [
+         "Maid's Bathroom",
+         "1.90 × 1.35"
+        ],
+        [
+         "Driver's Bedroom",
+         "2.75 × 2.20"
+        ],
+        [
+         "Driver's Bathroom",
+         "2.75 × 1.30"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/g403-first.webp",
+     "label": "First floor",
+     "w": 861,
+     "h": 1700,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Bedroom (1)",
+         "5.20 × 4.65"
+        ],
+        [
+         "Bathroom (1)",
+         "5.20 × 1.60"
+        ],
+        [
+         "Guest Bathroom",
+         "3.90 × 1.50"
+        ],
+        [
+         "Bedroom (2)",
+         "4.45 × 3.90"
+        ],
+        [
+         "Bathroom (2)",
+         "3.90 × 1.50"
+        ],
+        [
+         "Terrace",
+         "18.75 × 4.90"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-g403.webp",
+    "w": 1700,
+    "h": 978
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa",
+   "type": "Semi Finished Stand Alone",
+   "bua": [
+    449
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/g449-ground.webp",
+     "label": "Ground floor and basement",
+     "w": 1033,
+     "h": 1700,
+     "rooms": [
+      [
+       "Ground floor and basement",
+       [
+        [
+         "Reception & Dining",
+         "8.25 × 6.50"
+        ],
+        [
+         "Kitchen",
+         "3.90 × 2.45"
+        ],
+        [
+         "Guest Bedroom",
+         "4.50 × 4.00"
+        ],
+        [
+         "Maid's Room",
+         "3.60 × 2.30"
+        ],
+        [
+         "Driver's Room",
+         "4.75 × 4.00"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/g449-first.webp",
+     "label": "First floor",
+     "w": 596,
+     "h": 1700,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Master Bedroom",
+         "4.20 × 4.15"
+        ],
+        [
+         "Master Bathroom",
+         "3.60 × 1.60"
+        ],
+        [
+         "Bedroom 1",
+         "3.65 × 5.25"
+        ],
+        [
+         "Bedroom 2",
+         "5.00 × 3.85"
+        ],
+        [
+         "Bedroom 3",
+         "4.00 × 4.30"
+        ],
+        [
+         "Bathroom & Dressing",
+         "4.00 × 2.80"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-g449.webp",
+    "w": 1700,
+    "h": 978
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa",
+   "type": "Duplex",
+   "bua": [
+    220
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/gdx.webp",
+     "label": "Ground and first floor",
+     "w": 1614,
+     "h": 1174
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-gvil.webp",
+    "w": 1700,
+    "h": 786
+   },
+   "b2": 1
+  },
+  {
+   "project": "playa",
+   "type": "Loft Apartment",
+   "bua": [
+    149
+   ],
+   "sheets": [
+    {
+     "src": "assets/img/layouts/gap149.webp",
+     "label": "Floor plan",
+     "w": 1062,
+     "h": 858
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-gvil.webp",
+    "w": 1700,
+    "h": 786
+   },
+   "b2": 1
+  },
+  {
+   "project": "artlife",
+   "type": "Cypher one bedroom",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/cy1.webp",
+     "label": "Floor plan",
+     "w": 550,
+     "h": 651,
+     "rooms": [
+      [
+       "Floor plan",
+       [
+        [
+         "Living Room",
+         "4.10 × 2.80"
+        ],
+        [
+         "Dining Room",
+         "4.10 × 2.50"
+        ],
+        [
+         "Kitchen",
+         "4.30 × 2.50"
+        ],
+        [
+         "Bathroom",
+         "3.60 × 1.60"
+        ],
+        [
+         "Hallway",
+         "4.00 × 1.30"
+        ],
+        [
+         "Bedroom",
+         "3.80 × 4.60"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-cy1.webp",
+    "w": 1700,
+    "h": 774,
+    "caption": "Cypher interior"
+   },
+   "b2": 1
+  },
+  {
+   "project": "artlife",
+   "type": "Cypher two bedrooms",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/cy2.webp",
+     "label": "Floor plan",
+     "w": 801,
+     "h": 652,
+     "rooms": [
+      [
+       "Floor plan",
+       [
+        [
+         "Living Room",
+         "4.30 × 2.70"
+        ],
+        [
+         "Dining Room",
+         "4.30 × 2.60"
+        ],
+        [
+         "Kitchen",
+         "5.20 × 2.50"
+        ],
+        [
+         "Bathroom",
+         "3.00 × 2.00"
+        ],
+        [
+         "Master Bathroom",
+         "3.90 × 2.00"
+        ],
+        [
+         "Hallway",
+         "3.20 × 1.20"
+        ],
+        [
+         "Bedroom",
+         "3.90 × 4.30"
+        ],
+        [
+         "Master Bedroom",
+         "3.90 × 5.60"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-cy2.webp",
+    "w": 1700,
+    "h": 774,
+    "caption": "Cypher interior"
+   },
+   "b2": 1
+  },
+  {
+   "project": "artlife",
+   "type": "Cypher three bedrooms",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/cy3.webp",
+     "label": "Floor plan",
+     "w": 1174,
+     "h": 678,
+     "rooms": [
+      [
+       "Floor plan",
+       [
+        [
+         "Living Room",
+         "4.80 × 5.20"
+        ],
+        [
+         "Dining Room",
+         "3.50 × 5.20"
+        ],
+        [
+         "Kitchen",
+         "5.90 × 3.30"
+        ],
+        [
+         "Hall",
+         "2.20 × 2.10"
+        ],
+        [
+         "Hallway",
+         "10.10 × 1.20"
+        ],
+        [
+         "Guest Bathroom",
+         "1.40 × 2.00"
+        ],
+        [
+         "Closet",
+         "2.40 × 2.00"
+        ],
+        [
+         "Service Bedroom",
+         "2.20 × 2.00"
+        ],
+        [
+         "Service Bathroom",
+         "1.70 × 2.00"
+        ],
+        [
+         "Master Bathroom",
+         "3.90 × 2.00"
+        ],
+        [
+         "Bathroom 01",
+         "2.30 × 1.80"
+        ],
+        [
+         "Bathroom 02",
+         "2.30 × 1.80"
+        ],
+        [
+         "Bedroom 01",
+         "4.00 × 3.60"
+        ],
+        [
+         "Bedroom 02",
+         "4.00 × 3.60"
+        ],
+        [
+         "Master Bedroom",
+         "4.20 × 4.40"
+        ],
+        [
+         "Dressing Room",
+         "4.80 × 2.40"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-cy2.webp",
+    "w": 1700,
+    "h": 774,
+    "caption": "Cypher interior"
+   },
+   "b2": 1
+  },
+  {
+   "project": "artlife",
+   "type": "Cypher four bedrooms",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/cy4.webp",
+     "label": "Floor plan",
+     "w": 1349,
+     "h": 980,
+     "rooms": [
+      [
+       "Floor plan",
+       [
+        [
+         "Living Room",
+         "4.80 × 5.40"
+        ],
+        [
+         "Dining Room",
+         "3.50 × 5.40"
+        ],
+        [
+         "Kitchen",
+         "8.40 × 3.40"
+        ],
+        [
+         "Hallway",
+         "12.10 × 1.20"
+        ],
+        [
+         "Guest Bathroom",
+         "1.70 × 2.00"
+        ],
+        [
+         "Service Bedroom",
+         "2.10 × 2.00"
+        ],
+        [
+         "Service Bathroom",
+         "1.70 × 2.00"
+        ],
+        [
+         "Closet",
+         "2.20 × 2.00"
+        ],
+        [
+         "Master Bathroom",
+         "3.90 × 2.00"
+        ],
+        [
+         "Bathroom 01",
+         "2.30 × 1.80"
+        ],
+        [
+         "Bathroom 02",
+         "2.30 × 1.80"
+        ],
+        [
+         "Bathroom 03",
+         "2.30 × 1.80"
+        ],
+        [
+         "Bedroom 01",
+         "4.00 × 3.60"
+        ],
+        [
+         "Bedroom 02",
+         "4.00 × 3.60"
+        ],
+        [
+         "Bedroom 03",
+         "4.00 × 3.60"
+        ],
+        [
+         "Master Bedroom",
+         "4.20 × 5.70"
+        ],
+        [
+         "Dressing Room",
+         "3.90 × 3.20"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-cy2.webp",
+    "w": 1700,
+    "h": 774,
+    "caption": "Cypher interior"
+   },
+   "b2": 1
+  },
+  {
+   "project": "artlife",
+   "type": "Cypher penthouse",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/cyp-first.webp",
+     "label": "First floor",
+     "w": 1472,
+     "h": 1196,
+     "rooms": [
+      [
+       "First floor",
+       [
+        [
+         "Kitchen",
+         "7.80 × 5.50"
+        ],
+        [
+         "Dining Room",
+         "7.80 × 3.20"
+        ],
+        [
+         "Living Room",
+         "12.40 × 7.30"
+        ],
+        [
+         "TV Room",
+         "5.00 × 5.10"
+        ],
+        [
+         "Hall",
+         "7.70 × 2.20"
+        ],
+        [
+         "Powder Room",
+         "1.70 × 2.20"
+        ],
+        [
+         "Guest Bathroom",
+         "1.80 × 3.40"
+        ],
+        [
+         "Guest Bedroom",
+         "4.20 × 5.30"
+        ],
+        [
+         "Hard Kitchen",
+         "4.40 × 2.50"
+        ],
+        [
+         "Service Bedroom",
+         "3.30 × 2.10"
+        ],
+        [
+         "Service Bathroom",
+         "2.10 × 1.70"
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "src": "assets/img/layouts/cyp-second.webp",
+     "label": "Second floor",
+     "w": 1562,
+     "h": 1197,
+     "rooms": [
+      [
+       "Second floor",
+       [
+        [
+         "Hallway",
+         "9.50 × 1.20"
+        ],
+        [
+         "Closet",
+         "5.20 × 2.00"
+        ],
+        [
+         "Guest Bathroom",
+         "2.00 × 2.00"
+        ],
+        [
+         "Hall",
+         "8.20 × 6.50"
+        ],
+        [
+         "Master Bathroom",
+         "3.80 × 3.60"
+        ],
+        [
+         "Bathroom 01",
+         "2.30 × 1.80"
+        ],
+        [
+         "Bathroom 02",
+         "2.30 × 1.80"
+        ],
+        [
+         "Bathroom 03",
+         "2.30 × 1.80"
+        ],
+        [
+         "Dressing Room",
+         "3.90 × 5.30"
+        ],
+        [
+         "Master Bedroom",
+         "4.30 × 7.00"
+        ],
+        [
+         "Bedroom 01",
+         "4.00 × 3.60"
+        ],
+        [
+         "Bedroom 02",
+         "4.00 × 3.60"
+        ],
+        [
+         "Bedroom 03",
+         "4.00 × 3.60"
+        ],
+        [
+         "TV Room",
+         "4.20 × 5.80"
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-cyp.webp",
+    "w": 1700,
+    "h": 774,
+    "caption": "Cypher interior"
+   },
+   "b2": 1
+  },
+  {
+   "project": "newgiza",
+   "type": "Office Space",
+   "phase": "Artlife · Pixel Labs",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/off-pixel.webp",
+     "label": "Example office layout",
+     "w": 1700,
+     "h": 861
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-pixel.webp",
+    "w": 1700,
+    "h": 845,
+    "caption": "Pixel Labs"
+   },
+   "b2": 1
+  },
+  {
+   "project": "newgiza",
+   "type": "Office Space",
+   "phase": "Artlife · Sudoku",
+   "sheets": [
+    {
+     "src": "assets/img/layouts/off-sudoku.webp",
+     "label": "Example office layout",
+     "w": 1700,
+     "h": 734
+    }
+   ],
+   "photo": {
+    "src": "assets/img/layouts/ph-sudoku.webp",
+    "w": 1700,
+    "h": 829,
+    "caption": "Sudoku"
+   },
+   "b2": 1
+  }
+ ]
+}
